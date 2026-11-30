@@ -6,6 +6,7 @@ import {
   FileText, Check, AlertTriangle, Layers, Zap
 } from 'lucide-react'
 import { API_BASE } from '../config/api'
+import ClinicalAssessmentModal from '../components/ClinicalAssessmentModal'
 
 // ─── 1. Authentic 27-Plate Rabkin Test Battery (From EyeHealthManager) ──────
 const RABKIN_BATTERY = [
@@ -83,6 +84,25 @@ export default function VisionTests({ user, setActiveTab }) {
   const [activeTabMode, setActiveTabMode] = useState('serial_exam') // 'serial_exam', 'journal'
   const [examState, setExamState] = useState('welcome') // 'welcome', 'testing', 'report'
   const [serialStepIndex, setSerialStepIndex] = useState(0)
+
+  // Pre-Screening Clinical Questionnaire State
+  const [clinicalAssessment, setClinicalAssessment] = useState(() => {
+    try {
+      const saved = localStorage.getItem('drglance_clinical_assessment')
+      return saved ? JSON.parse(saved) : null
+    } catch (e) {
+      return null
+    }
+  })
+  const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false)
+
+  const handleSaveAssessment = (profile, answers) => {
+    const data = { profile, answers, timestamp: new Date().toISOString() }
+    setClinicalAssessment(data)
+    try {
+      localStorage.setItem('drglance_clinical_assessment', JSON.stringify(data))
+    } catch (e) {}
+  }
 
   // Serial Exam Accumulated Data Store
   const [examResults, setExamResults] = useState({
@@ -543,6 +563,67 @@ export default function VisionTests({ user, setActiveTab }) {
               <p style={{ maxWidth: '640px', margin: '0 auto 2rem', color: '#94a3b8', fontSize: '0.94rem', lineHeight: 1.6 }}>
                 This clinical protocol guides the patient through all 6 optical tests in a continuous, chained workflow. Each eye is tested individually to yield a synthesized diagnostic report with decimal visual acuity, astigmatic meridian flags, duochrome balance, and complete trichromacy status.
               </p>
+
+              {/* Clinical Anamnesis Intake Status */}
+              {clinicalAssessment?.profile ? (
+                <div style={{
+                  maxWidth: '780px', margin: '0 auto 1.75rem', padding: '0.85rem 1.25rem',
+                  borderRadius: '12px', background: 'rgba(52, 211, 153, 0.08)',
+                  border: '1px solid rgba(52, 211, 153, 0.3)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textAlign: 'left' }}>
+                    <CheckCircle2 size={20} color="#34d399" />
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#34d399' }}>
+                        CLINICAL PRE-SCREENING LINKED
+                      </div>
+                      <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
+                        Ocular Risk: <strong>{clinicalAssessment.profile.ocularRisk?.tier} ({clinicalAssessment.profile.ocularRisk?.score}/100)</strong> | Screen Time: <strong>{clinicalAssessment.answers?.lifestyle_screen_time || 'Reported'}</strong> | Smoking: <strong>{clinicalAssessment.answers?.lifestyle_smoking || 'Reported'}</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setIsAssessmentModalOpen(true)}
+                    style={{
+                      background: 'transparent', border: '1px solid rgba(52, 211, 153, 0.4)',
+                      borderRadius: '8px', padding: '0.35rem 0.85rem', color: '#34d399',
+                      fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer'
+                    }}
+                  >
+                    Review Questionnaire
+                  </button>
+                </div>
+              ) : (
+                <div style={{
+                  maxWidth: '780px', margin: '0 auto 1.75rem', padding: '0.85rem 1.25rem',
+                  borderRadius: '12px', background: 'rgba(56, 189, 248, 0.08)',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textAlign: 'left' }}>
+                    <AlertTriangle size={20} color="#38bdf8" />
+                    <div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8' }}>
+                        PRE-SCREENING INTAKE AVAILABLE
+                      </div>
+                      <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
+                        Complete the 14-question clinical health intake to correlate screen time and lifestyle risks with your vision results.
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setIsAssessmentModalOpen(true)}
+                    style={{
+                      background: '#38bdf8', border: 'none',
+                      borderRadius: '8px', padding: '0.4rem 0.85rem', color: '#0f172a',
+                      fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer'
+                    }}
+                  >
+                    Take Assessment (14 Qs)
+                  </button>
+                </div>
+              )}
 
               {/* Protocol Roadmap Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', textAlign: 'left', marginBottom: '2.5rem' }}>
@@ -1457,6 +1538,13 @@ export default function VisionTests({ user, setActiveTab }) {
         </div>
       )}
 
+      {/* Evidence-Based Clinical Pre-Screening Questionnaire Modal */}
+      <ClinicalAssessmentModal
+        isOpen={isAssessmentModalOpen}
+        onClose={() => setIsAssessmentModalOpen(false)}
+        onSaveAssessment={handleSaveAssessment}
+        initialAnswers={clinicalAssessment?.answers}
+      />
     </div>
   )
 }

@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from database import get_db, ScanHistory
 import base64
 from typing import Dict, Any, List, Optional
+import json
 from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from pathlib import Path
@@ -172,7 +173,8 @@ def _next_step(confidence: float, condition: str, severity: Optional[str] = None
 
 def generate_combined_assessment(
     scan_results: Dict[str, Any],
-    symptom_matches: List[Dict[str, Any]]
+    symptom_matches: List[Dict[str, Any]],
+    assessment_data: Optional[Dict[str, Any]] = None
 ) -> str:
     """
     DRGLANCE Master Clinical AI Report Generator.
@@ -209,6 +211,46 @@ def generate_combined_assessment(
     report_sections.append("🩺 DRGLANCE AI SCREENING REPORT")
     report_sections.append("─" * 40)
     report_sections.append(f"Scan Type: {scan_type_label}")
+
+    if assessment_data:
+        report_sections.append("\n📋 PATIENT PRE-SCREENING ANAMNESIS & LIFESTYLE RISK FACTORS")
+        report_sections.append("─" * 40)
+        smoking = assessment_data.get("smoking", "Non-smoker")
+        screentime = assessment_data.get("screentime", "Normal")
+        diabetes = assessment_data.get("diabetes", "No")
+        hypertension = assessment_data.get("hypertension", "No")
+        contacts = assessment_data.get("contacts", "None")
+        bleeding_gums = assessment_data.get("bleeding_gums", "Never")
+        sugar_diet = assessment_data.get("sugar_diet", "Low")
+        
+        report_sections.append(f"• Tobacco / Smoking Status: {smoking}")
+        report_sections.append(f"• Daily Digital Screen Exposure: {screentime}")
+        report_sections.append(f"• Corrective Lenses / Contacts: {contacts}")
+        report_sections.append(f"• Gingival Bleeding History: {bleeding_gums}")
+        report_sections.append(f"• Dietary Sugar/Acidic Intake: {sugar_diet}")
+        report_sections.append(f"• Systemic Comorbidities: Diabetes ({diabetes}), Blood Pressure ({hypertension})")
+
+        correlations = []
+        smk_lower = str(smoking).lower()
+        if "smoker" in smk_lower and "non" not in smk_lower or "daily" in smk_lower or "vape" in smk_lower:
+            correlations.append("⚠️ Smoking/Tobacco history is a critical clinical risk factor accelerating periodontal demineralization, gingivitis, and ocular lens opacification.")
+        st_lower = str(screentime).lower()
+        if "8" in st_lower or "10" in st_lower or "high" in st_lower:
+            correlations.append("⚠️ Prolonged digital screen use directly reduces blink frequency by ~60%, promoting evaporative dry eye disease (DED) and asthenopia.")
+        db_lower = str(diabetes).lower()
+        if "diabetes" in db_lower and "no" not in db_lower:
+            correlations.append("⚠️ Positive diabetes history necessitates annual dilated fundus evaluation for diabetic retinopathy and aggressive sulcular plaque control.")
+        ct_lower = str(contacts).lower()
+        if "sleep" in ct_lower or "extended" in ct_lower or "contact" in ct_lower:
+            correlations.append("⚠️ Contact lens wear requires strict lens hygiene to avoid corneal hypoxia and microbial keratitis.")
+        bg_lower = str(bleeding_gums).lower()
+        if "frequent" in bg_lower or "bleed" in bg_lower or "tender" in bg_lower:
+            correlations.append("⚠️ Active gingival bleeding is an established marker of sulcular inflammation and reversible gingivitis / periodontal disease.")
+
+        if correlations:
+            report_sections.append("\nAnamnesis Risk Synthesis:")
+            for corr in correlations:
+                report_sections.append(f"  {corr}")
 
     for modality, result in model_findings:
         condition: str = result.get("condition", "Unknown")
@@ -592,6 +634,7 @@ async def analyze_health(
     file: UploadFile = File(...), 
     scan_type: str = Form(...),
     symptoms: Optional[str] = Form(None),
+    assessment: Optional[str] = Form(None),
     user_id: int = Form(None),
     db: Session = Depends(get_db)
 ):
@@ -656,7 +699,16 @@ async def analyze_health(
     category = "eye" if scan_type == "eye_only" else "mouth" if scan_type == "mouth_only" else "both"
     symptom_matches = match_symptoms(symptom_list, category)
     
+    assessment_data = None
+    if assessment:
+        try:
+            assessment_data = json.loads(assessment)
+        except Exception:
+            assessment_data = None
+
     response_data["symptom_match"] = symptom_matches
-    response_data["combined_assessment"] = generate_combined_assessment(response_data["results"], symptom_matches)
+    response_data["combined_assessment"] = generate_combined_assessment(response_data["results"], symptom_matches, assessment_data)
+    if assessment_data:
+        response_data["assessment_profile"] = assessment_data
         
     return response_data

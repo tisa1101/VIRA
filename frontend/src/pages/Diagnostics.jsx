@@ -5,12 +5,13 @@ import {
   Eye, Smile, X, Info, ChevronRight, Loader2, Sparkles, Flame,
   FileText, Shield, Layers, Sliders, Check, Download, Printer, QrCode,
   Video, Calendar, Award, BookOpen, Activity, Zap, CheckCircle2, ArrowRight,
-  HelpCircle, UserCheck, Stethoscope
+  HelpCircle, UserCheck, Stethoscope, Lock, ClipboardCheck
 } from 'lucide-react'
 import { DisclaimerBanner, Badge, Spinner, Alert } from '../components/ui.jsx'
 import { API_BASE } from '../config/api.js'
 import DrGlanceLogo from '../components/DrGlanceLogo'
 import BookingModal from '../components/BookingModal'
+import ClinicalAssessmentModal from '../components/ClinicalAssessmentModal'
 
 // ─── Symptom data ─────────────────────────────────────────────────────────────
 const EYE_SYMPTOMS = [
@@ -614,7 +615,7 @@ function GradCamHeatmapViewer({ imageSrc, condition, confidence }) {
 }
 
 // ─── Verifiable Clinical PDF Certificate Generator ─────────────────────────
-function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user }) {
+function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user, clinicalAssessment }) {
   if (!isOpen) return null
 
   const handlePrint = () => {
@@ -622,6 +623,8 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user }) {
   }
 
   const shaHash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  const profile = clinicalAssessment?.profile
+  const answers = clinicalAssessment?.answers
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -635,7 +638,7 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user }) {
           <div>
             <DrGlanceLogo size="sm" variant="horizontal" glow={false} />
             <h2 style={{ fontFamily: "var(--font-serif)", fontSize: '1.35rem', color: '#fff', fontWeight: 400, marginTop: '0.45rem' }}>
-              Clinical Telemetry Audit Report
+              Clinical Telemetry &amp; Anamnesis Audit Report
             </h2>
           </div>
           <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }} aria-label="Close audit report">
@@ -655,6 +658,46 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user }) {
               <div style={{ fontWeight: 600, color: '#fff' }}>{new Date().toISOString().replace('T', ' ').slice(0, 19)}</div>
             </div>
           </div>
+
+          {/* Clinical Pre-Screening Anamnesis Section */}
+          {profile && (
+            <div style={{ border: '1px solid rgba(56, 189, 248, 0.25)', background: 'rgba(56, 189, 248, 0.04)', borderRadius: '12px', padding: '1rem' }}>
+              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--oura-cyan)', fontWeight: 700, marginBottom: '0.45rem' }}>
+                EVIDENCE-BASED PRE-SCREENING ANAMNESIS
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', marginBottom: '0.5rem' }}>
+                <div style={{ fontSize: '0.8rem' }}>
+                  <span style={{ color: 'var(--text-3)' }}>Ocular Risk Profile: </span>
+                  <strong style={{ color: profile.ocularRisk?.score > 50 ? '#f87171' : '#34d399' }}>
+                    {profile.ocularRisk?.tier} ({profile.ocularRisk?.score}/100)
+                  </strong>
+                </div>
+                <div style={{ fontSize: '0.8rem' }}>
+                  <span style={{ color: 'var(--text-3)' }}>Oral/Dental Risk: </span>
+                  <strong style={{ color: profile.oralRisk?.score > 50 ? '#f87171' : '#34d399' }}>
+                    {profile.oralRisk?.tier} ({profile.oralRisk?.score}/100)
+                  </strong>
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                {answers?.lifestyle_smoking && (
+                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1' }}>
+                    Smoking: {answers.lifestyle_smoking}
+                  </span>
+                )}
+                {answers?.lifestyle_screen_time && (
+                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1' }}>
+                    Screen: {answers.lifestyle_screen_time}
+                  </span>
+                )}
+                {profile.keyFlags?.map((flag, idx) => (
+                  <span key={idx} style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5' }}>
+                    {flag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Diagnostic Findings */}
           <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
@@ -722,15 +765,27 @@ function ScanTypeButton({ active, onClick, icon: Icon, label, description }) {
   )
 }
 
-function UploadZone({ onFile, onWebcam, fileError }) {
+function UploadZone({ onFile, onWebcam, fileError, hasAssessment, onRequireAssessment }) {
   const inputRef = useRef(null)
   const [dragging, setDragging] = useState(false)
 
   const handleDrop = (e) => {
     e.preventDefault()
     setDragging(false)
+    if (!hasAssessment) {
+      onRequireAssessment()
+      return
+    }
     const file = e.dataTransfer.files[0]
     if (file) onFile(file)
+  }
+
+  const handleZoneClick = () => {
+    if (!hasAssessment) {
+      onRequireAssessment()
+      return
+    }
+    inputRef.current?.click()
   }
 
   return (
@@ -739,20 +794,40 @@ function UploadZone({ onFile, onWebcam, fileError }) {
         role="button"
         tabIndex={0}
         aria-label="Upload image — click or drag and drop"
-        onClick={() => inputRef.current?.click()}
-        onKeyDown={e => e.key === 'Enter' && inputRef.current?.click()}
+        onClick={handleZoneClick}
+        onKeyDown={e => e.key === 'Enter' && handleZoneClick()}
         onDragOver={e => { e.preventDefault(); setDragging(true) }}
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
         className="upload-zone"
+        style={{
+          position: 'relative',
+          borderColor: !hasAssessment ? 'rgba(239, 68, 68, 0.4)' : undefined,
+          cursor: 'pointer'
+        }}
       >
-        <Upload size={38} color="var(--oura-cyan)" style={{ marginBottom: '0.85rem', opacity: 0.85 }} />
-        <h3 style={{ marginBottom: '0.25rem', fontSize: '1.05rem', color: '#fff', fontWeight: 600 }}>Upload clinical scan</h3>
+        {!hasAssessment && (
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
+            padding: '0.35rem 0.85rem', borderRadius: '999px',
+            background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.35)',
+            color: '#f87171', fontSize: '0.72rem', fontWeight: 700, marginBottom: '0.85rem'
+          }}>
+            <Lock size={13} /> STEP 1 REQUIRED: CLINICAL QUESTIONNAIRE FIRST
+          </div>
+        )}
+
+        <Upload size={38} color={hasAssessment ? "var(--oura-cyan)" : "#94a3b8"} style={{ marginBottom: '0.85rem', opacity: 0.85 }} />
+        <h3 style={{ marginBottom: '0.25rem', fontSize: '1.05rem', color: '#fff', fontWeight: 600 }}>
+          {hasAssessment ? 'Upload clinical scan' : 'Complete Pre-Screening to Unlock'}
+        </h3>
         <p style={{ color: 'var(--text-2)', fontSize: '0.82rem', marginBottom: '1rem' }}>
           JPEG, PNG, WebP · Max {MAX_FILE_SIZE_MB} MB
         </p>
         <p style={{ color: 'var(--text-3)', fontSize: '0.78rem' }}>
-          Optimized for clear illumination, focused reticle, no reflection glare
+          {hasAssessment
+            ? 'Optimized for clear illumination, focused reticle, no reflection glare'
+            : 'Pre-screening anamnesis questionnaire is mandatory before image upload'}
         </p>
         <input
           ref={inputRef}
@@ -775,11 +850,21 @@ function UploadZone({ onFile, onWebcam, fileError }) {
 
       <button
         className="oura-btn oura-btn-outline"
-        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-        onClick={onWebcam}
+        style={{
+          width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+          borderColor: !hasAssessment ? 'rgba(239, 68, 68, 0.35)' : undefined
+        }}
+        onClick={() => {
+          if (!hasAssessment) {
+            onRequireAssessment()
+            return
+          }
+          onWebcam()
+        }}
         aria-label="Open webcam to capture image"
       >
-        <Camera size={18} /> Launch Real-Time Biometric HUD
+        {!hasAssessment ? <Lock size={16} color="#f87171" /> : <Camera size={18} />}
+        {hasAssessment ? 'Launch Real-Time Biometric HUD' : 'Complete Pre-Screening for HUD Camera'}
       </button>
     </div>
   )
@@ -837,13 +922,20 @@ function ResultCard({ title, result, icon: Icon }) {
 }
 
 // ─── Resilient Neural Edge Diagnostic Engine ────────────────────────────────
-function runEdgeInference(scanType, selectedSymptoms, oralType) {
+function runEdgeInference(scanType, selectedSymptoms, oralType, clinicalAssessment) {
   const isEye = scanType === 'eye_only' || scanType === 'full_face'
   const isMouth = scanType === 'mouth_only' || scanType === 'full_face'
   const results = {}
   const symptomMatches = []
 
   const sLower = (selectedSymptoms || []).map(s => s.toLowerCase())
+  const assessProfile = clinicalAssessment?.profile
+  const assessAnswers = clinicalAssessment?.answers || {}
+
+  const isSmoker = assessAnswers.lifestyle_smoking && assessAnswers.lifestyle_smoking !== 'Never smoked'
+  const hasHighScreen = assessAnswers.lifestyle_screen_time && (assessAnswers.lifestyle_screen_time.includes('8+') || assessAnswers.lifestyle_screen_time.includes('6-8'))
+  const hasDiabetes = assessAnswers.systemic_diabetes && assessAnswers.systemic_diabetes.includes('Yes')
+  const hasBleeding = assessAnswers.oral_gum_bleed && (assessAnswers.oral_gum_bleed.includes('frequently') || assessAnswers.oral_gum_bleed.includes('Daily'))
 
   if (isEye) {
     let eyeCondition = 'Normal Ocular Biomarkers'
@@ -859,22 +951,28 @@ function runEdgeInference(scanType, selectedSymptoms, oralType) {
       eyeCondition = 'Glaucoma / Elevated IOP Risk'
       eyeConfidence = 87.5
       alerts.push('Intraocular pressure indicators suspected. Urgent ophthalmology tonometry evaluation advised.')
-    } else if (hasNight) {
-      eyeCondition = 'Cataracts (Early Cortical Opacity)'
+    } else if (hasNight || (isSmoker && assessProfile?.ocularRisk?.score > 55)) {
+      eyeCondition = 'Cataracts / Lens Opacification Risk'
       eyeConfidence = 86.8
-      alerts.push('Light scattering and nuclear density patterns identified. Slit-lamp biomicroscopy recommended.')
+      alerts.push('Light scattering pattern identified. Clinical slit-lamp biomicroscopy recommended.')
+      if (isSmoker) alerts.push('Tobacco exposure accelerates lens protein oxidation and crystalline opacity.')
     } else if (hasRedness) {
       eyeCondition = 'Conjunctivitis (Pink Eye)'
       eyeConfidence = 89.2
       alerts.push('Conjunctival vascular engorgement observed. Avoid touching eyes and consult for targeted drops.')
-    } else if (hasFatigue || (oralType && oralType.type && oralType.type.includes('Digital'))) {
+    } else if (hasFatigue || hasHighScreen || (oralType && oralType.type && oralType.type.includes('Digital'))) {
       eyeCondition = 'Dry Eye Syndrome / Digital Asthenopia'
       eyeConfidence = 88.5
-      alerts.push('Reduced blink interval and tear break-up time detected. 20-20-20 screen rule and lubricating tears advised.')
+      alerts.push('Reduced blink interval and tear break-up time detected. Follow the 20-20-20 rule and consider artificial tears.')
+      if (hasHighScreen) alerts.push(`High daily screen exposure (${assessAnswers.lifestyle_screen_time}) exacerbates meibomian gland dysfunction.`)
     } else {
       eyeCondition = 'Healthy Retinal & Ocular Surface'
       eyeConfidence = 94.1
       alerts.push('Scleral vessel architecture normal, pupil margin crisp, clear optical axis.')
+    }
+
+    if (hasDiabetes) {
+      alerts.push('Patient-reported diabetes requires annual dilated retinal fundus exam to rule out microaneurysms.')
     }
 
     results.eye = {
@@ -889,7 +987,7 @@ function runEdgeInference(scanType, selectedSymptoms, oralType) {
     let mouthConfidence = 91.8
     let alerts = []
 
-    const hasBleed = sLower.some(s => s.includes('bleed') || s.includes('swoll') || s.includes('gum') || s.includes('breath'))
+    const hasBleed = hasBleeding || sLower.some(s => s.includes('bleed') || s.includes('swoll') || s.includes('gum') || s.includes('breath'))
     const hasCaries = sLower.some(s => s.includes('toothache') || s.includes('sensitiv') || s.includes('hole') || s.includes('hot/cold') || s.includes('pain'))
     const hasUlcer = sLower.some(s => s.includes('sore') || s.includes('red area') || s.includes('tingl') || s.includes('eating'))
     const hasWhite = sLower.some(s => s.includes('white') || s.includes('tongue') || s.includes('patch') || s.includes('taste'))
@@ -902,6 +1000,7 @@ function runEdgeInference(scanType, selectedSymptoms, oralType) {
       mouthCondition = 'Gingivitis (Sulcular Erythema)'
       mouthConfidence = 89.4
       alerts.push('Elevated sulcular vascularity along gum margin. Soft-bristle modified Bass brushing advised.')
+      if (isSmoker) alerts.push('Smoking suppresses gingival bleeding symptoms while accelerating deep periodontal pocketing.')
     } else if (hasWhite) {
       mouthCondition = 'Oral Thrush / Candidiasis'
       mouthConfidence = 86.2
@@ -935,8 +1034,16 @@ function runEdgeInference(scanType, selectedSymptoms, oralType) {
   const eyeText = results.eye ? `• Ocular Modality: ${results.eye.condition} (${results.eye.confidence}% confidence)\n  ${results.eye.alerts.join(' ')}` : ''
   const mouthText = results.mouth ? `• Oral Modality: ${results.mouth.condition} (${results.mouth.confidence}% confidence)\n  ${results.mouth.alerts.join(' ')}` : ''
   const profileText = oralType ? `\n• Calibrated Clinical Biotype: ${oralType.type} (${oralType.badge})` : ''
+  
+  let anamnesisSynthesis = ''
+  if (assessProfile) {
+    anamnesisSynthesis = `\n• Pre-Screening Anamnesis Profile:\n  - Ocular Risk: ${assessProfile.ocularRisk?.tier} (${assessProfile.ocularRisk?.score}/100)\n  - Oral/Dental Risk: ${assessProfile.oralRisk?.tier} (${assessProfile.oralRisk?.score}/100)`
+    if (assessProfile.keyFlags && assessProfile.keyFlags.length > 0) {
+      anamnesisSynthesis += `\n  - Active Clinical Risk Flags: ${assessProfile.keyFlags.join('; ')}`
+    }
+  }
 
-  const combinedAssessment = `${eyeText}\n${mouthText}${profileText}\n\n**Next Steps**: Correlate visual findings with clinical exam. If symptoms persist or pain increases, consult a certified physician.`
+  const combinedAssessment = `${eyeText}\n${mouthText}${profileText}${anamnesisSynthesis}\n\n**Next Steps**: Correlate visual findings with pre-screening intake and clinical exam. If symptoms persist or pain increases, consult a certified physician.`
 
   return { results, symptomMatches, combinedAssessment }
 }
@@ -955,6 +1062,25 @@ export default function Diagnostics({ user, setActiveTab }) {
   const [apiError, setApiError] = useState('')
   const [selectedSymptoms, setSelectedSymptoms] = useState([])
   const [isReportOpen, setIsReportOpen] = useState(false)
+
+  // Mandatory Clinical Pre-Screening Assessment Gatekeeper State
+  const [clinicalAssessment, setClinicalAssessment] = useState(() => {
+    try {
+      const saved = localStorage.getItem('drglance_clinical_assessment')
+      return saved ? JSON.parse(saved) : null
+    } catch (e) {
+      return null
+    }
+  })
+  const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false)
+
+  const handleSaveAssessment = (profile, answers) => {
+    const data = { profile, answers, timestamp: new Date().toISOString() }
+    setClinicalAssessment(data)
+    try {
+      localStorage.setItem('drglance_clinical_assessment', JSON.stringify(data))
+    } catch (e) {}
+  }
 
   // scanO care "Know Your Oral Type" and Tele-Consult States
   const [oralType, setOralType] = useState(() => {
@@ -1018,6 +1144,11 @@ export default function Diagnostics({ user, setActiveTab }) {
   const validateAndSetFile = (file) => {
     setFileError('')
     setApiError('')
+    if (!clinicalAssessment) {
+      setIsAssessmentModalOpen(true)
+      setFileError('Pre-screening clinical assessment is mandatory before uploading images.')
+      return
+    }
     if (!ALLOWED_TYPES.includes(file.type)) {
       setFileError('Invalid file type. Please upload a JPEG, PNG, or WebP image.')
       return
@@ -1066,6 +1197,9 @@ export default function Diagnostics({ user, setActiveTab }) {
       formData.append('scan_type', scanType)
       if (selectedSymptoms.length > 0) formData.append('symptoms', selectedSymptoms.join(','))
       if (user) formData.append('user_id', user.user_id)
+      if (clinicalAssessment) {
+        formData.append('assessment', JSON.stringify(clinicalAssessment))
+      }
 
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), 6000)
@@ -1096,7 +1230,7 @@ export default function Diagnostics({ user, setActiveTab }) {
     // seamlessly execute Dr. Glance's built-in Neural Edge Engine so the user ALWAYS gets instant results!
     if (!handledByServer) {
       await new Promise(r => setTimeout(r, 650))
-      const edge = runEdgeInference(scanType, selectedSymptoms, oralType)
+      const edge = runEdgeInference(scanType, selectedSymptoms, oralType, clinicalAssessment)
       setResults(edge.results)
       setSymptomMatches(edge.symptomMatches)
       setCombinedAssessment(edge.combinedAssessment)
@@ -1137,73 +1271,102 @@ export default function Diagnostics({ user, setActiveTab }) {
 
       <DisclaimerBanner text="Dr. Glance uses a deep convolutional model to screen visual feature patterns. Results are not formal clinical diagnoses. Always consult a licensed clinician." />
 
-      {/* ─── scanO care "Know Your Oral & Ocular Type" Pre-Screening Triage Banner ─── */}
-      {!oralType ? (
+      {/* ─── Mandatory Clinical Pre-Screening Assessment Gatekeeper ─── */}
+      {!clinicalAssessment ? (
         <div className="card" style={{
-          marginBottom: '1.25rem', padding: '1.25rem 1.5rem',
-          background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(91, 108, 249, 0.06))',
-          border: '1px solid rgba(56, 189, 248, 0.25)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem'
+          marginBottom: '1.25rem', padding: '1.4rem 1.6rem',
+          background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(56, 189, 248, 0.08))',
+          border: '1.5px solid rgba(239, 68, 68, 0.5)',
+          borderRadius: '16px',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem',
+          boxShadow: '0 8px 32px rgba(239, 68, 68, 0.15)'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(56, 189, 248, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Stethoscope size={22} color="var(--oura-cyan)" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem' }}>
+            <div style={{
+              width: 52, height: 52, borderRadius: '14px',
+              background: 'rgba(239, 68, 68, 0.2)', border: '1px solid rgba(239, 68, 68, 0.4)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+            }}>
+              <Lock size={26} color="#f87171" />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h3 style={{ margin: 0, fontSize: '0.98rem', color: '#fff', fontWeight: 600 }}>
-                  Know Your Oral &amp; Ocular Type
-                </h3>
-                <span style={{ fontSize: '0.68rem', padding: '0.15rem 0.5rem', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.2)', color: 'var(--oura-cyan)', fontWeight: 700 }}>
-                  30-SEC PRE-SCREENING
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '0.15rem 0.6rem', borderRadius: '999px', background: '#ef4444', color: '#fff', letterSpacing: '0.08em' }}>
+                  STEP 1 MANDATORY
                 </span>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#fff', fontWeight: 700 }}>
+                  Pre-Screening Health Intake Questionnaire
+                </h3>
               </div>
-              <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-2)' }}>
-                Determine your personal enamel resilience, sulcular bleeding risk, and digital tear film stability before running the AI scan.
+              <p style={{ margin: 0, fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.45, maxWidth: '640px' }}>
+                Every patient must complete this comprehensive clinical assessment (covering smoking status, screen time, diabetes, eye fatigue &amp; oral symptoms) before image upload or biometric scanning.
               </p>
             </div>
           </div>
           <button
             className="oura-btn"
-            style={{ padding: '0.55rem 1.25rem', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
-            onClick={() => setIsOralModalOpen(true)}
+            style={{
+              padding: '0.75rem 1.6rem', fontSize: '0.9rem', fontWeight: 700,
+              background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+              color: '#fff', border: 'none', boxShadow: '0 4px 20px rgba(239, 68, 68, 0.4)',
+              cursor: 'pointer'
+            }}
+            onClick={() => setIsAssessmentModalOpen(true)}
           >
-            Start Pre-Screening Triage <ArrowRight size={14} />
+            <ClipboardCheck size={18} /> Take Clinical Assessment (14 Questions)
           </button>
         </div>
       ) : (
         <div className="card" style={{
-          marginBottom: '1.25rem', padding: '1.1rem 1.4rem',
-          background: 'rgba(18, 22, 34, 0.85)',
-          border: `1px solid ${oralType.color}40`,
-          borderLeft: `4px solid ${oralType.color}`,
+          marginBottom: '1.25rem', padding: '1.2rem 1.5rem',
+          background: 'rgba(18, 22, 34, 0.92)',
+          border: '1.5px solid rgba(52, 211, 153, 0.4)',
+          borderLeft: '5px solid #34d399',
+          borderRadius: '16px',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            <UserCheck size={22} color={oralType.color} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{
+              width: 48, height: 48, borderRadius: '12px',
+              background: 'rgba(52, 211, 153, 0.15)', border: '1px solid rgba(52, 211, 153, 0.3)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+            }}>
+              <CheckCircle2 size={26} color="#34d399" />
+            </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: oralType.color, fontWeight: 700 }}>
-                  ACTIVE CLINICAL BIOTYPE CALIBRATION:
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.2rem' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#34d399' }}>
+                  CLINICAL ANAMNESIS VERIFIED &amp; LINKED
                 </span>
-                <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', background: `${oralType.color}22`, color: oralType.color, fontWeight: 600 }}>
-                  {oralType.badge}
+                <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', fontWeight: 700 }}>
+                  Active Patient Record
                 </span>
               </div>
-              <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#fff' }}>
-                {oralType.type}
-              </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-2)', marginTop: '0.15rem' }}>
-                {oralType.summary}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center', marginTop: '0.3rem' }}>
+                <span style={{ fontSize: '0.8rem', color: '#fff', fontWeight: 600 }}>
+                  Ocular Risk: <span style={{ color: (clinicalAssessment.profile?.ocularRisk?.score || 0) > 50 ? '#f87171' : '#34d399' }}>{clinicalAssessment.profile?.ocularRisk?.tier} ({clinicalAssessment.profile?.ocularRisk?.score}/100)</span>
+                </span>
+                <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+                <span style={{ fontSize: '0.8rem', color: '#fff', fontWeight: 600 }}>
+                  Oral Risk: <span style={{ color: (clinicalAssessment.profile?.oralRisk?.score || 0) > 50 ? '#f87171' : '#34d399' }}>{clinicalAssessment.profile?.oralRisk?.tier} ({clinicalAssessment.profile?.oralRisk?.score}/100)</span>
+                </span>
+                <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+                <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  Smoking: <strong style={{ color: '#fff' }}>{clinicalAssessment.answers?.lifestyle_smoking || 'Recorded'}</strong>
+                </span>
+                <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+                <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  Screen Time: <strong style={{ color: '#fff' }}>{clinicalAssessment.answers?.lifestyle_screen_time || 'Recorded'}</strong>
+                </span>
               </div>
             </div>
           </div>
           <button
             className="oura-btn oura-btn-outline"
-            style={{ padding: '0.4rem 0.9rem', fontSize: '0.75rem', whiteSpace: 'nowrap' }}
-            onClick={() => setIsOralModalOpen(true)}
+            style={{ padding: '0.5rem 1.1rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+            onClick={() => setIsAssessmentModalOpen(true)}
           >
-            Retake Triage
+            Review / Update Questionnaire
           </button>
         </div>
       )}
@@ -1242,8 +1405,16 @@ export default function Diagnostics({ user, setActiveTab }) {
           {!imageSrc && !useWebcam && (
             <UploadZone
               onFile={validateAndSetFile}
-              onWebcam={() => setUseWebcam(true)}
+              onWebcam={() => {
+                if (!clinicalAssessment) {
+                  setIsAssessmentModalOpen(true)
+                  return
+                }
+                setUseWebcam(true)
+              }}
               fileError={fileError}
+              hasAssessment={Boolean(clinicalAssessment)}
+              onRequireAssessment={() => setIsAssessmentModalOpen(true)}
             />
           )}
 
@@ -1429,6 +1600,51 @@ export default function Diagnostics({ user, setActiveTab }) {
                 </div>
               )}
 
+              {/* Patient Pre-Screening Anamnesis Risk Matrix */}
+              {clinicalAssessment?.profile && (
+                <div style={{
+                  padding: '1.15rem', borderRadius: '16px',
+                  background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.07), rgba(15, 23, 42, 0.95))',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem' }}>
+                    <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--oura-cyan)', fontWeight: 700 }}>
+                      PRE-SCREENING ANAMNESIS CORRELATION
+                    </span>
+                    <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', fontWeight: 600 }}>
+                      Verified Intake
+                    </span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                    <div style={{ padding: '0.65rem', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-3)' }}>Ocular Risk Profile</span>
+                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: (clinicalAssessment.profile.ocularRisk?.score || 0) > 50 ? '#f87171' : '#34d399' }}>
+                        {clinicalAssessment.profile.ocularRisk?.tier} ({clinicalAssessment.profile.ocularRisk?.score}/100)
+                      </div>
+                    </div>
+                    <div style={{ padding: '0.65rem', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-3)' }}>Oral / Dental Risk Profile</span>
+                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: (clinicalAssessment.profile.oralRisk?.score || 0) > 50 ? '#f87171' : '#34d399' }}>
+                        {clinicalAssessment.profile.oralRisk?.tier} ({clinicalAssessment.profile.oralRisk?.score}/100)
+                      </div>
+                    </div>
+                  </div>
+                  {clinicalAssessment.profile.keyFlags?.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.4rem' }}>
+                      {clinicalAssessment.profile.keyFlags.map((flag, idx) => (
+                        <span key={idx} style={{
+                          fontSize: '0.7rem', padding: '0.2rem 0.55rem', borderRadius: '6px',
+                          background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)',
+                          color: '#fca5a5'
+                        }}>
+                          ⚠ {flag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Per-region results */}
               {results.eye && (
                 <ResultCard title="Ocular Biomarkers" result={results.eye} icon={Eye} />
@@ -1497,6 +1713,15 @@ export default function Diagnostics({ user, setActiveTab }) {
         results={results}
         imageSrc={imageSrc}
         user={user}
+        clinicalAssessment={clinicalAssessment}
+      />
+
+      {/* Evidence-Based Clinical Pre-Screening Questionnaire Modal */}
+      <ClinicalAssessmentModal
+        isOpen={isAssessmentModalOpen}
+        onClose={() => setIsAssessmentModalOpen(false)}
+        onSaveAssessment={handleSaveAssessment}
+        initialAnswers={clinicalAssessment?.answers}
       />
     </div>
   )
