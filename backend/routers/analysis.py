@@ -213,39 +213,79 @@ def generate_combined_assessment(
     report_sections.append(f"Scan Type: {scan_type_label}")
 
     if assessment_data:
-        report_sections.append("\n📋 PATIENT PRE-SCREENING ANAMNESIS & LIFESTYLE RISK FACTORS")
+        track = assessment_data.get("track", "comprehensive")
+        track_title = assessment_data.get("trackTitle") or (
+            "Oral & Periodontal Anamnesis" if track == "oral" else
+            "Ocular & Visual Anamnesis" if track == "ocular" else
+            "Comprehensive Dual-Track Anamnesis"
+        )
+        report_sections.append(f"\n📋 PRE-SCREENING INTAKE: {track_title.upper()}")
         report_sections.append("─" * 40)
-        smoking = assessment_data.get("smoking", "Non-smoker")
-        screentime = assessment_data.get("screentime", "Normal")
-        diabetes = assessment_data.get("diabetes", "No")
-        hypertension = assessment_data.get("hypertension", "No")
-        contacts = assessment_data.get("contacts", "None")
-        bleeding_gums = assessment_data.get("bleeding_gums", "Never")
-        sugar_diet = assessment_data.get("sugar_diet", "Low")
+
+        smoking = assessment_data.get("smoking")
+        screentime = assessment_data.get("screentime")
+        diabetes = assessment_data.get("diabetes")
+        hypertension = assessment_data.get("hypertension")
+        contacts = assessment_data.get("contacts")
+        bleeding_gums = assessment_data.get("bleeding_gums")
+        tooth_sensitivity = assessment_data.get("tooth_sensitivity")
+        sugar_diet = assessment_data.get("sugar_diet")
+        eye_dryness = assessment_data.get("eye_dryness")
+
+        if smoking:
+            report_sections.append(f"• Tobacco / Smoking Habits: {smoking}")
         
-        report_sections.append(f"• Tobacco / Smoking Status: {smoking}")
-        report_sections.append(f"• Daily Digital Screen Exposure: {screentime}")
-        report_sections.append(f"• Corrective Lenses / Contacts: {contacts}")
-        report_sections.append(f"• Gingival Bleeding History: {bleeding_gums}")
-        report_sections.append(f"• Dietary Sugar/Acidic Intake: {sugar_diet}")
-        report_sections.append(f"• Systemic Comorbidities: Diabetes ({diabetes}), Blood Pressure ({hypertension})")
+        if track in ("oral", "comprehensive"):
+            if bleeding_gums:
+                report_sections.append(f"• Gingival Sulcus Bleeding: {bleeding_gums}")
+            if tooth_sensitivity:
+                report_sections.append(f"• Dentin Thermal Sensitivity: {tooth_sensitivity}")
+            if sugar_diet:
+                report_sections.append(f"• Dietary Sugar / Acidic Frequency: {sugar_diet}")
+
+        if track in ("ocular", "comprehensive"):
+            if screentime:
+                report_sections.append(f"• Daily Digital Screen Exposure: {screentime}")
+            if eye_dryness:
+                report_sections.append(f"• Ocular Dryness & Tear Stability: {eye_dryness}")
+            if contacts:
+                report_sections.append(f"• Contact Lens Wear & Hygiene: {contacts}")
+
+        if diabetes or hypertension:
+            report_sections.append(f"• Systemic Comorbidities: Diabetes ({diabetes or 'None reported'}), Blood Pressure ({hypertension or 'None reported'})")
 
         correlations = []
-        smk_lower = str(smoking).lower()
-        if "smoker" in smk_lower and "non" not in smk_lower or "daily" in smk_lower or "vape" in smk_lower:
-            correlations.append("⚠️ Smoking/Tobacco history is a critical clinical risk factor accelerating periodontal demineralization, gingivitis, and ocular lens opacification.")
-        st_lower = str(screentime).lower()
-        if "8" in st_lower or "10" in st_lower or "high" in st_lower:
-            correlations.append("⚠️ Prolonged digital screen use directly reduces blink frequency by ~60%, promoting evaporative dry eye disease (DED) and asthenopia.")
-        db_lower = str(diabetes).lower()
-        if "diabetes" in db_lower and "no" not in db_lower:
-            correlations.append("⚠️ Positive diabetes history necessitates annual dilated fundus evaluation for diabetic retinopathy and aggressive sulcular plaque control.")
-        ct_lower = str(contacts).lower()
-        if "sleep" in ct_lower or "extended" in ct_lower or "contact" in ct_lower:
-            correlations.append("⚠️ Contact lens wear requires strict lens hygiene to avoid corneal hypoxia and microbial keratitis.")
-        bg_lower = str(bleeding_gums).lower()
-        if "frequent" in bg_lower or "bleed" in bg_lower or "tender" in bg_lower:
-            correlations.append("⚠️ Active gingival bleeding is an established marker of sulcular inflammation and reversible gingivitis / periodontal disease.")
+        smk_lower = str(smoking or "").lower()
+        if "smoker" in smk_lower and "non" not in smk_lower or "daily" in smk_lower or "vape" in smk_lower or "chew" in smk_lower:
+            if track == "oral":
+                correlations.append("⚠️ Tobacco exposure directly accelerates periodontal bone resorption, suppresses gingival bleeding warning signs, and elevates leukoplakia risk.")
+            elif track == "ocular":
+                correlations.append("⚠️ Smoking induces retinal microvascular vasoconstriction and triples lifetime cataract and age-related macular degeneration risks.")
+            else:
+                correlations.append("⚠️ Tobacco exposure is a critical dual-risk factor for periodontal disease, oral mucosa, and ocular macular health.")
+
+        if track in ("oral", "comprehensive"):
+            bg_lower = str(bleeding_gums or "").lower()
+            if "frequent" in bg_lower or "bleed" in bg_lower or "spontaneous" in bg_lower:
+                correlations.append("⚠️ Patient-reported sulcular bleeding strongly correlates with active marginal gingivitis and subgingival biofilm accumulation.")
+            sd_lower = str(sugar_diet or "").lower()
+            if "daily" in sd_lower or "multiple" in sd_lower or "acid" in sd_lower:
+                correlations.append("⚠️ Frequent dietary sugar/acid intake maintains oral plaque below the critical pH 5.5 demineralization threshold.")
+
+        if track in ("ocular", "comprehensive"):
+            st_lower = str(screentime or "").lower()
+            if "7" in st_lower or "8" in st_lower or "10" in st_lower or "high" in st_lower:
+                correlations.append("⚠️ Heavy digital monitor use reduces natural blink frequency by up to 60%, exacerbating evaporative tear breakup and asthenopia.")
+            ct_lower = str(contacts or "").lower()
+            if "sleep" in ct_lower or "extended" in ct_lower or "reusable" in ct_lower:
+                correlations.append("⚠️ Contact lens overwear and sleeping with lenses exponentially elevate corneal hypoxia and microbial keratitis risks.")
+
+        db_lower = str(diabetes or "").lower()
+        if "yes" in db_lower or "diabetes" in db_lower and "normal" not in db_lower and "never" not in db_lower:
+            if track == "oral":
+                correlations.append("⚠️ Patient-reported diabetes impairs gingival microcirculation, accelerating periodontal collagen destruction and pocketing.")
+            else:
+                correlations.append("⚠️ Diabetes requires strict annual dilated fundoscopy to detect early diabetic retinopathy microaneurysms.")
 
         if correlations:
             report_sections.append("\nAnamnesis Risk Synthesis:")

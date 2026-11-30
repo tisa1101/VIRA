@@ -579,7 +579,7 @@ export default function VisionTests({ user, setActiveTab }) {
                         CLINICAL PRE-SCREENING LINKED
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
-                        Ocular Risk: <strong>{clinicalAssessment.profile.ocularRisk?.tier} ({clinicalAssessment.profile.ocularRisk?.score}/100)</strong> | Screen Time: <strong>{clinicalAssessment.answers?.lifestyle_screen_time || 'Reported'}</strong> | Smoking: <strong>{clinicalAssessment.answers?.lifestyle_smoking || 'Reported'}</strong>
+                        Ocular Risk: <strong>{clinicalAssessment.profile.riskTier || clinicalAssessment.profile.ocularRiskTier || 'Low Risk'} ({clinicalAssessment.profile.score ?? clinicalAssessment.profile.ocularScore ?? 20}/100)</strong> | Screen Time: <strong>{clinicalAssessment.screentime || clinicalAssessment.answers?.lifestyle_screen_time || 'Reported'}</strong> | Smoking: <strong>{clinicalAssessment.smoking || clinicalAssessment.answers?.lifestyle_smoking || 'Reported'}</strong>
                       </div>
                     </div>
                   </div>
@@ -608,7 +608,7 @@ export default function VisionTests({ user, setActiveTab }) {
                         PRE-SCREENING INTAKE AVAILABLE
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
-                        Complete the 14-question clinical health intake to correlate screen time and lifestyle risks with your vision results.
+                        Complete the tailored 9-question ocular health intake to correlate screen time and lifestyle risks with your vision results.
                       </div>
                     </div>
                   </div>
@@ -620,7 +620,7 @@ export default function VisionTests({ user, setActiveTab }) {
                       fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer'
                     }}
                   >
-                    Take Assessment (14 Qs)
+                    Take Ocular Assessment (9 Qs)
                   </button>
                 </div>
               )}
@@ -1538,11 +1538,12 @@ export default function VisionTests({ user, setActiveTab }) {
         </div>
       )}
 
-      {/* Evidence-Based Clinical Pre-Screening Questionnaire Modal */}
+      {/* Evidence-Based Clinical Pre-Screening Questionnaire Modal (Ocular Track) */}
       <ClinicalAssessmentModal
         isOpen={isAssessmentModalOpen}
         onClose={() => setIsAssessmentModalOpen(false)}
         onSaveAssessment={handleSaveAssessment}
+        initialTrack="ocular"
         initialAnswers={clinicalAssessment?.answers}
       />
     </div>
