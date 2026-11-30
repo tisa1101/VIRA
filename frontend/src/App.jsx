@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Activity, Camera, Home, MessageSquare, Apple, Bell, LogOut,
   MapPin, Stethoscope, Clock, Menu, X, Sparkles, Moon, Heart, Flame,
-  Sun, Plus, Zap, BookOpen, Globe, Eye, ShieldAlert
+  Sun, Plus, Zap, BookOpen, Globe, Eye, ShieldAlert, ChevronDown, HelpCircle
 } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Diagnostics from './pages/Diagnostics'
@@ -25,9 +25,9 @@ const NAV_SECTIONS = [
     label: 'CLINICAL',
     items: [
       { key: 'dashboard', icon: Home, label: 'Readiness & Radar' },
-      { key: 'health-hub', icon: Heart, label: 'Health Clinic Hub' },
       { key: 'scan', icon: Camera, label: 'AI Diagnostic Scan' },
       { key: 'symptom-checker', icon: Stethoscope, label: 'Symptom Radar' },
+      { key: 'health-hub', icon: Heart, label: 'Health Clinic Hub' },
       { key: 'vision-tests', icon: Eye, label: 'Vision Testing Suite' },
     ]
   },
@@ -43,12 +43,6 @@ const NAV_SECTIONS = [
     label: 'NETWORK',
     items: [
       { key: 'appointments', icon: MapPin, label: 'Verified Clinics' },
-    ]
-  },
-  {
-    label: 'MANAGEMENT',
-    items: [
-      { key: 'admin-portal', icon: ShieldAlert, label: 'Admin Portal', badge: 'PORTAL' },
     ]
   },
 ]
@@ -215,6 +209,7 @@ function App() {
         {/* Sidebar Footer */}
         <div className="sidebar-footer" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           {/* Architecture & Telemetry Trigger (For Trilogy Innovations Reviewers) */}
+          {/* Engine Telemetry */}
           <div
             className="nav-item"
             onClick={() => setTelemetryOpen(true)}
@@ -227,6 +222,16 @@ function App() {
           >
             <Zap size={16} className="nav-icon" style={{ color: 'var(--oura-cyan)' }} />
             <span className="nav-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Engine Telemetry</span>
+          </div>
+
+          {/* Help & Support (Matching PDF) */}
+          <div
+            className="nav-item"
+            onClick={() => setActiveTab('symptom-checker')}
+            style={{ cursor: 'pointer' }}
+          >
+            <HelpCircle size={16} className="nav-icon" style={{ color: '#94a3b8' }} />
+            <span className="nav-label" style={{ fontSize: '0.82rem' }}>Help &amp; Support</span>
           </div>
 
           {/* Quick Admin Portal Pill - Strictly restricted to tisabiswal29@gmail.com */}
@@ -250,8 +255,8 @@ function App() {
           <div className="sidebar-user">
             <div className="sidebar-avatar">{userInitials}</div>
             <div className="sidebar-user-info">
-              <div className="sidebar-user-name">{user?.name || 'Member'}</div>
-              <div className="sidebar-user-email">{user?.email || 'Active session'}</div>
+              <div className="sidebar-user-name">{user?.name || 'Tisa Biswal'}</div>
+              <div className="sidebar-user-email">{user?.email || 'tisabiswal29@gmail.com'}</div>
             </div>
           </div>
 
@@ -265,19 +270,92 @@ function App() {
             <span className="nav-label">Sign Out</span>
           </div>
 
-          <div className="sidebar-version">ŌURA BIO-SYSTEM v3.0</div>
+          <div className="sidebar-version">VIRA BIO-SYSTEM v3.2</div>
         </div>
       </aside>
 
       {/* ─── Main Content ─── */}
-      <main className="main-content" style={{ paddingBottom: '6rem' }}>
-        <button
-          className="mobile-menu-btn"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          <span>Menu</span>
-        </button>
+      <main className={`main-content page-theme-${activeTab}`} style={{ paddingBottom: '6rem' }}>
+        {/* Universal Top Header Bar matching PDF across all pages */}
+        <header className="page-top-nav-bar" style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '0.75rem 1.25rem',
+          borderRadius: '16px',
+          background: 'rgba(15, 23, 42, 0.45)',
+          backdropFilter: 'blur(16px)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          marginBottom: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{ padding: '0.35rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.06)', border: 'none', color: '#fff' }}
+            >
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+            </button>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase' }}>
+              VIRA &bull; Clinical AI Biometrics
+            </span>
+          </div>
+
+          {/* Right: Bell Icon + User Profile Dropdown Capsule */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div
+              style={{
+                position: 'relative',
+                cursor: 'pointer',
+                width: 32,
+                height: 32,
+                borderRadius: '50%',
+                background: 'rgba(255, 255, 255, 0.05)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+              title="Notifications"
+            >
+              <Bell size={15} color="#cbd5e1" />
+              <span style={{
+                position: 'absolute', top: 6, right: 6, width: 6, height: 6,
+                borderRadius: '50%', background: '#38bdf8', boxShadow: '0 0 6px #38bdf8'
+              }} />
+            </div>
+
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.55rem',
+              cursor: 'pointer',
+              padding: '0.25rem 0.65rem 0.25rem 0.35rem',
+              borderRadius: '999px',
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+            }}>
+              <div style={{
+                width: 26,
+                height: 26,
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #38bdf8, #0284c7)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 800,
+                fontSize: '0.74rem',
+                color: '#0f172a'
+              }}>
+                {user?.name ? user.name[0] : 'T'}
+              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#f8fafc' }}>
+                {user?.name || 'Tisa Biswal'}
+              </span>
+              <ChevronDown size={13} color="#94a3b8" />
+            </div>
+          </div>
+        </header>
 
         {renderContent()}
       </main>

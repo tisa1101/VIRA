@@ -256,6 +256,9 @@ const LEARNING_PODCASTS = [
 
 export default function DietTips({ user }) {
   const [activeTab, setActiveTab] = useState('articles')
+  const [topicFilter, setTopicFilter] = useState('all') // 'all', 'eye', 'oral', 'daily', 'nutrition', 'prevention'
+  const [subTab, setSubTab] = useState('latest') // 'latest', 'most_read', 'recommended'
+  const [searchQuery, setSearchQuery] = useState('')
   const [selectedArticle, setSelectedArticle] = useState(null)
   const [tips, setTips] = useState(null)
   const [diet, setDiet] = useState(null)
@@ -282,157 +285,277 @@ export default function DietTips({ user }) {
   }, [user])
 
   const getActiveCards = () => {
-    switch (activeTab) {
-      case 'articles': return LEARNING_ARTICLES
-      case 'infographics': return LEARNING_INFOGRAPHICS
-      case 'videos': return LEARNING_VIDEOS
-      case 'podcasts': return LEARNING_PODCASTS
-      default: return LEARNING_ARTICLES
-    }
+    let list = LEARNING_ARTICLES
+    if (activeTab === 'infographics') list = LEARNING_INFOGRAPHICS
+    if (activeTab === 'videos') list = LEARNING_VIDEOS
+    if (activeTab === 'podcasts') list = LEARNING_PODCASTS
+
+    return list.filter(item => {
+      if (topicFilter === 'eye') {
+        const isEye = item.tags.some(t => ['vision', 'eye', 'retinal', 'strain', 'glare'].some(k => t.toLowerCase().includes(k))) || item.category.toLowerCase().includes('ocular') || item.title.toLowerCase().includes('eye')
+        if (!isEye) return false
+      }
+      if (topicFilter === 'oral') {
+        const isOral = item.tags.some(t => ['enamel', 'oil pulling', 'cavities', 'stains', 'teeth', 'dentin'].some(k => t.toLowerCase().includes(k))) || item.category.toLowerCase().includes('stain') || item.title.toLowerCase().includes('teeth')
+        if (!isOral) return false
+      }
+      if (topicFilter === 'daily') {
+        const isDaily = item.tags.some(t => ['care', 'floss', 'brush', 'habit'].some(k => t.toLowerCase().includes(k))) || item.summary.toLowerCase().includes('daily')
+        if (!isDaily) return false
+      }
+      if (topicFilter === 'nutrition') {
+        const isNutr = item.tags.some(t => ['microbiome', 'acid', 'vitamin', 'tannins', 'coffee'].some(k => t.toLowerCase().includes(k))) || item.summary.toLowerCase().includes('food')
+        if (!isNutr) return false
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase()
+        const matches = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.tags.some(t => t.toLowerCase().includes(q))
+        if (!matches) return false
+      }
+      return true
+    })
   }
 
   return (
-    <div className="animate-fade-in" style={{ maxWidth: 1180, margin: '0 auto', paddingBottom: '3.5rem' }}>
-      {/* ─── Header matching scanO care "Your Oral Health Learning Hub" ─── */}
-      <div style={{ marginBottom: '1.75rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-          <Sparkles size={16} color="var(--oura-cyan)" />
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--oura-cyan)' }}>
-            EVIDENCE-BASED CLINICAL HUB
+    <div className="animate-fade-in" style={{
+      maxWidth: 1180, margin: '0 auto', padding: '2rem',
+      borderRadius: '24px', background: '#fcf8f2', color: '#1e293b',
+      boxShadow: '0 8px 30px rgba(0, 0, 0, 0.05)', position: 'relative', overflow: 'hidden'
+    }}>
+      {/* ─── Autumn Foliage & Study Desk Atmospheric Background (Matching PDF Page 3) ─── */}
+      <div style={{
+        position: 'absolute', top: 0, right: 0, width: 380, height: 260,
+        pointerEvents: 'none', zIndex: 0, opacity: 0.18
+      }}>
+        <svg viewBox="0 0 380 260" width="100%" height="100%">
+          {/* Desk Lamp */}
+          <path d="M280,240 L280,180 Q280,140 320,130" stroke="#e06d3b" strokeWidth="4" fill="none" />
+          <polygon points="310,120 340,110 335,145 305,145" fill="#e06d3b" />
+          {/* Books Stack */}
+          <rect x="230" y="225" width="70" height="15" rx="3" fill="#d97706" />
+          <rect x="235" y="210" width="60" height="15" rx="3" fill="#b45309" />
+          {/* Steaming Mug */}
+          <rect x="200" y="220" width="20" height="20" rx="3" fill="#e06d3b" />
+          <path d="M205,212 Q208,205 205,198" stroke="#d97706" strokeWidth="2" fill="none" />
+          {/* Maple Leaves */}
+          <path d="M120,40 C110,15 80,20 70,45 C50,40 35,70 50,95 C30,105 35,135 65,135 C60,160 90,165 105,140 C125,155 150,130 140,105 C160,90 155,60 130,60 Z" fill="#e06d3b" />
+        </svg>
+      </div>
+
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* Breadcrumb */}
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e06d3b', marginBottom: '0.35rem', letterSpacing: '0.04em' }}>
+          / Clinical Learning Hub
+        </div>
+
+        {/* ─── Header Matching PDF Page 3 ─── */}
+        <div style={{ marginBottom: '1.75rem' }}>
+          <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+            Start learning at home
+          </h1>
+          <p style={{ color: '#64748b', fontSize: '0.94rem', margin: '0.35rem 0 0', maxWidth: '640px' }}>
+            Explore evidence-based guides on oral biometrics, ocular longevity, and preventative daily protocols.
+          </p>
+        </div>
+
+        {/* ─── Large Search Bar Matching PDF Page 3 ─── */}
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: '0.5rem',
+          background: '#ffffff', borderRadius: '999px', padding: '0.5rem 0.6rem 0.5rem 1.25rem',
+          border: '1.5px solid #f1ece4', boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
+          maxWidth: 680, marginBottom: '2rem'
+        }}>
+          <input
+            type="text"
+            placeholder="Search articles, symptoms, guides..."
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            style={{
+              flex: 1, border: 'none', outline: 'none', background: 'transparent',
+              fontSize: '0.92rem', color: '#1e293b'
+            }}
+          />
+          <button
+            onClick={() => {}}
+            style={{
+              width: 38, height: 38, borderRadius: '50%',
+              background: '#e06d3b', color: '#fff', border: 'none',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer',
+              boxShadow: '0 2px 8px rgba(224, 109, 59, 0.35)'
+            }}
+          >
+            &rarr;
+          </button>
+        </div>
+
+        {/* ─── Topic Pills Matching PDF Page 3 ─── */}
+        <div style={{ display: 'flex', gap: '0.65rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          {[
+            { id: 'all', label: 'All Topics' },
+            { id: 'eye', label: 'Eye Health' },
+            { id: 'oral', label: 'Oral Health' },
+            { id: 'daily', label: 'Daily Care' },
+            { id: 'nutrition', label: 'Nutrition & Habits' },
+            { id: 'prevention', label: 'Prevention' }
+          ].map(pill => (
+            <button
+              key={pill.id}
+              onClick={() => setTopicFilter(pill.id)}
+              style={{
+                padding: '0.45rem 1.15rem',
+                borderRadius: '999px',
+                border: topicFilter === pill.id ? '1px solid #e06d3b' : '1px solid #e2e8f0',
+                background: topicFilter === pill.id ? '#e06d3b' : '#ffffff',
+                color: topicFilter === pill.id ? '#ffffff' : '#64748b',
+                fontSize: '0.82rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.18s ease'
+              }}
+            >
+              {pill.label}
+            </button>
+          ))}
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e06d3b', cursor: 'pointer', marginLeft: '0.5rem' }}>
+            View All Topics &rarr;
           </span>
         </div>
-        <h1 className="page-title" style={{ margin: '0 0 0.4rem' }}>
-          Your Oral &amp; Vision Health Learning Hub
-        </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: 0 }}>
-          Bite-sized videos, clinical infographics, and expert tips tailored for your smile and vision longevity.
-        </p>
-      </div>
 
-      {/* ─── Category Tabs matching scanO care (Podcasts, Videos, Infographics, Articles) ─── */}
-      <div style={{
-        display: 'flex', gap: '0.5rem', marginBottom: '2rem', borderBottom: '1px solid rgba(255,255,255,0.08)',
-        paddingBottom: '0.75rem', overflowX: 'auto'
-      }}>
-        {[
-          { id: 'articles', label: 'Articles', icon: BookOpen, count: LEARNING_ARTICLES.length },
-          { id: 'infographics', label: 'Infographics', icon: ImageIcon, count: LEARNING_INFOGRAPHICS.length },
-          { id: 'videos', label: 'Bite-Sized Videos', icon: Video, count: LEARNING_VIDEOS.length },
-          { id: 'podcasts', label: 'Podcasts', icon: Mic, count: LEARNING_PODCASTS.length },
-          { id: 'superfoods', label: 'Superfoods & Care Routines', icon: Apple, count: null }
-        ].map(tab => {
-          const Icon = tab.icon
-          const isActive = activeTab === tab.id
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 1.15rem',
-                borderRadius: '12px', fontSize: '0.85rem', fontWeight: isActive ? 700 : 500,
-                background: isActive ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                border: isActive ? '1.5px solid var(--oura-cyan)' : '1px solid rgba(255, 255, 255, 0.06)',
-                color: isActive ? '#ffffff' : 'var(--text-muted)',
-                cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.18s ease'
-              }}
-            >
-              <Icon size={16} color={isActive ? 'var(--oura-cyan)' : 'var(--text-muted)'} />
-              <span>{tab.label}</span>
-              {tab.count !== null && (
-                <span style={{
-                  fontSize: '0.7rem', padding: '0.1rem 0.4rem', borderRadius: '999px',
-                  background: isActive ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                  color: isActive ? '#fff' : 'var(--text-3)'
-                }}>
-                  {tab.count}
-                </span>
-              )}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* ─── Cards Grid for Articles, Infographics, Videos & Podcasts ─── */}
-      {activeTab !== 'superfoods' && (
+        {/* ─── Featured Articles Sub-Tabs: Latest | Most Read | Recommended ─── */}
         <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-          gap: '1.5rem'
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          marginBottom: '1.5rem', borderBottom: '1px solid #f1ece4', paddingBottom: '0.75rem'
         }}>
-          {getActiveCards().map(item => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedArticle(item)}
-              style={{
-                borderRadius: '16px', overflow: 'hidden',
-                background: 'rgba(18, 20, 28, 0.85)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                cursor: 'pointer', display: 'flex', flexDirection: 'column',
-                transition: 'all 0.25s ease', transform: 'translateY(0)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.4)'
-                e.currentTarget.style.transform = 'translateY(-3px)'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)'
-                e.currentTarget.style.transform = 'translateY(0)'
-              }}
-            >
-              {/* Media Thumbnail */}
-              <div style={{ position: 'relative', height: '175px', overflow: 'hidden' }}>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-                <span style={{
-                  position: 'absolute', top: 12, left: 12,
-                  fontSize: '0.7rem', padding: '0.2rem 0.6rem', borderRadius: '999px',
-                  background: 'rgba(9, 10, 15, 0.85)', backdropFilter: 'blur(8px)',
-                  color: 'var(--oura-cyan)', fontWeight: 700, border: '1px solid rgba(56, 189, 248, 0.3)'
-                }}>
-                  {item.category}
-                </span>
-                <span style={{
-                  position: 'absolute', bottom: 10, right: 10,
-                  fontSize: '0.68rem', padding: '0.15rem 0.5rem', borderRadius: '6px',
-                  background: 'rgba(0,0,0,0.75)', color: '#fff', display: 'flex', alignItems: 'center', gap: '0.25rem'
-                }}>
-                  <Clock size={11} /> {item.readTime}
-                </span>
-              </div>
+          <div style={{ display: 'flex', gap: '1.5rem' }}>
+            {[
+              { id: 'latest', label: 'Latest' },
+              { id: 'most_read', label: 'Most Read' },
+              { id: 'recommended', label: 'Recommended' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setSubTab(tab.id)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  fontSize: '0.92rem',
+                  fontWeight: subTab === tab.id ? 800 : 600,
+                  color: subTab === tab.id ? '#0f172a' : '#94a3b8',
+                  cursor: 'pointer',
+                  position: 'relative',
+                  paddingBottom: '0.5rem'
+                }}
+              >
+                {tab.label}
+                {subTab === tab.id && (
+                  <div style={{
+                    position: 'absolute', bottom: -2, left: 0, right: 0,
+                    height: 2.5, background: '#e06d3b', borderRadius: 2
+                  }} />
+                )}
+              </button>
+            ))}
+          </div>
 
-              {/* Card Details */}
-              <div style={{ padding: '1.25rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
-                  <h3 style={{ fontSize: '1.05rem', color: '#fff', margin: '0 0 0.5rem', lineHeight: 1.4, fontWeight: 600 }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-2)', lineHeight: 1.5, margin: '0 0 1rem' }}>
-                    {item.summary}
-                  </p>
-                </div>
+          <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
+            Showing {getActiveCards().length} clinical guides
+          </span>
+        </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '0.75rem' }}>
-                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                    {item.tags.map(tag => (
-                      <span key={tag} style={{ fontSize: '0.68rem', padding: '0.15rem 0.45rem', borderRadius: '4px', background: 'rgba(255,255,255,0.04)', color: 'var(--text-3)' }}>
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--oura-cyan)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-                    Read <ChevronRight size={14} />
+        {/* ─── Cards Grid for Featured Articles Matching PDF Page 3 ─── */}
+        {activeTab !== 'superfoods' && (
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            gap: '1.75rem',
+            marginBottom: '2rem'
+          }}>
+            {getActiveCards().map(item => (
+              <div
+                key={item.id}
+                onClick={() => setSelectedArticle(item)}
+                style={{
+                  borderRadius: '20px', overflow: 'hidden',
+                  background: '#ffffff',
+                  border: '1px solid #f1ece4',
+                  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.03)',
+                  cursor: 'pointer', display: 'flex', flexDirection: 'column',
+                  transition: 'all 0.25s ease'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.borderColor = '#e06d3b'
+                  e.currentTarget.style.transform = 'translateY(-3px)'
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(224, 109, 59, 0.12)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.borderColor = '#f1ece4'
+                  e.currentTarget.style.transform = 'translateY(0)'
+                  e.currentTarget.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.03)'
+                }}
+              >
+                {/* Media Thumbnail */}
+                <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                  <span style={{
+                    position: 'absolute', top: 12, left: 12,
+                    fontSize: '0.7rem', padding: '0.25rem 0.65rem', borderRadius: '999px',
+                    background: 'rgba(255, 255, 255, 0.95)',
+                    color: '#e06d3b', fontWeight: 800, border: '1px solid #fed7aa',
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.08)'
+                  }}>
+                    {item.category}
+                  </span>
+                  <span style={{
+                    position: 'absolute', bottom: 10, right: 10,
+                    fontSize: '0.68rem', padding: '0.2rem 0.55rem', borderRadius: '6px',
+                    background: 'rgba(15, 23, 42, 0.8)', color: '#ffffff',
+                    display: 'flex', alignItems: 'center', gap: '0.25rem', fontWeight: 600
+                  }}>
+                    <Clock size={11} /> {item.readTime}
                   </span>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
 
-      {/* ─── Superfoods & Care Routines Tab (Integrated seamlessly) ─── */}
+                {/* Card Details */}
+                <div style={{ padding: '1.4rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div>
+                    <h3 style={{ fontSize: '1.08rem', color: '#0f172a', margin: '0 0 0.55rem', lineHeight: 1.4, fontWeight: 800 }}>
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: '0.84rem', color: '#64748b', lineHeight: 1.55, margin: '0 0 1.25rem' }}>
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                    borderTop: '1px solid #f8fafc', paddingTop: '0.85rem'
+                  }}>
+                    <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                      {item.tags.slice(0, 2).map(tag => (
+                        <span key={tag} style={{
+                          fontSize: '0.68rem', padding: '0.2rem 0.5rem', borderRadius: '999px',
+                          background: '#f8fafc', color: '#64748b', fontWeight: 600, border: '1px solid #e2e8f0'
+                        }}>
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span style={{ fontSize: '0.82rem', color: '#e06d3b', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                      Read Guide &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ─── Superfoods & Care Routines Tab (Integrated seamlessly) ─── */}
       {activeTab === 'superfoods' && (
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '2rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -521,6 +644,7 @@ export default function DietTips({ user }) {
           </div>
         </div>
       )}
+      </div>
 
       {/* ─── Interactive Clinical Article Reader Modal ─── */}
       {selectedArticle && (

@@ -1050,6 +1050,7 @@ function runEdgeInference(scanType, selectedSymptoms, oralType, clinicalAssessme
 
 // ─── Main Diagnostics Component ───────────────────────────────────────────────
 export default function Diagnostics({ user, setActiveTab }) {
+  const [currentStep, setCurrentStep] = useState(1) // 1: Select Scan, 2: Prepare, 3: Capture, 4: Analyze
   const [scanType, setScanType] = useState('eye_only')
   const [imageSrc, setImageSrc] = useState(null)
   const [selectedFile, setSelectedFile] = useState(null)
@@ -1282,6 +1283,7 @@ export default function Diagnostics({ user, setActiveTab }) {
     }
 
     setLoading(false)
+    setCurrentStep(4)
   }
 
   const activeSymptoms = scanType === 'eye_only'
@@ -1294,27 +1296,467 @@ export default function Diagnostics({ user, setActiveTab }) {
     setSelectedSymptoms(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])
 
   return (
-    <div className="animate-fade-in" style={{ paddingBottom: '3rem', maxWidth: 1180, margin: '0 auto' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-        <div>
-          <span className="oura-category-tag">
-            <Sparkles size={12} /> NEURAL COMPUTER VISION
-          </span>
-          <h1 className="page-title" style={{ margin: 0 }}>Clinical AI Screening</h1>
-        </div>
-
-        {results && (
-          <button
-            className="oura-btn oura-btn-outline"
-            style={{ padding: '0.45rem 1rem', fontSize: '0.8rem' }}
-            onClick={() => setIsReportOpen(true)}
-          >
-            <FileText size={14} color="var(--oura-cyan)" /> Export Diagnostic Audit PDF
-          </button>
-        )}
+    <div className="animate-fade-in" style={{ paddingBottom: '3rem', maxWidth: 1180, margin: '0 auto', position: 'relative' }}>
+      {/* ─── Winter Night Snowy Mountain Atmospheric Background (Matching PDF Page 1) ─── */}
+      <div style={{
+        position: 'absolute', top: -20, left: -20, right: -20, height: 380,
+        overflow: 'hidden', pointerEvents: 'none', zIndex: 0, opacity: 0.38
+      }}>
+        <svg viewBox="0 0 1200 380" width="100%" height="100%" preserveAspectRatio="none">
+          {/* Night Sky Stars */}
+          <circle cx="100" cy="45" r="1.5" fill="#ffffff" opacity="0.8" />
+          <circle cx="280" cy="70" r="1.2" fill="#ffffff" opacity="0.6" />
+          <circle cx="480" cy="35" r="2" fill="#ffffff" opacity="0.9" />
+          <circle cx="720" cy="80" r="1.5" fill="#ffffff" opacity="0.75" />
+          <circle cx="940" cy="50" r="1.8" fill="#ffffff" opacity="0.85" />
+          <circle cx="1110" cy="95" r="1.2" fill="#ffffff" opacity="0.5" />
+          {/* Distant Mountain Peak */}
+          <polygon points="0,380 260,160 420,240 560,95 720,220 940,110 1100,210 1200,160 1200,380" fill="#0d2142" />
+          {/* Mountain Snow Caps */}
+          <polygon points="560,95 510,140 610,140" fill="#ffffff" opacity="0.9" />
+          <polygon points="940,110 885,155 990,155" fill="#ffffff" opacity="0.9" />
+          <polygon points="260,160 215,200 300,200" fill="#ffffff" opacity="0.8" />
+          {/* Midground Ridge */}
+          <polygon points="0,380 180,260 380,290 580,210 800,270 1020,230 1200,280 1200,380" fill="#07142b" />
+        </svg>
       </div>
 
-      <DisclaimerBanner text="Dr. Glance uses a deep convolutional model to screen visual feature patterns. Results are not formal clinical diagnoses. Always consult a licensed clinician." />
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* Top 4-Step Stepper matching PDF Page 1 */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.65rem',
+          marginBottom: '2rem',
+          flexWrap: 'wrap'
+        }}>
+          {[
+            { step: 1, label: 'Select Scan' },
+            { step: 2, label: 'Prepare' },
+            { step: 3, label: 'Capture' },
+            { step: 4, label: 'Analyze' }
+          ].map((item, idx) => {
+            const isActive = currentStep === item.step;
+            const isCompleted = currentStep > item.step;
+            return (
+              <React.Fragment key={item.step}>
+                <button
+                  onClick={() => setCurrentStep(item.step)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.5rem 1.15rem',
+                    borderRadius: '999px',
+                    background: isActive
+                      ? 'linear-gradient(135deg, #0284c7, #38bdf8)'
+                      : isCompleted
+                        ? 'rgba(56, 189, 248, 0.15)'
+                        : 'rgba(255, 255, 255, 0.05)',
+                    border: isActive
+                      ? '1px solid #38bdf8'
+                      : isCompleted
+                        ? '1px solid rgba(56, 189, 248, 0.35)'
+                        : '1px solid rgba(255, 255, 255, 0.08)',
+                    color: isActive ? '#07132b' : isCompleted ? '#38bdf8' : '#94a3b8',
+                    fontWeight: isActive ? 800 : 600,
+                    fontSize: '0.82rem',
+                    cursor: 'pointer',
+                    boxShadow: isActive ? '0 0 18px rgba(56, 189, 248, 0.4)' : 'none',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <span style={{
+                    width: 20, height: 20, borderRadius: '50%',
+                    background: isActive ? '#07132b' : isCompleted ? '#38bdf8' : 'rgba(255, 255, 255, 0.1)',
+                    color: isActive ? '#38bdf8' : isCompleted ? '#07132b' : '#94a3b8',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '0.72rem', fontWeight: 800
+                  }}>
+                    {item.step}
+                  </span>
+                  <span>{item.label}</span>
+                </button>
+                {idx < 3 && (
+                  <div style={{
+                    width: 28, height: 2,
+                    background: isCompleted ? '#38bdf8' : 'rgba(255, 255, 255, 0.12)',
+                    borderRadius: 1
+                  }} />
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        {/* ─── STEP 1: SELECT SCAN (EXACT PDF PAGE 1 THEME) ─── */}
+        {currentStep === 1 && (
+          <div className="animate-fade-in">
+            {/* Header */}
+            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+              <h1 style={{ fontSize: '2.35rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.45rem', letterSpacing: '-0.02em' }}>
+                AI Diagnostic Scan
+              </h1>
+              <p style={{ color: '#94a3b8', fontSize: '0.98rem', maxWidth: '600px', margin: '0 auto' }}>
+                Choose your scan type to begin clinical-grade biometrics screening
+              </p>
+            </div>
+
+            {/* Big Two Domain Selection Cards */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '1.75rem',
+              marginBottom: '2.5rem'
+            }}>
+              {/* Eye Scan Card */}
+              <div
+                onClick={() => setScanType('eye_only')}
+                style={{
+                  position: 'relative',
+                  padding: '2.25rem 2rem',
+                  borderRadius: '24px',
+                  background: scanType === 'eye_only'
+                    ? 'linear-gradient(145deg, rgba(14, 27, 54, 0.95), rgba(7, 19, 43, 0.98))'
+                    : 'linear-gradient(145deg, rgba(10, 19, 38, 0.7), rgba(7, 15, 30, 0.85))',
+                  border: scanType === 'eye_only'
+                    ? '2px solid #38bdf8'
+                    : '1px solid rgba(255, 255, 255, 0.08)',
+                  boxShadow: scanType === 'eye_only'
+                    ? '0 12px 40px rgba(56, 189, 248, 0.25)'
+                    : '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  cursor: 'pointer',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                <div style={{
+                  width: 62, height: 62, borderRadius: '18px',
+                  background: 'rgba(56, 189, 248, 0.15)',
+                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.5rem',
+                  color: '#38bdf8'
+                }}>
+                  <Eye size={32} />
+                </div>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
+                  Eye Scan
+                </h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '2.25rem' }}>
+                  Comprehensive eye screening for redness, cataracts, conjunctivitis, and retinal indicators.
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <div style={{
+                    width: 44, height: 44, borderRadius: '50%',
+                    background: scanType === 'eye_only' ? '#38bdf8' : 'rgba(255, 255, 255, 0.06)',
+                    color: scanType === 'eye_only' ? '#07132b' : '#94a3b8',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '1.2rem', fontWeight: 800,
+                    transition: 'all 0.2s ease',
+                  }}>
+                    &rarr;
+                  </div>
+                </div>
+              </div>
+
+              {/* Oral Scan Card */}
+              <div
+                onClick={() => setScanType('mouth_only')}
+                style={{
+                  position: 'relative',
+                  padding: '2.25rem 2rem',
+                  borderRadius: '24px',
+                  background: scanType === 'mouth_only'
+                    ? 'linear-gradient(145deg, rgba(14, 27, 54, 0.95), rgba(7, 19, 43, 0.98))'
+                    : 'linear-gradient(145deg, rgba(10, 19, 38, 0.7), rgba(7, 15, 30, 0.85))',
+                  border: scanType === 'mouth_only'
+                    ? '2px solid #34d399'
+                    : '1px solid rgba(255, 255, 255, 0.08)',
+                  boxShadow: scanType === 'mouth_only'
+                    ? '0 12px 40px rgba(52, 211, 153, 0.25)'
+                    : '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  cursor: 'pointer',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                <div style={{
+                  width: 62, height: 62, borderRadius: '18px',
+                  background: 'rgba(52, 211, 153, 0.15)',
+                  border: '1px solid rgba(52, 211, 153, 0.3)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.5rem',
+                  color: '#34d399'
+                }}>
+                  <Smile size={32} />
+                </div>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
+                  Oral Scan
+                </h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '2.25rem' }}>
+                  Oral cavity screening for plaque, gingivitis, oral lesions, and dental enamel integrity.
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <div style={{
+                    width: 44, height: 44, borderRadius: '50%',
+                    background: scanType === 'mouth_only' ? '#34d399' : 'rgba(255, 255, 255, 0.06)',
+                    color: scanType === 'mouth_only' ? '#07132b' : '#94a3b8',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '1.2rem', fontWeight: 800,
+                    transition: 'all 0.2s ease',
+                  }}>
+                    &rarr;
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* How it works banner */}
+            <div style={{
+              padding: '1.75rem 2rem',
+              borderRadius: '20px',
+              background: 'rgba(15, 27, 51, 0.75)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              marginBottom: '2.5rem'
+            }}>
+              <h4 style={{ fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+                How It Works
+              </h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>1</span>
+                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Capture</strong>
+                  </div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                    Take or upload a clear well-lit image of your eye or oral area.
+                  </p>
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>2</span>
+                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Analyze</strong>
+                  </div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                    Advanced neural vision models evaluate clinical features in milliseconds.
+                  </p>
+                </div>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>3</span>
+                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Get Result</strong>
+                  </div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                    Receive immediate clinical guidance and differential risk classification.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Security Badges & Continue Button */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.25rem'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.78rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255, 255, 255, 0.04)', padding: '0.4rem 0.8rem', borderRadius: '999px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  🔒 On-device processing
+                </span>
+                <span style={{ fontSize: '0.78rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255, 255, 255, 0.04)', padding: '0.4rem 0.8rem', borderRadius: '999px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  🛡️ Privacy by design
+                </span>
+                <span style={{ fontSize: '0.78rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(255, 255, 255, 0.04)', padding: '0.4rem 0.8rem', borderRadius: '999px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  👁️ No unconsented storage
+                </span>
+              </div>
+
+              <button
+                onClick={() => setCurrentStep(2)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.65rem',
+                  padding: '0.85rem 1.9rem',
+                  borderRadius: '999px',
+                  background: 'linear-gradient(135deg, #0284c7, #38bdf8)',
+                  color: '#07132b',
+                  fontSize: '0.95rem',
+                  fontWeight: 800,
+                  border: 'none',
+                  boxShadow: '0 8px 24px rgba(56, 189, 248, 0.35)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <span>Continue to Preparation</span>
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ─── STEP 2: PREPARE (CLINICAL INTAKE & PREPARATION) ─── */}
+        {currentStep === 2 && (
+          <div className="animate-fade-in">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+              <div>
+                <span className="oura-category-tag">
+                  <Sparkles size={12} /> STEP 2 &bull; PREPARATION &amp; CLINICAL INTAKE
+                </span>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  Pre-Scan Preparation
+                </h2>
+              </div>
+              <button
+                className="oura-btn oura-btn-outline"
+                style={{ padding: '0.45rem 1rem', fontSize: '0.8rem' }}
+                onClick={() => setCurrentStep(1)}
+              >
+                &larr; Change Scan Type
+              </button>
+            </div>
+
+            {/* Preparation guidelines card */}
+            <div className="card" style={{ padding: '1.5rem', marginBottom: '1.5rem', borderRadius: '20px' }}>
+              <h3 style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#38bdf8', marginBottom: '1rem' }}>
+                {scanType === 'mouth_only' ? 'Oral Scan Instructions' : 'Eye Scan Instructions'}
+              </h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+                <div style={{ padding: '1rem', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <div style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>💡 Good Lighting</div>
+                  <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>Ensure face is evenly illuminated with natural or bright ambient light. Avoid strong backlights.</p>
+                </div>
+                <div style={{ padding: '1rem', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <div style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>👓 Clear Field</div>
+                  <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>{scanType === 'mouth_only' ? 'Open mouth wide, gently retract lip to expose target gums or teeth.' : 'Remove eyeglasses or colored lenses. Keep eyelids open and gaze straight.'}</p>
+                </div>
+                <div style={{ padding: '1rem', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <div style={{ fontSize: '1.1rem', marginBottom: '0.35rem' }}>🎯 Sharp Focus</div>
+                  <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>Hold device steady approximately 10-15 cm from target. Allow lens to auto-focus.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Mandatory Clinical Intake Gatekeeper */}
+            {!hasRequiredAssessment ? (
+              <div className="card" style={{
+                marginBottom: '1.5rem', padding: '1.5rem',
+                background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(239, 68, 68, 0.08))',
+                border: '1.5px solid rgba(239, 68, 68, 0.5)',
+                borderRadius: '20px',
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem' }}>
+                  <div style={{ width: 50, height: 50, borderRadius: '14px', background: 'rgba(239, 68, 68, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Lock size={24} color="#f87171" />
+                  </div>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#fff', fontWeight: 700 }}>
+                      {scanType === 'mouth_only' ? 'Oral Pre-Screening Intake (8 Questions)' : 'Ocular Pre-Screening Intake (9 Questions)'}
+                    </h3>
+                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#cbd5e1' }}>
+                      Complete this rapid intake questionnaire to calibrate the AI differential baseline.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  className="oura-btn"
+                  style={{
+                    padding: '0.75rem 1.6rem', fontSize: '0.9rem', fontWeight: 700,
+                    background: scanType === 'mouth_only' ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #0284c7, #0369a1)',
+                    color: '#fff', border: 'none'
+                  }}
+                  onClick={() => openAssessmentForCurrentScan()}
+                >
+                  <ClipboardCheck size={18} /> Take Intake Questionnaire
+                </button>
+              </div>
+            ) : (
+              <div className="card" style={{
+                marginBottom: '1.5rem', padding: '1.25rem 1.5rem',
+                background: 'rgba(18, 22, 34, 0.92)',
+                border: '1.5px solid rgba(52, 211, 153, 0.4)',
+                borderLeft: '5px solid #34d399',
+                borderRadius: '16px',
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                  <div style={{ width: 44, height: 44, borderRadius: '12px', background: 'rgba(52, 211, 153, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <CheckCircle2 size={24} color="#34d399" />
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#34d399' }}>
+                      {activeAssessment.trackTitle?.toUpperCase() || 'CLINICAL INTAKE'} VERIFIED
+                    </span>
+                    <div style={{ fontSize: '0.88rem', color: '#fff', fontWeight: 700 }}>
+                      Risk Tier: {activeAssessment.profile?.riskTier || 'Standard Baseline'} ({activeAssessment.profile?.score ?? 20}/100)
+                    </div>
+                  </div>
+                </div>
+                <button
+                  className="oura-btn oura-btn-outline"
+                  style={{ padding: '0.45rem 1rem', fontSize: '0.78rem' }}
+                  onClick={() => openAssessmentForCurrentScan()}
+                >
+                  Update Answers
+                </button>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem' }}>
+              <button
+                className="oura-btn"
+                style={{
+                  padding: '0.85rem 2rem', borderRadius: '999px',
+                  background: 'linear-gradient(135deg, #0284c7, #38bdf8)',
+                  color: '#07132b', fontWeight: 800, border: 'none',
+                  boxShadow: '0 8px 24px rgba(56, 189, 248, 0.35)', cursor: 'pointer'
+                }}
+                onClick={() => setCurrentStep(3)}
+              >
+                Proceed to Camera Capture &rarr;
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ─── STEP 3 & 4: CAPTURE & ANALYZE (FULL CAMERA / UPLOAD & DIAGNOSTIC READOUT) ─── */}
+        {(currentStep === 3 || currentStep === 4) && (
+          <div className="animate-fade-in">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+              <div>
+                <span className="oura-category-tag">
+                  <Sparkles size={12} /> {currentStep === 3 ? 'STEP 3 • IMAGE TELEMETRY CAPTURE' : 'STEP 4 • CLINICAL AI REPORT'}
+                </span>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  {currentStep === 3 ? 'Target Telemetry Capture' : 'Diagnostic Audit & Results'}
+                </h2>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.65rem' }}>
+                <button
+                  className="oura-btn oura-btn-outline"
+                  style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}
+                  onClick={() => setCurrentStep(1)}
+                >
+                  &larr; Back to Selection
+                </button>
+                {results && (
+                  <button
+                    className="oura-btn oura-btn-outline"
+                    style={{ padding: '0.45rem 1rem', fontSize: '0.8rem' }}
+                    onClick={() => setIsReportOpen(true)}
+                  >
+                    <FileText size={14} color="var(--oura-cyan)" /> Export Audit PDF
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <DisclaimerBanner text="Dr. Glance uses a deep convolutional model to screen visual feature patterns. Results are not formal clinical diagnoses. Always consult a licensed clinician." />
 
       {/* ─── Mandatory Clinical Pre-Screening Assessment Gatekeeper (Patient Choice) ─── */}
       {!hasRequiredAssessment ? (
@@ -1769,6 +2211,9 @@ export default function Diagnostics({ user, setActiveTab }) {
             </div>
           )}
         </div>
+      </div>
+          </div>
+        )}
       </div>
 
       {/* scanO care Interactive Pre-Screening Triage Modal ("Know Your Oral & Ocular Type") */}
