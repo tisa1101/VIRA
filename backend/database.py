@@ -29,6 +29,15 @@ class EmailOTP(Base):
     is_verified = Column(Integer, default=0)
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
+class PhoneOTP(Base):
+    __tablename__ = "phone_otps"
+    id = Column(Integer, primary_key=True, index=True)
+    phone = Column(String, index=True)
+    otp_code = Column(String)
+    expires_at = Column(DateTime)
+    is_verified = Column(Integer, default=0)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
 class Feedback(Base):
     __tablename__ = "feedbacks"
     id = Column(Integer, primary_key=True, index=True)
