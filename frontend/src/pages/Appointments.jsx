@@ -67,12 +67,61 @@ const VERIFIED_CLINICAL_SPECIALISTS = [
     image: 'https://images.unsplash.com/photo-1594824813580-c081d454fae0?auto=format&fit=crop&q=80&w=300',
     lat: 28.6315,
     lng: 77.2167
+  },
+  {
+    id: 'scano-doc-4',
+    name: 'Titan Eyeplus & Vision Express Hub',
+    doctor_in_charge: 'Dr. Alok Verma, Senior Optometrist',
+    degree: 'B.Optom, FIACLE',
+    specialty: 'Computer Vision Spectacles, Astigmatism Lenses & Refraction',
+    experience: '8 yrs of experience',
+    rating: 4.8,
+    reviews: 58,
+    phone: '+91 11 4350 9900',
+    address: 'South Extension Part II, New Delhi',
+    availability: 'Walk-ins & Frame fitting available today',
+    verified: true,
+    coins: 150,
+    fee: '₹299',
+    videoAvailable: true,
+    category: 'optical',
+    image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f68?auto=format&fit=crop&q=80&w=300',
+    lat: 28.5702,
+    lng: 77.2215
+  },
+  {
+    id: 'scano-doc-5',
+    name: 'Lenskart Optometry & Refractive Center',
+    doctor_in_charge: 'Dr. Meera Nambiar',
+    degree: 'M.Optom, Refraction Specialist',
+    specialty: 'Zero-Power Blue Cut, High-Index Cylindrical Lenses & Contact Lens Dispensing',
+    experience: '6 yrs of experience',
+    rating: 4.9,
+    reviews: 64,
+    phone: '+91 11 4055 7711',
+    address: 'Connaught Place Block B, New Delhi',
+    availability: '3D Try-On & Eye Test Slots Available',
+    verified: true,
+    coins: 150,
+    fee: '₹199',
+    videoAvailable: true,
+    category: 'optical',
+    image: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&q=80&w=300',
+    lat: 28.6328,
+    lng: 77.2195
   }
 ];
 
 const Appointments = ({ user }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    if (typeof window !== 'undefined' && window.__appointmentCategory) {
+      const initialCat = window.__appointmentCategory;
+      window.__appointmentCategory = null;
+      return initialCat;
+    }
+    return 'all';
+  });
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [activeDoctor, setActiveDoctor] = useState(null);
@@ -142,6 +191,9 @@ const Appointments = ({ user }) => {
     if (selectedCategory === 'ophthal') {
       return doc.specialty.toLowerCase().includes('eye') || doc.specialty.toLowerCase().includes('vision') || doc.specialty.toLowerCase().includes('ophthal') || doc.category === 'ophthal';
     }
+    if (selectedCategory === 'optical') {
+      return doc.specialty.toLowerCase().includes('optic') || doc.specialty.toLowerCase().includes('lens') || doc.specialty.toLowerCase().includes('refraction') || doc.category === 'optical';
+    }
     return true;
   });
 
@@ -179,7 +231,8 @@ const Appointments = ({ user }) => {
         {[
           { id: 'all', label: 'All Verified Specialists' },
           { id: 'dental', label: 'Dental & Oral Surgeons (BDS/MDS)' },
-          { id: 'ophthal', label: 'Ophthalmology & Cornea (MS)' }
+          { id: 'ophthal', label: 'Ophthalmology & Cornea (MS)' },
+          { id: 'optical', label: '👓 Optical Clinics & Lens Shops' }
         ].map(cat => (
           <button
             key={cat.id}

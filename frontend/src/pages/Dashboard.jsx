@@ -142,6 +142,16 @@ function MountainDawnHero({ score = 88, setActiveTab }) {
         <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
             className="oura-btn"
+            onClick={() => setActiveTab && setActiveTab('health-hub')}
+            style={{
+              background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+              color: '#0f172a', fontWeight: 800, boxShadow: '0 4px 20px rgba(56, 189, 248, 0.4)'
+            }}
+          >
+            🏥 Open Health Clinic Hub
+          </button>
+          <button
+            className="oura-btn oura-btn-outline"
             onClick={() => setActiveTab && setActiveTab('scan')}
           >
             Start Clinical Scan
@@ -152,12 +162,6 @@ function MountainDawnHero({ score = 88, setActiveTab }) {
             style={{ borderColor: 'rgba(56, 189, 248, 0.5)', color: '#38bdf8' }}
           >
             Vision Testing Suite
-          </button>
-          <button
-            className="oura-btn oura-btn-outline"
-            onClick={() => setActiveTab && setActiveTab('history')}
-          >
-            Learn more
           </button>
         </div>
       </div>
@@ -440,6 +444,69 @@ export default function Dashboard({ user, setActiveTab }) {
     <div className="animate-fade-in" style={{ maxWidth: 1180, margin: '0 auto', paddingBottom: '3rem' }}>
       {/* ── 1. The Alpine Mountain Dawn Hero (Screen 1) ── */}
       <MountainDawnHero score={88} setActiveTab={setActiveTab} />
+
+      {/* ── Guided Architecture Flow Banner (Matching Clinic Blueprint) ── */}
+      <div style={{
+        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 100%)',
+        border: '1px solid rgba(56, 189, 248, 0.25)',
+        borderRadius: '18px',
+        padding: '1.25rem 1.75rem',
+        marginBottom: '2rem',
+        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35)',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '1rem'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          <div style={{
+            width: 44, height: 44, borderRadius: '12px',
+            background: 'rgba(56, 189, 248, 0.18)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center'
+          }}>
+            <Shield size={24} color="#38bdf8" />
+          </div>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
+                Health Clinic Hub Architecture
+              </span>
+              <span style={{
+                fontSize: '0.68rem', fontWeight: 800, padding: '0.15rem 0.5rem',
+                borderRadius: '6px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399',
+                border: '1px solid rgba(52, 211, 153, 0.3)'
+              }}>
+                Step-by-Step Flow
+              </span>
+            </div>
+            <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+              Registration &amp; Consent → Category (Eye / Oral) → Vision/Tongue &amp; AI Scan → Emergency Triage → Recommendations.
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => setActiveTab && setActiveTab('health-hub')}
+          style={{
+            padding: '0.65rem 1.35rem',
+            borderRadius: '10px',
+            background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+            color: '#0f172a',
+            fontWeight: 800,
+            fontSize: '0.84rem',
+            border: 'none',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            boxShadow: '0 4px 16px rgba(56, 189, 248, 0.35)'
+          }}
+        >
+          <span>Launch Health Hub</span>
+          <ChevronRight size={16} />
+        </button>
+      </div>
 
       {/* ── 2-Column Split: Bento Vitals Matrix + Generative Waveforms ── */}
       <div style={{

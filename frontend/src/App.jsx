@@ -15,6 +15,7 @@ import Reminders from './pages/Reminders'
 import DietTips from './pages/DietTips'
 import LandingPage from './pages/LandingPage'
 import VisionTests from './pages/VisionTests'
+import HealthClinicHub from './pages/HealthClinicHub'
 import TelemetryDrawer from './components/TelemetryDrawer'
 import DrGlanceLogo from './components/DrGlanceLogo'
 
@@ -23,6 +24,7 @@ const NAV_SECTIONS = [
     label: 'CLINICAL',
     items: [
       { key: 'dashboard', icon: Home, label: 'Readiness & Radar' },
+      { key: 'health-hub', icon: Heart, label: 'Health Clinic Hub' },
       { key: 'scan', icon: Camera, label: 'AI Diagnostic Scan' },
       { key: 'symptom-checker', icon: Stethoscope, label: 'Symptom Radar' },
       { key: 'vision-tests', icon: Eye, label: 'Vision Testing Suite' },
@@ -112,6 +114,7 @@ function App() {
   const renderContent = () => {
     switch (activeTab) {
       case 'dashboard':      return <Dashboard user={user} setActiveTab={setActiveTab} />
+      case 'health-hub':     return <HealthClinicHub user={user} setActiveTab={setActiveTab} />
       case 'scan':           return <Diagnostics user={user} setActiveTab={setActiveTab} />
       case 'history':        return <History user={user} />
       case 'appointments':   return <Appointments user={user} />
