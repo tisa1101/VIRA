@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   }
 ]
 
-export default function LandingPage({ onLaunchPortal }) {
+export default function LandingPage({ onLaunchPortal, onOpenLogin }) {
   const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -54,6 +54,7 @@ export default function LandingPage({ onLaunchPortal }) {
       {/* ── 1. Global Sticky Enterprise Header ── */}
       <EnterpriseNavbar
         onLaunchPortal={onLaunchPortal}
+        onOpenLogin={onOpenLogin}
         onOpenDemoModal={() => setDemoModalOpen(true)}
         onNavigateSection={handleNavigateSection}
       />

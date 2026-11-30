@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Eye, Smile, Sparkles, ChevronDown, Menu, X, ArrowRight, Shield, Zap, Stethoscope, Building2, Award } from 'lucide-react'
 import DrGlanceLogo from './DrGlanceLogo'
 
-export default function EnterpriseNavbar({ onLaunchPortal, onOpenDemoModal, onNavigateSection }) {
+export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDemoModal, onNavigateSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState(null)
 
@@ -221,6 +221,28 @@ export default function EnterpriseNavbar({ onLaunchPortal, onOpenDemoModal, onNa
 
         {/* Right Action Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          {/* Sign In / OTP Button */}
+          <button
+            type="button"
+            onClick={onOpenLogin || onLaunchPortal}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              padding: '0.52rem 1.15rem',
+              borderRadius: '9999px',
+              background: 'rgba(56, 189, 248, 0.12)',
+              border: '1px solid rgba(56, 189, 248, 0.35)',
+              color: '#38bdf8',
+              fontSize: '0.84rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <span>Sign In / OTP</span>
+          </button>
+
           {/* Secondary CTA: Launch Full Clinical Portal */}
           <button
             type="button"

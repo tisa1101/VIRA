@@ -56,11 +56,12 @@ const NAV_SECTIONS = [
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
   const [viewMode, setViewMode] = useState(() => {
-    // If URL contains hash #portal or #scan, start directly in portal
-    if (typeof window !== 'undefined' && (window.location.hash === '#portal' || window.location.hash === '#scan')) {
-      return 'portal'
+    // If URL contains hash #login, #portal, or #scan
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash
+      if (hash === '#login' || hash === '#signin') return 'login'
+      if (hash === '#portal' || hash === '#scan') return 'portal'
     }
-    // Default to the world-class enterprise corporate landing page
     return 'landing'
   })
 
@@ -75,11 +76,28 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [telemetryOpen, setTelemetryOpen] = useState(false)
 
+  // Listen to hash routes (#login, #portal, #landing)
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash
+      if (hash === '#login' || hash === '#signin') {
+        setViewMode('login')
+      } else if (hash === '#portal' || hash === '#scan') {
+        setViewMode('portal')
+      } else if (hash === '#landing' || hash === '#home') {
+        setViewMode('landing')
+      }
+    }
+    window.addEventListener('hashchange', handleHash)
+    return () => window.removeEventListener('hashchange', handleHash)
+  }, [])
+
   const handleLogin = (userData) => {
     try {
       localStorage.setItem('drglance_user', JSON.stringify(userData))
     } catch (e) {}
     setUser(userData)
+    setViewMode('portal')
   }
 
   const handleLogout = () => {
@@ -87,19 +105,14 @@ function App() {
       localStorage.removeItem('drglance_user')
     } catch (e) {}
     setUser(null)
-    setViewMode('landing')
+    setViewMode('login')
   }
 
   // Seamless 1-Click Launch into Full Clinical Diagnostics Engine
   const handleLaunchPortal = (targetTab = 'dashboard') => {
     if (!user) {
-      const defaultDoctor = {
-        user_id: 1,
-        name: 'Dr. Tisa (Clinical Reviewer)',
-        email: 'reviewer@drglance.ai',
-        role: 'Clinical Evaluator'
-      }
-      handleLogin(defaultDoctor)
+      setViewMode('login')
+      return
     }
     if (typeof targetTab === 'string') {
       setActiveTab(targetTab)
@@ -108,14 +121,19 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // If user is viewing the Corporate Landing Page
-  if (viewMode === 'landing') {
-    return <LandingPage onLaunchPortal={handleLaunchPortal} />
+  // If user is accessing the Login page or has no active session
+  if (viewMode === 'login' || (!user && viewMode === 'portal')) {
+    return <Login onLogin={handleLogin} onBackToLanding={() => setViewMode('landing')} />
   }
 
-  // If user is accessing the Clinical Portal but has logged out
-  if (!user && viewMode === 'portal') {
-    return <Login onLogin={handleLogin} onBackToLanding={() => setViewMode('landing')} />
+  // If user is viewing the Corporate Landing Page
+  if (viewMode === 'landing') {
+    return (
+      <LandingPage
+        onLaunchPortal={handleLaunchPortal}
+        onOpenLogin={() => setViewMode('login')}
+      />
+    )
   }
 
   const renderContent = () => {

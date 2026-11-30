@@ -27,6 +27,15 @@ export class ErrorBoundary extends React.Component {
     window.location.href = '/'
   }
 
+  handleGoToLogin = () => {
+    try {
+      localStorage.removeItem('drglance_user')
+    } catch (e) {}
+    this.setState({ hasError: false, error: null })
+    window.location.hash = '#login'
+    window.location.reload()
+  }
+
   render() {
     if (this.state.hasError) {
       return (
@@ -87,7 +96,7 @@ export class ErrorBoundary extends React.Component {
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
                 type="button"
-                onClick={this.handleReload}
+                onClick={this.handleGoToLogin}
                 className="oura-btn"
                 style={{
                   display: 'inline-flex',
@@ -98,13 +107,16 @@ export class ErrorBoundary extends React.Component {
                   color: '#090a0f',
                   fontWeight: 700,
                   fontSize: '0.85rem',
+                  borderRadius: '999px',
+                  border: 'none',
+                  cursor: 'pointer'
                 }}
               >
-                <RefreshCw size={15} /> Reload Application
+                🔐 Open Login Page (All Features)
               </button>
               <button
                 type="button"
-                onClick={this.handleReset}
+                onClick={this.handleReload}
                 className="oura-btn-secondary"
                 style={{
                   display: 'inline-flex',
@@ -112,11 +124,19 @@ export class ErrorBoundary extends React.Component {
                   gap: '0.5rem',
                   padding: '0.75rem 1.4rem',
                   fontSize: '0.85rem',
+                  borderRadius: '999px',
+                  cursor: 'pointer'
                 }}
               >
-                <Home size={15} /> Back to Dashboard
+                <RefreshCw size={15} /> Reload
               </button>
             </div>
+
+            {this.state.error && (
+              <div style={{ marginTop: '1.5rem', textAlign: 'left', background: 'rgba(0,0,0,0.4)', padding: '0.75rem 1rem', borderRadius: '10px', fontSize: '0.74rem', color: '#f87171', fontFamily: 'monospace', overflowX: 'auto' }}>
+                {this.state.error?.toString()}
+              </div>
+            )}
           </div>
         </div>
       )

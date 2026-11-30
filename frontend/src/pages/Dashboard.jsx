@@ -33,7 +33,7 @@ function useCountUp(target, duration = 1200) {
 }
 
 // ─── 1. Cinematic Mountain Dawn Hero (Screen 1) ───────────────────────────
-function MountainDawnHero({ score = 88, setActiveTab }) {
+function MountainDawnHero({ score = 88, setActiveTab, user }) {
   const animatedScore = useCountUp(score, 1400)
   const radius = 90
   const circumference = Math.PI * radius
@@ -452,7 +452,7 @@ export default function Dashboard({ user, setActiveTab }) {
   return (
     <div className="animate-fade-in" style={{ maxWidth: 1180, margin: '0 auto', paddingBottom: '3rem' }}>
       {/* ── 1. The Alpine Mountain Dawn Hero (Screen 1) ── */}
-      <MountainDawnHero score={88} setActiveTab={setActiveTab} />
+      <MountainDawnHero score={88} setActiveTab={setActiveTab} user={user} />
 
       {/* ── Guided Architecture Flow Banner (Matching Clinic Blueprint) ── */}
       <div style={{
