@@ -80,6 +80,29 @@ class VisionTestHistory(Base):
     details_json = Column(String)
     timestamp = Column(DateTime, default=datetime.datetime.utcnow)
 
+class EmailNotificationLog(Base):
+    __tablename__ = "email_notifications_log"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, nullable=True)
+    recipient_email = Column(String, index=True)
+    recipient_name = Column(String)
+    subject = Column(String)
+    notification_type = Column(String, default="Daily Checkup & Diet")
+    status = Column(String, default="Delivered")
+    sent_at = Column(DateTime, default=datetime.datetime.utcnow)
+    content_preview = Column(String)
+
+class UserReminderPreference(Base):
+    __tablename__ = "user_reminder_preferences"
+    id = Column(Integer, primary_key=True, index=True)
+    user_email = Column(String, unique=True, index=True)
+    checkup_reminders = Column(Integer, default=1)
+    diet_tips = Column(Integer, default=1)
+    eye_care = Column(Integer, default=1)
+    oral_hygiene = Column(Integer, default=1)
+    preferred_time = Column(String, default="09:00")
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow)
+
 Base.metadata.create_all(bind=engine)
 
 # Safe SQLite table migration helper

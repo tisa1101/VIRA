@@ -4,11 +4,11 @@ import {
   ShieldAlert, Users, Star, MessageSquare, Download, RefreshCw,
   Search, Filter, CheckCircle2, AlertCircle, Clock, Eye, Sparkles,
   Smile, Activity, Calendar, Award, ChevronRight, UserCheck, Trash2,
-  FileText, ShieldCheck, ThumbsUp, Send, Layers, ArrowUpRight
+  FileText, ShieldCheck, ThumbsUp, Send, Layers, ArrowUpRight, Mail
 } from 'lucide-react'
 
 export default function AdminPortal({ user, setActiveTab }) {
-  const [activeSubTab, setActiveSubTab] = useState('users') // 'users', 'feedbacks', 'submit-feedback'
+  const [activeSubTab, setActiveSubTab] = useState('users') // 'users', 'feedbacks', 'notifications', 'submit-feedback'
   const [stats, setStats] = useState({
     total_users: 1,
     total_scans: 0,
@@ -17,10 +17,15 @@ export default function AdminPortal({ user, setActiveTab }) {
     total_vision_tests: 0,
     total_appointments: 0,
     total_feedbacks: 4,
+    total_notifications: 0,
     average_rating: 4.88
   })
   const [users, setUsers] = useState([])
   const [feedbacks, setFeedbacks] = useState([])
+  const [emailLogs, setEmailLogs] = useState([])
+  const [runningBatch, setRunningBatch] = useState(false)
+  const [customEmail, setCustomEmail] = useState('')
+  const [customName, setCustomName] = useState('')
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
@@ -62,6 +67,13 @@ export default function AdminPortal({ user, setActiveTab }) {
       if (fbRes.ok) {
         const fbData = await fbRes.json()
         setFeedbacks(fbData.feedbacks || [])
+      }
+
+      // 4. Email notification logs
+      const logsRes = await fetch(`${API_BASE}/api/reminders/logs`)
+      if (logsRes.ok) {
+        const logsData = await logsRes.json()
+        setEmailLogs(logsData.logs || [])
       }
     } catch (err) {
       console.warn('Admin API sync:', err)
@@ -233,6 +245,10 @@ export default function AdminPortal({ user, setActiveTab }) {
       csvContent += `Feedback,${f.id},"${f.user_name}","${f.user_email}","${f.feature}",${f.rating},"${f.comments.replace(/"/g, '""')}","${f.status}","${f.created_at}"\n`
     })
 
+    emailLogs.forEach(l => {
+      csvContent += `Notification,${l.id},"${l.recipient_name}","${l.recipient_email}","${l.notification_type}",N/A,"${l.content_preview?.replace(/"/g, '""')}","${l.status}","${l.sent_at}"\n`
+    })
+
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement("a")
     link.setAttribute("href", encodedUri)
@@ -240,6 +256,46 @@ export default function AdminPortal({ user, setActiveTab }) {
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
+  }
+
+  // Batch run daily notifications for all registered users
+  const handleTriggerBatchNotifications = async () => {
+    setRunningBatch(true)
+    try {
+      const res = await fetch(`${API_BASE}/api/reminders/trigger-batch-daily-reminders`, { method: 'POST' })
+      const data = await res.json()
+      setStatusMessage(`Successfully dispatched personalized health digests to ${data.dispatched_count} registered patients!`)
+      fetchAdminData()
+      setTimeout(() => setStatusMessage(''), 4500)
+    } catch (err) {
+      console.warn('Batch notifications error:', err)
+    } finally {
+      setRunningBatch(false)
+    }
+  }
+
+  // Send single custom checkup / diet notification
+  const handleSendCustomEmail = async (e) => {
+    e.preventDefault()
+    if (!customEmail) return
+    try {
+      const res = await fetch(`${API_BASE}/api/reminders/send-daily-digest`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: customEmail,
+          name: customName || undefined
+        })
+      })
+      const data = await res.json()
+      setStatusMessage(`Dispatched checkup & diet digest to ${customEmail} (${data.delivery_status})`)
+      setCustomEmail('')
+      setCustomName('')
+      fetchAdminData()
+      setTimeout(() => setStatusMessage(''), 4000)
+    } catch (err) {
+      console.warn('Send custom email error:', err)
+    }
   }
 
   // Seed demo data
@@ -471,6 +527,24 @@ export default function AdminPortal({ user, setActiveTab }) {
             Based on {feedbacks.length} Verified Reviews
           </div>
         </div>
+
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#38bdf8', marginBottom: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Email Dispatches</span>
+            <Mail size={18} />
+          </div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            {stats.total_notifications || emailLogs.length || 0}
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            Checkups &amp; Diet Reminders
+          </div>
+        </div>
       </div>
 
       {/* ── Sub-Navigation Tabs ── */}
@@ -521,6 +595,25 @@ export default function AdminPortal({ user, setActiveTab }) {
             }}
           >
             <Star size={16} color="#fbbf24" /> Patient Feedbacks &amp; Experience ({feedbacks.length})
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab('notifications')}
+            style={{
+              padding: '0.6rem 1.25rem',
+              borderRadius: '10px',
+              background: activeSubTab === 'notifications' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
+              border: activeSubTab === 'notifications' ? '1px solid #38bdf8' : '1px solid transparent',
+              color: activeSubTab === 'notifications' ? '#ffffff' : '#94a3b8',
+              fontWeight: activeSubTab === 'notifications' ? 800 : 500,
+              fontSize: '0.86rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+            }}
+          >
+            <Mail size={16} color="#38bdf8" /> Daily Email Reminders ({emailLogs.length})
           </button>
 
           <button
@@ -854,6 +947,185 @@ export default function AdminPortal({ user, setActiveTab }) {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════ TAB 4: DAILY EMAIL NOTIFICATIONS & DISPATCH AUDIT ═══════════════ */}
+      {activeSubTab === 'notifications' && (
+        <div>
+          {/* Top Control Bar: Batch Trigger & Custom Send */}
+          <div style={{
+            background: 'rgba(15, 23, 42, 0.75)',
+            border: '1px solid rgba(56, 189, 248, 0.25)',
+            borderRadius: '16px',
+            padding: '1.5rem',
+            marginBottom: '1.5rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1.25rem'
+          }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.86rem', marginBottom: '0.25rem' }}>
+                <Mail size={16} /> Automated Daily Patient Health Digest Engine
+              </div>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.25rem' }}>
+                Batch Dispatch &amp; Patient Email Scheduler
+              </h3>
+              <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0, maxWidth: '580px' }}>
+                Analyzes each patient's diagnostic history and condition telemetry to generate personalized diet guidance and routine checkup alerts.
+              </p>
+            </div>
+
+            <button
+              onClick={handleTriggerBatchNotifications}
+              disabled={runningBatch}
+              style={{
+                padding: '0.75rem 1.4rem',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+                border: 'none',
+                color: '#0f172a',
+                fontSize: '0.84rem',
+                fontWeight: 800,
+                cursor: runningBatch ? 'not-allowed' : 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                boxShadow: '0 4px 16px rgba(56, 189, 248, 0.35)'
+              }}
+            >
+              {runningBatch ? <RefreshCw size={16} className="animate-spin" /> : <Send size={16} />}
+              Run Daily Notification Engine for All Users ({users.length})
+            </button>
+          </div>
+
+          {/* Quick Targeted Send Box */}
+          <form onSubmit={handleSendCustomEmail} style={{
+            background: 'rgba(30, 41, 59, 0.5)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            borderRadius: '14px',
+            padding: '1.25rem',
+            marginBottom: '1.5rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '0.75rem'
+          }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc', minWidth: '180px' }}>
+              🎯 Targeted Checkup Email:
+            </span>
+            <input
+              type="text"
+              placeholder="Patient Name (Optional)"
+              value={customName}
+              onChange={(e) => setCustomName(e.target.value)}
+              style={{ flex: '1 1 180px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.8)', border: '1px solid rgba(255, 255, 255, 0.12)', color: '#ffffff', fontSize: '0.82rem' }}
+            />
+            <input
+              type="email"
+              required
+              placeholder="patient@gmail.com"
+              value={customEmail}
+              onChange={(e) => setCustomEmail(e.target.value)}
+              style={{ flex: '1 1 240px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.8)', border: '1px solid rgba(255, 255, 255, 0.12)', color: '#ffffff', fontSize: '0.82rem' }}
+            />
+            <button
+              type="submit"
+              style={{
+                padding: '0.6rem 1.25rem',
+                borderRadius: '8px',
+                background: '#34d399',
+                border: 'none',
+                color: '#0f172a',
+                fontSize: '0.82rem',
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
+            >
+              Send Clinical Alert
+            </button>
+          </form>
+
+          {/* Live Table of Email Logs */}
+          <div style={{
+            background: 'rgba(15, 23, 42, 0.75)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            borderRadius: '18px',
+            overflow: 'hidden'
+          }}>
+            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  Email Dispatch Audit Registry
+                </h3>
+                <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
+                  Real-time log of regular checkup, diet alerts &amp; ciliary strain notifications
+                </p>
+              </div>
+              <span style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 700 }}>
+                {emailLogs.length} Records Logged
+              </span>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
+                <thead>
+                  <tr style={{ background: 'rgba(30, 41, 59, 0.6)', color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                    <th style={{ padding: '0.85rem 1.25rem' }}>Recipient</th>
+                    <th style={{ padding: '0.85rem 1rem' }}>Notification Type</th>
+                    <th style={{ padding: '0.85rem 1rem' }}>Subject Line</th>
+                    <th style={{ padding: '0.85rem 1rem' }}>Diet &amp; Checkup Preview</th>
+                    <th style={{ padding: '0.85rem 1rem' }}>Delivery Status</th>
+                    <th style={{ padding: '0.85rem 1.25rem', textAlign: 'right' }}>Sent At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {emailLogs.length > 0 ? (
+                    emailLogs.map((log, idx) => (
+                      <tr key={log.id || idx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                        <td style={{ padding: '1rem 1.25rem' }}>
+                          <div style={{ fontWeight: 700, color: '#f8fafc' }}>{log.recipient_name || 'Patient'}</div>
+                          <div style={{ fontSize: '0.76rem', color: '#38bdf8' }}>{log.recipient_email}</div>
+                        </td>
+                        <td style={{ padding: '1rem 1rem' }}>
+                          <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', fontWeight: 700 }}>
+                            {log.notification_type}
+                          </span>
+                        </td>
+                        <td style={{ padding: '1rem 1rem', color: '#e2e8f0', fontSize: '0.8rem', maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {log.subject}
+                        </td>
+                        <td style={{ padding: '1rem 1rem', color: '#94a3b8', fontSize: '0.76rem', maxWidth: '280px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {log.content_preview || 'Personalized clinical nutrients'}
+                        </td>
+                        <td style={{ padding: '1rem 1rem' }}>
+                          <span style={{
+                            fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px',
+                            background: log.status?.includes('Delivered') ? 'rgba(52, 211, 153, 0.15)' : 'rgba(251, 191, 36, 0.15)',
+                            color: log.status?.includes('Delivered') ? '#34d399' : '#fbbf24',
+                            fontWeight: 700
+                          }}>
+                            {log.status || 'Delivered'}
+                          </span>
+                        </td>
+                        <td style={{ padding: '1rem 1.25rem', textAlign: 'right', color: '#64748b', fontSize: '0.78rem' }}>
+                          {log.sent_at}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={6} style={{ padding: '2.5rem', textAlign: 'center', color: '#94a3b8' }}>
+                        No email reminders dispatched yet. Click "Run Daily Notification Engine" above to trigger.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

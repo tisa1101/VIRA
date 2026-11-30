@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel
-from database import get_db, User, Feedback, ScanHistory, VisionTestHistory, Appointment
+from database import get_db, User, Feedback, ScanHistory, VisionTestHistory, Appointment, EmailNotificationLog
 import datetime
 from typing import Optional, List
 
@@ -27,6 +27,7 @@ def get_admin_overview(db: Session = Depends(get_db)):
     total_vision_tests = db.query(VisionTestHistory).count()
     total_appointments = db.query(Appointment).count()
     total_feedbacks = db.query(Feedback).count()
+    total_notifications = db.query(EmailNotificationLog).count()
 
     avg_rating_query = db.query(func.avg(Feedback.rating)).scalar()
     avg_rating = round(float(avg_rating_query), 2) if avg_rating_query else 4.85
@@ -43,6 +44,7 @@ def get_admin_overview(db: Session = Depends(get_db)):
         "total_vision_tests": total_vision_tests,
         "total_appointments": total_appointments,
         "total_feedbacks": total_feedbacks,
+        "total_notifications": total_notifications,
         "average_rating": avg_rating,
         "server_time": datetime.datetime.utcnow().isoformat()
     }
@@ -203,6 +205,30 @@ def seed_demo_data(db: Session = Depends(get_db)):
             last_login=datetime.datetime.utcnow()
         )
         db.add(admin_user)
+        db.commit()
+
+    if db.query(EmailNotificationLog).count() == 0:
+        demo_notifications = [
+            EmailNotificationLog(
+                recipient_email="tisab@gmail.com",
+                recipient_name="Dr. Tisa",
+                subject="[VIRA Daily Health] 🥗 Nutrition Therapy & 👁️ Regular Checkup Digest for Dr. Tisa",
+                notification_type="Daily Checkup & Diet Digest",
+                status="Delivered (SMTP TLS)",
+                sent_at=datetime.datetime.utcnow() - datetime.timedelta(hours=2),
+                content_preview="Nutrients: Omega-3s, Lutein & Zeaxanthin | Checkup: Visual Acuity & Refraction (Timed Blur Checkup)"
+            ),
+            EmailNotificationLog(
+                recipient_email="pooja.m@gmail.com",
+                recipient_name="Pooja Mehra",
+                subject="[VIRA Daily Health] 🥗 Nutrition Therapy & 👁️ Regular Checkup Digest for Pooja Mehra",
+                notification_type="Daily Checkup & Diet Digest",
+                status="Delivered (SMTP TLS)",
+                sent_at=datetime.datetime.utcnow() - datetime.timedelta(hours=6),
+                content_preview="Nutrients: Vitamin C, Zinc & Bioflavonoids | Checkup: 6-Month Dental Prophylaxis & Scaling Alert"
+            )
+        ]
+        db.add_all(demo_notifications)
         db.commit()
 
     return {"success": True, "message": "Demo data initialized successfully"}
