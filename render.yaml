@@ -22,8 +22,9 @@ services:
         value: "*"
 
   # ─── VIRA Clinical AI Frontend (Vite React Static Site) ───
-  - type: static_site
+  - type: web
     name: vira-frontend
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
