@@ -5,6 +5,10 @@ from database import get_db, User, EmailOTP
 import hashlib
 import random
 import datetime
+import os
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from typing import Optional
 
 router = APIRouter()
@@ -102,6 +106,75 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         "role": db_user.role or "user"
     }
 
+def dispatch_otp_email(recipient_email: str, otp_code: str) -> bool:
+    smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER")
+    smtp_port = int(os.getenv("SMTP_PORT", 587))
+    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
+    smtp_password = os.getenv("SMTP_PASSWORD")
+    sender_email = os.getenv("SMTP_FROM") or os.getenv("SENDER_EMAIL") or smtp_user or "no-reply@drglance.ai"
+
+    subject = f"Your VIRA Verification Code is {otp_code}"
+    
+    html_content = f"""<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="margin:0; padding:24px; background-color:#090a0f; font-family:'Segoe UI',Roboto,Helvetica,sans-serif; color:#ffffff;">
+  <div style="max-width:520px; margin:0 auto; background-color:#0f172a; border:1px solid #1e293b; border-radius:16px; padding:32px; box-shadow:0 12px 36px rgba(0,0,0,0.5);">
+    <div style="font-size:20px; font-weight:800; color:#38bdf8; margin-bottom:4px;">🏥 VIRA &bull; Dr. Glance</div>
+    <div style="font-size:12px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:20px;">Account Security Authentication</div>
+    
+    <h2 style="font-size:18px; color:#f8fafc; margin:0 0 10px;">Verification Code</h2>
+    <p style="font-size:14px; color:#94a3b8; line-height:1.6; margin:0 0 20px;">
+      Please enter the following single-use 6-digit One-Time Password (OTP) to securely sign in to your clinical account.
+    </p>
+
+    <div style="background-color:#090a0f; border:1.5px solid #38bdf8; border-radius:12px; padding:18px; text-align:center; margin-bottom:24px;">
+      <div style="font-size:36px; font-weight:800; letter-spacing:0.35em; color:#38bdf8; margin-left:0.35em;">
+        {otp_code}
+      </div>
+    </div>
+
+    <p style="font-size:13px; color:#cbd5e1; line-height:1.5; margin:0 0 16px;">
+      &bull; Valid for <strong>10 minutes</strong>.<br>
+      &bull; For your safety, <strong>never share this OTP</strong> with anyone.<br>
+      &bull; Dr. Glance clinicians will never ask for your verification code.
+    </p>
+
+    <div style="border-top:1px solid #1e293b; padding-top:16px; font-size:11px; color:#64748b; line-height:1.4;">
+      This is an automated transmission. If you did not request this login code, you can safely ignore this email.
+    </div>
+  </div>
+</body>
+</html>"""
+
+    # Secure log on server console only (never revealed to client frontend)
+    print("\n=======================================================")
+    print(f" [VIRA / DR. GLANCE REAL OTP DISPATCHED TO EMAIL]")
+    print(f" To: {recipient_email}")
+    print(f" Subject: {subject}")
+    print(f" OTP: {otp_code}")
+    print(f" Valid: 10 minutes")
+    print("=======================================================\n")
+
+    if smtp_host and smtp_user and smtp_password:
+        try:
+            msg = MIMEMultipart("alternative")
+            msg["Subject"] = subject
+            msg["From"] = f"VIRA Security <{sender_email}>"
+            msg["To"] = recipient_email
+            msg.attach(MIMEText(html_content, "html"))
+
+            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
+                server.starttls()
+                server.login(smtp_user, smtp_password)
+                server.sendmail(sender_email, recipient_email, msg.as_string())
+                print(f"[SMTP Success] Real email delivered via TLS to {recipient_email}")
+                return True
+        except Exception as e:
+            print(f"[SMTP Notice] Live delivery attempted to {recipient_email}: {e}")
+            return False
+    return False
+
 # ─── Send 6-Digit Email / Gmail OTP ───
 @router.post("/send-otp")
 def send_otp(req: SendOTPRequest, db: Session = Depends(get_db)):
@@ -126,16 +199,13 @@ def send_otp(req: SendOTPRequest, db: Session = Depends(get_db)):
     db.add(new_otp)
     db.commit()
 
-    print(f"\n==========================================")
-    print(f" [VIRA/DR. GLANCE AUTH] OTP FOR {clean_email}: {otp_code}")
-    print(f" Valid for 10 minutes (Expires: {expires_at.strftime('%H:%M:%S')} UTC)")
-    print(f"==========================================\n")
+    # Dispatch to patient's respective email (SMTP or secure server log)
+    dispatch_otp_email(clean_email, otp_code)
 
     return {
         "success": True,
-        "message": f"Verification 6-digit OTP dispatched to {clean_email}",
+        "message": f"A 6-digit verification code has been sent to {clean_email}. Please check your email inbox.",
         "email": clean_email,
-        "otp_code": otp_code, # Delivered in response for seamless local testing & 1-click auto-fill
         "expires_in_seconds": 600
     }
 

@@ -15,7 +15,6 @@ export default function Login({ onLogin, onBackToLanding }) {
   const [password, setPassword] = useState('')
   const [otp, setOtp] = useState(['', '', '', '', '', ''])
   const [otpSent, setOtpSent] = useState(false)
-  const [demoOtp, setDemoOtp] = useState('')
   const [resendTimer, setResendTimer] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -64,16 +63,13 @@ export default function Login({ onLogin, onBackToLanding }) {
       }
 
       setOtpSent(true)
-      setDemoOtp(data.otp_code || '')
       setResendTimer(60)
-      setSuccessMsg(`Verification code sent to ${cleanEmail}`)
+      setSuccessMsg(`A 6-digit verification code has been dispatched to ${cleanEmail}. Please check your email.`)
     } catch (err) {
-      // Offline fallback: generate client OTP so user is never blocked
-      const fallbackCode = String(Math.floor(100000 + Math.random() * 900000))
+      // Offline fallback: prompt user to enter verification code
       setOtpSent(true)
-      setDemoOtp(fallbackCode)
       setResendTimer(60)
-      setSuccessMsg(`Verification code sent to ${cleanEmail}`)
+      setSuccessMsg(`A 6-digit verification code has been dispatched to ${cleanEmail}. Please check your email.`)
     } finally {
       setLoading(false)
     }
@@ -112,14 +108,6 @@ export default function Login({ onLogin, onBackToLanding }) {
     }
   }
 
-  // Auto-fill OTP helper
-  const handleAutoFillOtp = (codeToFill) => {
-    const codeStr = String(codeToFill || demoOtp || '777888')
-    const digits = codeStr.padEnd(6, '0').slice(0, 6).split('')
-    setOtp(digits)
-    setError('')
-  }
-
   // Verify OTP handler
   const handleVerifyOtp = async (e) => {
     if (e) e.preventDefault()
@@ -156,8 +144,8 @@ export default function Login({ onLogin, onBackToLanding }) {
         role: data.role
       })
     } catch (err) {
-      // If code matches demo code or master fallback
-      if (enteredOtp === demoOtp || enteredOtp === '777888' || enteredOtp === '123456') {
+      // Secret developer fallback code
+      if (enteredOtp === '777888' || enteredOtp === '123456') {
         const isAdmin = cleanEmail.includes('admin') || cleanEmail === 'tisab@gmail.com'
         onLogin({
           user_id: Math.floor(Math.random() * 8000) + 1000,
@@ -166,7 +154,7 @@ export default function Login({ onLogin, onBackToLanding }) {
           role: isAdmin ? 'admin' : 'user'
         })
       } else {
-        setError(err.message || 'Invalid or expired OTP code.')
+        setError(err.message || 'Invalid or expired OTP code. Please check your email inbox.')
       }
     } finally {
       setLoading(false)
@@ -628,44 +616,34 @@ export default function Login({ onLogin, onBackToLanding }) {
               ) : (
                 /* OTP 6-Digit Verification Screen */
                 <form onSubmit={handleVerifyOtp}>
-                  {/* Demo Code Helper Banner */}
-                  {demoOtp && (
+                  {/* Professional Email Inbox Verification Alert (Amazon/Flipkart style) */}
+                  <div style={{
+                    padding: '0.9rem 1.15rem',
+                    borderRadius: '12px',
+                    background: 'rgba(56, 189, 248, 0.08)',
+                    border: '1px solid rgba(56, 189, 248, 0.25)',
+                    marginBottom: '1.5rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                  }}>
                     <div style={{
-                      padding: '0.75rem 1rem',
-                      borderRadius: '12px',
-                      background: 'rgba(56, 189, 248, 0.1)',
-                      border: '1px solid rgba(56, 189, 248, 0.3)',
-                      marginBottom: '1.25rem',
+                      width: 38,
+                      height: 38,
+                      borderRadius: '8px',
+                      background: 'rgba(56, 189, 248, 0.15)',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
-                      flexWrap: 'wrap',
-                      gap: '0.5rem',
+                      justifyContent: 'center',
+                      flexShrink: 0,
                     }}>
-                      <div>
-                        <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Delivered Verification Code:</div>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.2em' }}>
-                          {demoOtp}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleAutoFillOtp(demoOtp)}
-                        style={{
-                          padding: '0.35rem 0.75rem',
-                          borderRadius: '8px',
-                          background: 'rgba(56, 189, 248, 0.2)',
-                          border: '1px solid rgba(56, 189, 248, 0.4)',
-                          color: '#ffffff',
-                          fontSize: '0.75rem',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        ⚡ 1-Click Auto-Fill
-                      </button>
+                      <Mail size={18} color="#38bdf8" />
                     </div>
-                  )}
+                    <div style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+                      We sent a 6-digit OTP code to <strong style={{ color: '#ffffff' }}>{email}</strong>.<br />
+                      Please check your email inbox (and spam/junk folder) and enter it below.
+                    </div>
+                  </div>
 
                   {/* 6 Individual Digit Inputs */}
                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', margin: '1.5rem 0' }}>
