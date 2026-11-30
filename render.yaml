@@ -1,0 +1,41 @@
+services:
+  # ─── VIRA Clinical AI Backend (FastAPI) ───
+  - type: web
+    name: vira-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GMAIL_USER
+        value: tisabiswal29@gmail.com
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        value: tisabiswal29@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+  # ─── VIRA Clinical AI Frontend (Vite React) ───
+  - type: web
+    name: vira-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: vira-backend
+          property: host
