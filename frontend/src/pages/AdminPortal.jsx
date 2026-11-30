@@ -8,6 +8,58 @@ import {
 } from 'lucide-react'
 
 export default function AdminPortal({ user, setActiveTab }) {
+  // Strict Security Check: Admin Portal is strictly restricted to tisabiswal29@gmail.com
+  const isAuthorizedAdmin = user?.email?.toLowerCase() === 'tisabiswal29@gmail.com' && user?.role === 'admin'
+
+  if (!isAuthorizedAdmin) {
+    return (
+      <div style={{
+        minHeight: '75vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2rem',
+        textAlign: 'center',
+        color: '#ffffff'
+      }}>
+        <div style={{
+          maxWidth: '460px',
+          padding: '2.5rem 2rem',
+          borderRadius: '20px',
+          background: 'rgba(15, 23, 42, 0.85)',
+          border: '1px solid rgba(239, 68, 68, 0.35)',
+          boxShadow: '0 20px 50px rgba(0,0,0,0.6)'
+        }}>
+          <div style={{ width: 56, height: 56, borderRadius: '16px', background: 'rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
+            <ShieldAlert size={28} color="#ef4444" />
+          </div>
+          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.6rem', color: '#fca5a5' }}>
+            Restricted Admin Area
+          </h2>
+          <p style={{ fontSize: '0.85rem', color: '#94a3b8', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+            This clinical management console is strictly restricted to administrator <strong style={{ color: '#38bdf8' }}>tisabiswal29@gmail.com</strong>.
+          </p>
+          <button
+            type="button"
+            onClick={() => setActiveTab && setActiveTab('dashboard')}
+            style={{
+              padding: '0.75rem 1.5rem',
+              borderRadius: '12px',
+              background: 'linear-gradient(135deg, #38bdf8, #0284c7)',
+              border: 'none',
+              color: '#0f172a',
+              fontSize: '0.85rem',
+              fontWeight: 800,
+              cursor: 'pointer'
+            }}
+          >
+            ← Return to Dashboard
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   const [activeSubTab, setActiveSubTab] = useState('users') // 'users', 'feedbacks', 'notifications', 'submit-feedback'
   const [stats, setStats] = useState({
     total_users: 1,

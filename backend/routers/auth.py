@@ -55,22 +55,11 @@ class GoogleAuthRequest(BaseModel):
     avatar: Optional[str] = None
 
 ADMIN_EMAILS = [
-    "admin@drglance.com",
-    "admin@vira.health",
-    "admin@gmail.com",
-    "reviewer@drglance.ai",
-    "tisab@gmail.com",
-    "tisabiswal29@gmail.com",
-    "tisa1101@gmail.com"
+    "tisabiswal29@gmail.com"
 ]
 
 def is_admin_email(email: str) -> bool:
-    clean = email.strip().lower()
-    if clean in ADMIN_EMAILS:
-        return True
-    if clean.startswith("admin@") or clean.startswith("administrator@"):
-        return True
-    return False
+    return email.strip().lower() == "tisabiswal29@gmail.com"
 
 # ─── Standard Password Signup ───
 @router.post("/signup")
@@ -101,18 +90,46 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
         "role": new_user.role
     }
 
-# ─── Standard Password Login ───
+# ─── Standard Password Login (Strict Admin: tisabiswal29@gmail.com / bububaby) ───
 @router.post("/login")
 def login(user: UserLogin, db: Session = Depends(get_db)):
     clean_email = user.email.strip().lower()
     db_user = db.query(User).filter(User.email == clean_email).first()
+
+    # Sole Administrator access check
+    if clean_email == "tisabiswal29@gmail.com":
+        if user.password != "bububaby":
+            raise HTTPException(status_code=400, detail="Incorrect email or password")
+        
+        if not db_user:
+            db_user = User(
+                email=clean_email,
+                name="Tisa Biswal",
+                hashed_password=hash_password("bububaby"),
+                role="admin",
+                created_at=datetime.datetime.utcnow(),
+                last_login=datetime.datetime.utcnow()
+            )
+            db.add(db_user)
+        else:
+            db_user.hashed_password = hash_password("bububaby")
+            db_user.role = "admin"
+            db_user.last_login = datetime.datetime.utcnow()
+        db.commit()
+        db.refresh(db_user)
+        return {
+            "message": "Admin login successful",
+            "user_id": db_user.id,
+            "name": db_user.name,
+            "email": db_user.email,
+            "role": "admin"
+        }
+
+    # All other users / patients
     if not db_user or db_user.hashed_password != hash_password(user.password):
         raise HTTPException(status_code=400, detail="Incorrect email or password")
     
-    # Auto-promote if admin email
-    if is_admin_email(clean_email) and db_user.role != "admin":
-        db_user.role = "admin"
-
+    db_user.role = "user"
     db_user.last_login = datetime.datetime.utcnow()
     db.commit()
     return {
@@ -120,7 +137,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         "user_id": db_user.id,
         "name": db_user.name,
         "email": db_user.email,
-        "role": db_user.role or "user"
+        "role": "user"
     }
 
 def dispatch_otp_email(recipient_email: str, otp_code: str) -> tuple[bool, str]:
@@ -490,8 +507,8 @@ def verify_phone_otp(req: VerifyPhoneOTPRequest, db: Session = Depends(get_db)):
     # Find or create user by phone
     db_user = db.query(User).filter(User.phone == clean_phone).first()
 
-    # If phone belongs to admin test numbers
-    role = "admin" if clean_phone in ["9999999999", "9876543210"] else "user"
+    # Phone users are always standard patient/user role
+    role = "user"
 
     if not db_user:
         displayName = req.name.strip() if req.name else f"Patient (+91 {clean_phone[-4:]})"

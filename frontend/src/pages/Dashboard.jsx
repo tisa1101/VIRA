@@ -163,7 +163,7 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
           >
             Vision Testing Suite
           </button>
-          {user?.role === 'admin' && (
+          {(user?.role === 'admin' && user?.email?.toLowerCase() === 'tisabiswal29@gmail.com') && (
             <button
               className="oura-btn oura-btn-outline"
               onClick={() => setActiveTab && setActiveTab('admin-portal')}

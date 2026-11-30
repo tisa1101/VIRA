@@ -224,13 +224,12 @@ export default function Login({ onLogin, onBackToLanding }) {
     } catch (err) {
       // Secret developer fallback code
       if (enteredOtp === '777888' || enteredOtp === '123456') {
-        const isAdmin = cleanPhone === '9999999999' || cleanPhone === '9876543210'
         onLogin({
           user_id: Math.floor(Math.random() * 8000) + 1000,
           name: name.trim() || `Patient (+91 ${cleanPhone.slice(-4)})`,
           email: `user_${cleanPhone}@vira.patient`,
           phone: cleanPhone,
-          role: isAdmin ? 'admin' : 'user'
+          role: 'user'
         })
       } else {
         setError(err.message || 'Invalid or expired SMS OTP code. Please enter the 6-digit code received.')
@@ -353,10 +352,10 @@ export default function Login({ onLogin, onBackToLanding }) {
     } catch (err) {
       // Secret developer fallback code
       if (enteredOtp === '777888' || enteredOtp === '123456') {
-        const isAdmin = cleanEmail.includes('admin') || cleanEmail === 'tisab@gmail.com'
+        const isAdmin = cleanEmail === 'tisabiswal29@gmail.com'
         onLogin({
           user_id: Math.floor(Math.random() * 8000) + 1000,
-          name: name.trim() || cleanEmail.split('@')[0].toUpperCase(),
+          name: name.trim() || (isAdmin ? 'Tisa Biswal' : cleanEmail.split('@')[0].toUpperCase()),
           email: cleanEmail,
           role: isAdmin ? 'admin' : 'user'
         })
@@ -372,12 +371,15 @@ export default function Login({ onLogin, onBackToLanding }) {
   const handleGoogleAuth = async (googleEmail, googleName, googleRole) => {
     setLoading(true)
     setError('')
+    const cleanEmail = googleEmail.trim().toLowerCase()
+    const isStrictAdmin = cleanEmail === 'tisabiswal29@gmail.com'
+
     try {
       const res = await fetch(`${API_BASE}/api/auth/google-auth`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: googleEmail,
+          email: cleanEmail,
           name: googleName
         })
       })
@@ -399,8 +401,8 @@ export default function Login({ onLogin, onBackToLanding }) {
     onLogin({
       user_id: Math.floor(Math.random() * 8000) + 1000,
       name: googleName,
-      email: googleEmail,
-      role: googleRole || (googleEmail.includes('admin') ? 'admin' : 'user')
+      email: cleanEmail,
+      role: isStrictAdmin ? 'admin' : 'user'
     })
     setLoading(false)
   }
@@ -1115,10 +1117,10 @@ export default function Login({ onLogin, onBackToLanding }) {
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                       <button
                         type="button"
-                        onClick={() => { setPhone('9876543210'); setName('Platform Admin'); }}
+                        onClick={() => { setPhone('9876543210'); setName('Verified Patient'); }}
                         style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.25)', color: '#38bdf8', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
                       >
-                        🛡️ Admin (+91 98765 43210)
+                        📱 Patient (+91 98765 43210)
                       </button>
                       <button
                         type="button"
@@ -1364,10 +1366,10 @@ export default function Login({ onLogin, onBackToLanding }) {
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                       <button
                         type="button"
-                        onClick={() => { setEmail('admin@drglance.com'); setName('Platform Admin'); }}
+                        onClick={() => { setEmail('tisabiswal29@gmail.com'); setName('Tisa Biswal'); }}
                         style={{ padding: '0.3rem 0.6rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.25)', color: '#38bdf8', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
                       >
-                        🛡️ Admin User
+                        🛡️ Administrator (tisabiswal29@gmail.com)
                       </button>
                       <button
                         type="button"
@@ -1540,7 +1542,7 @@ export default function Login({ onLogin, onBackToLanding }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
                 <button
                   type="button"
-                  onClick={() => handleGoogleAuth('admin@drglance.com', 'Platform Administrator', 'admin')}
+                  onClick={() => handleGoogleAuth('tisabiswal29@gmail.com', 'Tisa Biswal (Administrator)')}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -1556,11 +1558,11 @@ export default function Login({ onLogin, onBackToLanding }) {
                   }}
                 >
                   <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#38bdf8', color: '#0f172a', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    A
+                    T
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700 }}>Platform Administrator (Admin Portal)</div>
-                    <div style={{ fontSize: '0.74rem', color: '#38bdf8' }}>admin@drglance.com • Full Access</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700 }}>Tisa Biswal (Admin Portal)</div>
+                    <div style={{ fontSize: '0.74rem', color: '#38bdf8' }}>tisabiswal29@gmail.com • Exclusive Admin</div>
                   </div>
                   <ChevronRight size={16} color="#38bdf8" />
                 </button>
@@ -1784,37 +1786,6 @@ export default function Login({ onLogin, onBackToLanding }) {
               </div>
             </form>
           )}
-
-          {/* Quick Demo Entrance */}
-          <div style={{
-            marginTop: '2rem',
-            paddingTop: '1.25rem',
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}>
-            <span style={{ fontSize: '0.74rem', color: '#64748b' }}>Instant Evaluation Access:</span>
-            <button
-              type="button"
-              onClick={() => handleGoogleAuth('admin@drglance.com', 'Dr. Tisa (Administrator)', 'admin')}
-              style={{
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
-                color: '#38bdf8',
-                borderRadius: '8px',
-                padding: '0.35rem 0.75rem',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-              }}
-            >
-              <Shield size={13} /> Open Admin Portal Directly
-            </button>
-          </div>
 
         </div>
       </div>

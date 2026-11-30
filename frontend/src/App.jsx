@@ -229,8 +229,8 @@ function App() {
             <span className="nav-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Engine Telemetry</span>
           </div>
 
-          {/* Quick Admin Portal Pill */}
-          {user?.role === 'admin' && (
+          {/* Quick Admin Portal Pill - Strictly restricted to tisabiswal29@gmail.com */}
+          {(user?.role === 'admin' && user?.email?.toLowerCase() === 'tisabiswal29@gmail.com') && (
             <div
               className="nav-item"
               onClick={() => setActiveTab('admin-portal')}
