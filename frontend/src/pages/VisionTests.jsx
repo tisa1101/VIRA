@@ -242,6 +242,9 @@ export default function VisionTests({ user, setActiveTab }) {
   const [acuityDirection, setAcuityDirection] = useState('right')
   const [acuityCorrectCount, setAcuityCorrectCount] = useState(0)
   const [acuityAttemptCount, setAcuityAttemptCount] = useState(0)
+  const [acuityBlurred, setAcuityBlurred] = useState(false)
+  const [acuityTimeRemaining, setAcuityTimeRemaining] = useState(3.0)
+  const acuityTimerRef = useRef(null)
 
   const [rabkinPlateIdx, setRabkinPlateIdx] = useState(0)
   const [rabkinAnswers, setRabkinAnswers] = useState([])
@@ -282,6 +285,34 @@ export default function VisionTests({ user, setActiveTab }) {
   useEffect(() => {
     loadJournal()
   }, [])
+
+  // Acuity Timed Presentation Window & Blur Effect (Authentic Clinical Tachistoscopic Exposure)
+  useEffect(() => {
+    if (examState !== 'testing') return
+    const currentStep = SERIAL_STEPS[serialStepIndex]
+    if (currentStep?.pillar !== 'acuity') return
+
+    // Reset blur and timer when acuity presentation changes
+    setAcuityBlurred(false)
+    setAcuityTimeRemaining(3.0)
+
+    if (acuityTimerRef.current) clearInterval(acuityTimerRef.current)
+
+    acuityTimerRef.current = setInterval(() => {
+      setAcuityTimeRemaining((prev) => {
+        if (prev <= 0.1) {
+          setAcuityBlurred(true)
+          clearInterval(acuityTimerRef.current)
+          return 0
+        }
+        return +(prev - 0.1).toFixed(1)
+      })
+    }, 100)
+
+    return () => {
+      if (acuityTimerRef.current) clearInterval(acuityTimerRef.current)
+    }
+  }, [examState, serialStepIndex, acuityLvlIdx, acuityAttemptCount, acuityDirection])
 
   // Save Record Helper
   const persistReportToBackend = async (reportObj) => {
@@ -337,6 +368,9 @@ export default function VisionTests({ user, setActiveTab }) {
       setAcuityCorrectCount(0)
       setAcuityAttemptCount(0)
       setAcuityDirection(LANDOLT_DIRECTIONS[Math.floor(Math.random() * 4)])
+      setAcuityBlurred(false)
+      setAcuityTimeRemaining(3.0)
+      if (acuityTimerRef.current) clearInterval(acuityTimerRef.current)
     } else if (type === 'daltonism') {
       setRabkinPlateIdx(0)
       setRabkinAnswers([])
@@ -463,6 +497,10 @@ export default function VisionTests({ user, setActiveTab }) {
 
   // Visual Acuity Answer Handler
   const handleAcuityDirAnswer = (selectedDir) => {
+    if (acuityTimerRef.current) clearInterval(acuityTimerRef.current)
+    setAcuityBlurred(false)
+    setAcuityTimeRemaining(3.0)
+
     const isCorrect = selectedDir === acuityDirection
     const newCorrect = isCorrect ? acuityCorrectCount + 1 : acuityCorrectCount
     const newAttempts = acuityAttemptCount + 1
@@ -904,19 +942,41 @@ export default function VisionTests({ user, setActiveTab }) {
                     display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                     padding: '0.4rem 0.85rem', borderRadius: '8px',
                     background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.25)',
-                    color: '#38bdf8', fontSize: '0.82rem', fontWeight: 700, marginBottom: '1.5rem'
+                    color: '#38bdf8', fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.85rem'
                   }}>
                     <span>Target: {activeStep.eye}</span> • <span>Level {acuityLvlIdx + 1}/{ACUITY_LEVELS.length}</span> • <span>Acuity: {ACUITY_LEVELS[acuityLvlIdx].level.toFixed(1)} ({ACUITY_LEVELS[acuityLvlIdx].snellen})</span>
                   </div>
 
-                  {/* High Precision Landolt C Optotype Box */}
+                  {/* Exposure Countdown Timer Badge */}
+                  <div style={{ marginBottom: '1.25rem' }}>
+                    <div style={{
+                      display: 'inline-flex', alignItems: 'center', gap: '0.45rem',
+                      padding: '0.3rem 0.85rem', borderRadius: '999px',
+                      background: acuityBlurred ? 'rgba(239, 68, 68, 0.15)' : 'rgba(56, 189, 248, 0.15)',
+                      border: `1px solid ${acuityBlurred ? 'rgba(239, 68, 68, 0.35)' : 'rgba(56, 189, 248, 0.35)'}`,
+                      color: acuityBlurred ? '#f87171' : '#38bdf8',
+                      fontSize: '0.78rem', fontWeight: 800,
+                      transition: 'all 0.3s ease'
+                    }}>
+                      <Clock size={14} />
+                      {acuityBlurred ? (
+                        <span>Optotype Blurred (Fixation Time Expired)</span>
+                      ) : (
+                        <span>Fixation Window: {acuityTimeRemaining.toFixed(1)}s before blur</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* High Precision Landolt C Optotype Box with Timed Auto-Blur */}
                   <div style={{
+                    position: 'relative',
                     width: '280px', height: '240px',
-                    margin: '0 auto 1.75rem',
+                    margin: '0 auto 1.5rem',
                     background: '#ffffff',
                     borderRadius: '16px',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)'
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)',
+                    overflow: 'hidden'
                   }}>
                     <svg
                       viewBox="0 0 200 200"
@@ -924,7 +984,9 @@ export default function VisionTests({ user, setActiveTab }) {
                       height={ACUITY_LEVELS[acuityLvlIdx].sizePx * 2}
                       style={{
                         transform: `rotate(${LANDOLT_ROTATIONS[acuityDirection]}deg)`,
-                        transition: 'transform 0.15s ease'
+                        transition: 'transform 0.15s ease, filter 0.4s ease, opacity 0.4s ease',
+                        filter: acuityBlurred ? 'blur(16px)' : 'none',
+                        opacity: acuityBlurred ? 0.18 : 1
                       }}
                     >
                       <path
@@ -932,6 +994,24 @@ export default function VisionTests({ user, setActiveTab }) {
                         d="M94.765,199.813C74.395,198.605 54.443,191.047 38.381,178.454 6.303,153.306 -7.311,111.615 3.842,72.683 12.842,41.271 36.849,16.135 68.045,5.462c21.285,-7.282 44.687,-7.282 65.972,0 31.203,10.675 55.201,35.802 64.203,67.222 0.441,1.541 0.998,3.656 1.237,4.702 0.239,1.045 0.481,2.059 0.539,2.252 0.099,0.333 -0.953,0.349 -20.845,0.3l-20.95,-0.051 -0.7,-1.801c-3.19,-8.205 -9.145,-16.705 -15.845,-22.616 -9.352,-8.251 -19.594,-12.987 -32.335,-14.953 -3.961,-0.611 -12.618,-0.611 -16.579,0 -10.816,1.669 -20.002,5.425 -28.124,11.5 -12.985,9.712 -21.081,23.314 -23.672,39.772 -0.617,3.921 -0.617,12.49 0,16.411 2.591,16.458 10.687,30.06 23.672,39.772 8.122,6.075 17.308,9.831 28.124,11.5 3.961,0.611 12.618,0.611 16.579,0 12.741,-1.966 22.983,-6.702 32.335,-14.953 6.699,-5.911 12.655,-14.411 15.845,-22.616l0.7,-1.801 20.95,-0.051c19.892,-0.048 20.945,-0.033 20.845,0.3 -0.058,0.193 -0.3,1.206 -0.539,2.252 -6.617,28.979 -27.112,54.412 -54.261,67.338 -15.966,7.602 -32.881,10.913 -50.43,9.872z"
                       />
                     </svg>
+
+                    {/* Blurred State Overlay */}
+                    {acuityBlurred && (
+                      <div style={{
+                        position: 'absolute', inset: 0,
+                        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                        background: 'rgba(255, 255, 255, 0.88)', backdropFilter: 'blur(3px)',
+                        padding: '1rem', textAlign: 'center'
+                      }}>
+                        <Clock size={24} color="#0284c7" style={{ marginBottom: '0.35rem' }} />
+                        <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a' }}>
+                          Fixation Window Ended
+                        </div>
+                        <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '0.2rem', maxWidth: '200px' }}>
+                          Optotype blurred for genuine acuity measurement.
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginBottom: '1.25rem' }}>
@@ -960,7 +1040,42 @@ export default function VisionTests({ user, setActiveTab }) {
                     ))}
                   </div>
 
-                  <div style={{ marginTop: '1.25rem' }}>
+                  <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.65rem' }}>
+                    {acuityBlurred && (
+                      <button
+                        onClick={() => {
+                          setAcuityBlurred(false)
+                          setAcuityTimeRemaining(1.5)
+                          if (acuityTimerRef.current) clearInterval(acuityTimerRef.current)
+                          acuityTimerRef.current = setInterval(() => {
+                            setAcuityTimeRemaining((prev) => {
+                              if (prev <= 0.1) {
+                                setAcuityBlurred(true)
+                                clearInterval(acuityTimerRef.current)
+                                return 0
+                              }
+                              return +(prev - 0.1).toFixed(1)
+                            })
+                          }, 100)
+                        }}
+                        style={{
+                          background: 'rgba(56, 189, 248, 0.12)',
+                          border: '1px solid rgba(56, 189, 248, 0.3)',
+                          color: '#38bdf8',
+                          padding: '0.4rem 0.95rem',
+                          borderRadius: '8px',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem'
+                        }}
+                      >
+                        <RefreshCw size={13} /> Peek Again (Re-expose for 1.5s)
+                      </button>
+                    )}
+
                     <button
                       onClick={() => handleAcuityDirAnswer('CANNOT_SEE')}
                       style={{
