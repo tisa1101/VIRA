@@ -13,7 +13,7 @@ import os
 load_dotenv()
 
 # Import internal modules
-from routers import analysis, chat, reminders, diet, auth, history, appointments, facilities
+from routers import analysis, chat, reminders, diet, auth, history, appointments, facilities, vision_tests
 
 app = FastAPI(title="AI Smart Eye & Oral Health Monitoring API")
 
@@ -38,6 +38,7 @@ app.include_router(reminders.router, prefix="/api/reminders", tags=["Reminders"]
 app.include_router(diet.router, prefix="/api/diet", tags=["Diet & Tips"])
 app.include_router(appointments.router, prefix="/api/appointments", tags=["Appointments"])
 app.include_router(facilities.router, prefix="/api/facilities", tags=["Facilities"])
+app.include_router(vision_tests.router, prefix="/api/vision-tests", tags=["Vision Testing Suite"])
 
 @app.get("/")
 def read_root():

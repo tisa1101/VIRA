@@ -43,6 +43,16 @@ class Appointment(Base):
     status = Column(String, default="Confirmed")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
+class VisionTestHistory(Base):
+    __tablename__ = "vision_test_history"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, nullable=True)
+    test_type = Column(String)  # acuity, astigmatism, nearfar, color_perception, daltonism, contrast
+    test_title = Column(String)
+    summary_result = Column(String)
+    details_json = Column(String)
+    timestamp = Column(DateTime, default=datetime.datetime.utcnow)
+
 Base.metadata.create_all(bind=engine)
 
 def get_db():

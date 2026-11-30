@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Activity, Camera, Home, MessageSquare, Apple, Bell, LogOut,
   MapPin, Stethoscope, Clock, Menu, X, Sparkles, Moon, Heart, Flame,
-  Sun, Plus, Zap, BookOpen, Globe
+  Sun, Plus, Zap, BookOpen, Globe, Eye
 } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Diagnostics from './pages/Diagnostics'
@@ -14,6 +14,7 @@ import SymptomChecker from './pages/SymptomChecker'
 import Reminders from './pages/Reminders'
 import DietTips from './pages/DietTips'
 import LandingPage from './pages/LandingPage'
+import VisionTests from './pages/VisionTests'
 import TelemetryDrawer from './components/TelemetryDrawer'
 import DrGlanceLogo from './components/DrGlanceLogo'
 
@@ -24,6 +25,7 @@ const NAV_SECTIONS = [
       { key: 'dashboard', icon: Home, label: 'Readiness & Radar' },
       { key: 'scan', icon: Camera, label: 'AI Diagnostic Scan' },
       { key: 'symptom-checker', icon: Stethoscope, label: 'Symptom Radar' },
+      { key: 'vision-tests', icon: Eye, label: 'Vision Testing Suite' },
     ]
   },
   {
@@ -114,6 +116,7 @@ function App() {
       case 'history':        return <History user={user} />
       case 'appointments':   return <Appointments user={user} />
       case 'symptom-checker': return <SymptomChecker user={user} setActiveTab={setActiveTab} />
+      case 'vision-tests':   return <VisionTests user={user} setActiveTab={setActiveTab} />
       case 'reminders':      return <Reminders user={user} />
       case 'diet-tips':      return <DietTips user={user} />
       default:               return <Dashboard user={user} setActiveTab={setActiveTab} />

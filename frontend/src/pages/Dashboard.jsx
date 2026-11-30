@@ -139,12 +139,19 @@ function MountainDawnHero({ score = 88, setActiveTab }) {
         </p>
 
         {/* Action Button Pills */}
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
             className="oura-btn"
             onClick={() => setActiveTab && setActiveTab('scan')}
           >
             Start Clinical Scan
+          </button>
+          <button
+            className="oura-btn oura-btn-outline"
+            onClick={() => setActiveTab && setActiveTab('vision-tests')}
+            style={{ borderColor: 'rgba(56, 189, 248, 0.5)', color: '#38bdf8' }}
+          >
+            Vision Testing Suite
           </button>
           <button
             className="oura-btn oura-btn-outline"
