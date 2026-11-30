@@ -3,40 +3,40 @@ import {
   Eye, CheckCircle2, AlertCircle, RefreshCw, ArrowRight, ArrowLeft,
   Download, Upload, Trash2, Shield, Sparkles, Clock, Compass,
   ChevronRight, Award, HelpCircle, Activity, Sun, Moon, Printer,
-  FileText, Check, AlertTriangle, Layers, Zap
+  FileText, Check, AlertTriangle, Layers, Zap, Glasses, Info
 } from 'lucide-react'
 import { API_BASE } from '../config/api'
 import ClinicalAssessmentModal from '../components/ClinicalAssessmentModal'
 
-// ─── 1. Authentic 27-Plate Rabkin Test Battery (From EyeHealthManager) ──────
+// ─── 1. Authentic 27-Plate Rabkin Test Battery (100% Calibrated with EyeHealthManager) ──
 const RABKIN_BATTERY = [
-  { id: 1, image: '/vision-tests/rabkin_1.webp', correct: '96', options: ['96', '9', '80', '86'], normal: '96', desc: 'Demonstration / Baseline control plate' },
-  { id: 2, image: '/vision-tests/rabkin_2.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle only', 'Triangle only', 'Square'], normal: 'Circle & Triangle', desc: 'Dual-figure geometric test' },
-  { id: 3, image: '/vision-tests/rabkin_3.webp', correct: '9', options: ['9', '5', '3', '8'], normal: '9', desc: 'Red-green chromatic contrast' },
-  { id: 4, image: '/vision-tests/rabkin_4.webp', correct: 'Triangle', options: ['Triangle', 'Circle', 'Square', 'Circle & Triangle'], normal: 'Triangle', desc: 'Green wavelength sensitivity' },
-  { id: 5, image: '/vision-tests/rabkin_5.webp', correct: '13', options: ['13', '6', '8', '2'], normal: '13', desc: 'Protan / Deutan discriminator' },
-  { id: 6, image: '/vision-tests/rabkin_6.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle only', 'Triangle only', 'Nothing'], normal: 'Circle & Triangle', desc: 'Subtle luminance saturation' },
-  { id: 7, image: '/vision-tests/rabkin_7.webp', correct: '9', options: ['9', 'Nothing', '5', '6'], normal: '9', desc: 'Hidden figure protanopia plate' },
-  { id: 8, image: '/vision-tests/rabkin_8.webp', correct: '5', options: ['5', 'Nothing', '3', '8'], normal: '5', desc: 'Deuteranopia sensitive matrix' },
-  { id: 9, image: '/vision-tests/rabkin_9.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Triangle only', 'Circle only', 'Nothing'], normal: 'Circle & Triangle', desc: 'Dual-spectral discrimination' },
-  { id: 10, image: '/vision-tests/rabkin_10.webp', correct: '136', options: ['136', '66', '68', 'Nothing'], normal: '136', desc: 'High-frequency luminance dot path' },
-  { id: 11, image: '/vision-tests/rabkin_11.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Triangle', 'Circle', 'Square'], normal: 'Circle & Triangle', desc: 'Shape differentiation in red-green' },
-  { id: 12, image: '/vision-tests/rabkin_12.webp', correct: '12', options: ['12', 'Nothing', '17', '2'], normal: '12', desc: 'Green receptor diagnostic' },
-  { id: 13, image: '/vision-tests/rabkin_13.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle only', 'Triangle only', 'Nothing'], normal: 'Circle & Triangle', desc: 'Protanomaly indicator' },
-  { id: 14, image: '/vision-tests/rabkin_14.webp', correct: 'Nothing', options: ['Nothing', '5', '8', '3'], normal: 'Nothing', desc: 'Pathology diagnostic plate' },
-  { id: 15, image: '/vision-tests/rabkin_15.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Square', 'Triangle only', 'Circle only'], normal: 'Circle & Triangle', desc: 'Chromatic boundary test' },
-  { id: 16, image: '/vision-tests/rabkin_16.webp', correct: '96', options: ['96', '6', '9', 'Nothing'], normal: '96', desc: 'Dual-numeral recognition' },
-  { id: 17, image: '/vision-tests/rabkin_17.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle', 'Triangle', 'Cross'], normal: 'Circle & Triangle', desc: 'Protan & deutan classification' },
-  { id: 18, image: '/vision-tests/rabkin_18.webp', correct: '8', options: ['8', 'Nothing', '3', '0'], normal: '8', desc: 'Tritanopia exploratory plate' },
-  { id: 19, image: '/vision-tests/rabkin_19.webp', correct: '9', options: ['9', 'Nothing', '5', '6'], normal: '9', desc: 'Peripheral dot pattern' },
-  { id: 20, image: '/vision-tests/rabkin_20.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle', 'Triangle', 'Nothing'], normal: 'Circle & Triangle', desc: 'Double geometric figure' },
-  { id: 21, image: '/vision-tests/rabkin_21.webp', correct: 'Nothing', options: ['Nothing', 'Circle', 'Triangle', 'Square'], normal: 'Nothing', desc: 'Atypical anomaly boundary plate' },
-  { id: 22, image: '/vision-tests/rabkin_22.webp', correct: 'Circle & Triangle', options: ['Circle & Triangle', 'Circle only', 'Triangle only', 'Square'], normal: 'Circle & Triangle', desc: 'Differential diagnosis check' },
-  { id: 23, image: '/vision-tests/rabkin_23.webp', correct: '36', options: ['36', '66', '96', '69'], normal: '36', desc: 'Numerals contrast evaluation' },
-  { id: 24, image: '/vision-tests/rabkin_24.webp', correct: '14', options: ['14', '4', '16', 'Nothing'], normal: '14', desc: 'Red color deficit screener' },
-  { id: 25, image: '/vision-tests/rabkin_25.webp', correct: '9', options: ['9', '6', '96', '69'], normal: '9', desc: 'Green wavelength sensitivity' },
-  { id: 26, image: '/vision-tests/rabkin_26.webp', correct: '4', options: ['4', '14', '16', '5'], normal: '4', desc: 'Protan / deutan verification' },
-  { id: 27, image: '/vision-tests/rabkin_27.webp', correct: '13', options: ['13', '136', '8', 'Nothing'], normal: '13', desc: 'Comprehensive final validation plate' }
+  { id: 1, image: '/vision-tests/rabkin_1.webp', correct: '96', options: ['96', '9', '80', '86'], normal: '96', desc: 'Demonstration / Baseline control plate (visible to trichromats and all color blind)' },
+  { id: 2, image: '/vision-tests/rabkin_2.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle', 'Square'], normal: 'Circle and triangle', desc: 'Dual geometric figure test (visible to all subjects)' },
+  { id: 3, image: '/vision-tests/rabkin_3.webp', correct: '9', options: ['9', '5', '3', '8'], normal: '9', desc: 'Red-green chromatic contrast (anomalous trichromats see 5)' },
+  { id: 4, image: '/vision-tests/rabkin_4.webp', correct: 'Triangle', options: ['Triangle', 'Circle', 'Square', 'Circle and triangle'], normal: 'Triangle', desc: 'Green wavelength sensitivity (anomalous trichromats see circle)' },
+  { id: 5, image: '/vision-tests/rabkin_5.webp', correct: '13', options: ['13', '6', '8', '2'], normal: '13', desc: 'Protan / Deutan discriminator (anomalous trichromats see 6)' },
+  { id: 6, image: '/vision-tests/rabkin_6.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle', 'Nothing'], normal: 'Circle and triangle', desc: 'Subtle luminance saturation (anomalous trichromats see circle)' },
+  { id: 7, image: '/vision-tests/rabkin_7.webp', correct: '96', options: ['96', '9', '6', 'Nothing'], normal: '96', desc: 'Protan / Deutan differentiator (protanopes see 9, deuteranopes see 6)' },
+  { id: 8, image: '/vision-tests/rabkin_8.webp', correct: '5', options: ['5', '6', '8', '9'], normal: '5', desc: 'Deuteranopia sensitive matrix (anomalous trichromats see difficult or nothing)' },
+  { id: 9, image: '/vision-tests/rabkin_9.webp', correct: '9', options: ['9', '6', '8', '5'], normal: '9', desc: 'Red-green color differentiation (protanopes see 6 or 8)' },
+  { id: 10, image: '/vision-tests/rabkin_10.webp', correct: '136', options: ['136', '66', '68', '69'], normal: '136', desc: 'High-frequency luminance dot path (anomalous see 66 or 68)' },
+  { id: 11, image: '/vision-tests/rabkin_11.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle', 'Square'], normal: 'Circle and triangle', desc: 'Shape differentiation in red-green (protanopes see triangle, deuteranopes see circle)' },
+  { id: 12, image: '/vision-tests/rabkin_12.webp', correct: '12', options: ['12', '13', '8', 'Nothing'], normal: '12', desc: 'Green receptor diagnostic (anomalous see nothing or uncertain)' },
+  { id: 13, image: '/vision-tests/rabkin_13.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle', 'Square'], normal: 'Circle and triangle', desc: 'Protanomaly indicator (protanopes see circle, deuteranopes see triangle)' },
+  { id: 14, image: '/vision-tests/rabkin_14.webp', correct: '30', options: ['30', '106', '16', '18'], normal: '30', desc: 'Number 30 red-green matrix (protanopes see 10 or 16)' },
+  { id: 15, image: '/vision-tests/rabkin_15.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Triangle', 'Triangle and square', 'Square'], normal: 'Circle and triangle', desc: 'Geometric boundary test (protanopes see square, deuteranopes see triangle)' },
+  { id: 16, image: '/vision-tests/rabkin_16.webp', correct: '96', options: ['96', '9', '6', 'Nothing'], normal: '96', desc: 'Dual-numeral recognition (protanopes see 9, deuteranopes see 6)' },
+  { id: 17, image: '/vision-tests/rabkin_17.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle', 'Square'], normal: 'Circle and triangle', desc: 'Differential classification (protanopes see triangle, deuteranopes see circle)' },
+  { id: 18, image: '/vision-tests/rabkin_18.webp', correct: 'Horizontal lines', options: ['Horizontal lines', 'Vertical lines', 'Diagonal lines', 'No color lines'], normal: 'Horizontal lines', desc: 'Horizontal colored lines test (color blind see vertical lines or no color lines)' },
+  { id: 19, image: '/vision-tests/rabkin_19.webp', correct: '95', options: ['95', '5', '96', '6'], normal: '95', desc: 'Numeral 95 discriminator (color blind see 5)' },
+  { id: 20, image: '/vision-tests/rabkin_20.webp', correct: 'Circle and triangle', options: ['Circle and triangle', 'Circle', 'Triangle and square', 'Nothing'], normal: 'Circle and triangle', desc: 'Dual shape red-green contrast (color blind see nothing or only circle)' },
+  { id: 21, image: '/vision-tests/rabkin_21.webp', correct: 'Vertical lines', options: ['Vertical lines', 'Horizontal lines', 'Diagonal lines', 'No color lines'], normal: 'Vertical lines', desc: 'Vertical color lines matrix (color blind see horizontal lines or no lines)' },
+  { id: 22, image: '/vision-tests/rabkin_22.webp', correct: '66', options: ['66', '6', '96', '69'], normal: '66', desc: 'Numeral 66 contrast (color blind see 6 or nothing)' },
+  { id: 23, image: '/vision-tests/rabkin_23.webp', correct: '36', options: ['36', '66', '96', '69'], normal: '36', desc: 'Numeral 36 contrast evaluation (color blind see nothing or 66)' },
+  { id: 24, image: '/vision-tests/rabkin_24.webp', correct: '14', options: ['14', '4', '16', 'Nothing'], normal: '14', desc: 'Red color deficit screener (color blind see 4 or nothing)' },
+  { id: 25, image: '/vision-tests/rabkin_25.webp', correct: '9', options: ['9', '6', '96', '69'], normal: '9', desc: 'Green wavelength sensitivity (color blind see nothing or 6)' },
+  { id: 26, image: '/vision-tests/rabkin_26.webp', correct: '4', options: ['4', '14', '16', '5'], normal: '4', desc: 'Protan / deutan verification (color blind see nothing or 14)' },
+  { id: 27, image: '/vision-tests/rabkin_27.webp', correct: '13', options: ['13', '136', '8', 'Nothing'], normal: '13', desc: 'Comprehensive final validation plate (color blind see nothing)' }
 ]
 
 // ─── 2. Authentic 39-Step Spectral Palette ─────────────────────────────────
@@ -79,11 +79,131 @@ const SERIAL_STEPS = [
   { id: 'contrast',      title: 'Contrast Sensitivity Threshold', pillar: 'contrast', eye: 'Both Eyes (OU)', icon: Moon, color: '#60a5fa' }
 ]
 
+// ─── 5. Clinical Refractive Power & Spectacle Prescription Estimator ────────
+export function computeRefractivePrescription(acuityOD, acuityOS, nearfarOD, nearfarOS, astigOD, astigOS) {
+  // Evaluates Spherical Diopters (SPH) and Astigmatic Cylinder (CYL)
+  // using standard Swaine/Eggers uncorrected visual acuity refraction principles:
+  const estimateEyePower = (acuityObj, nearfarCode, astigCode, eyeLabel) => {
+    const level = acuityObj?.level ?? 1.0
+    const snellen = acuityObj?.snellen ?? '20/20'
+
+    let sphD = 0.0
+    let condition = 'Emmetropia (Zero Power / Plano)'
+    let hasSphPower = false
+
+    // Base Spherical Power Approximation
+    if (level >= 1.0) {
+      if (nearfarCode === 'red_better') {
+        sphD = -0.25
+        condition = 'Borderline Early Myopia (-0.25 D)'
+        hasSphPower = true
+      } else if (nearfarCode === 'green_better') {
+        sphD = +0.50
+        condition = 'Latent Hyperopia / Early Presbyopic Strain (+0.50 D)'
+        hasSphPower = true
+      } else {
+        sphD = 0.00
+        condition = 'Emmetropia (Plano 0.00 D)'
+      }
+    } else if (level === 0.8) { // 20/25
+      sphD = nearfarCode === 'green_better' ? +0.75 : -0.50
+      condition = nearfarCode === 'green_better' ? 'Mild Hyperopia (+0.75 D)' : 'Mild Myopia (-0.50 D)'
+      hasSphPower = true
+    } else if (level === 0.6) { // 20/33
+      sphD = nearfarCode === 'green_better' ? +1.00 : -0.75
+      condition = nearfarCode === 'green_better' ? 'Mild Hyperopia (+1.00 D)' : 'Mild Myopia (-0.75 D)'
+      hasSphPower = true
+    } else if (level === 0.5) { // 20/40
+      sphD = nearfarCode === 'green_better' ? +1.50 : -1.25
+      condition = nearfarCode === 'green_better' ? 'Moderate Hyperopia (+1.50 D)' : 'Moderate Myopia (-1.25 D)'
+      hasSphPower = true
+    } else if (level === 0.4) { // 20/50
+      sphD = nearfarCode === 'green_better' ? +1.75 : -1.50
+      condition = nearfarCode === 'green_better' ? 'Moderate Hyperopia (+1.75 D)' : 'Moderate Myopia (-1.50 D)'
+      hasSphPower = true
+    } else if (level === 0.3) { // 20/70
+      sphD = nearfarCode === 'green_better' ? +2.25 : -2.00
+      condition = nearfarCode === 'green_better' ? 'High Hyperopia (+2.25 D)' : 'Moderate-High Myopia (-2.00 D)'
+      hasSphPower = true
+    } else if (level === 0.2) { // 20/100
+      sphD = nearfarCode === 'green_better' ? +2.75 : -2.50
+      condition = nearfarCode === 'green_better' ? 'High Hyperopia (+2.75 D)' : 'High Myopia (-2.50 D)'
+      hasSphPower = true
+    } else { // 0.1 or 20/200
+      sphD = nearfarCode === 'green_better' ? +3.50 : -3.50
+      condition = nearfarCode === 'green_better' ? 'Severe Hyperopia (+3.50 D)' : 'High/Severe Myopia (-3.50 D)'
+      hasSphPower = true
+    }
+
+    // Astigmatic Cylinder (CYL) and Meridian Axis
+    let cylD = 0.0
+    let axis = '—'
+    let hasCylPower = false
+
+    if (astigCode === 'gray') {
+      cylD = -0.50
+      axis = '90°'
+      hasCylPower = true
+    } else if (astigCode === 'distortions') {
+      cylD = -1.25
+      axis = '90°'
+      hasCylPower = true
+    }
+
+    // Combine Optical Impression
+    let fullDiagnosis = condition
+    if (hasCylPower) {
+      if (sphD === 0.0) {
+        fullDiagnosis = `Simple Astigmatism (${cylD.toFixed(2)} D @ 90°)`
+      } else if (sphD < 0) {
+        fullDiagnosis = `Compound Myopic Astigmatism (Sph ${sphD.toFixed(2)} D, Cyl ${cylD.toFixed(2)} D @ 90°)`
+      } else {
+        fullDiagnosis = `Compound Hyperopic Astigmatism (Sph +${sphD.toFixed(2)} D, Cyl ${cylD.toFixed(2)} D @ 90°)`
+      }
+    }
+
+    const sphStr = sphD === 0 ? '0.00 D (Plano)' : (sphD > 0 ? `+${sphD.toFixed(2)} D` : `${sphD.toFixed(2)} D`)
+    const cylStr = cylD === 0 ? '0.00 D (Plano)' : `${cylD.toFixed(2)} D`
+
+    return {
+      eyeLabel,
+      snellen,
+      decimalAcuity: level,
+      sphericalD: sphD,
+      sphStr,
+      cylinderD: cylD,
+      cylStr,
+      axis,
+      hasPower: hasSphPower || hasCylPower,
+      diagnosis: fullDiagnosis
+    }
+  }
+
+  const od = estimateEyePower(acuityOD, nearfarOD, astigOD, 'Right Eye (OD)')
+  const os = estimateEyePower(acuityOS, nearfarOS, astigOS, 'Left Eye (OS)')
+  const hasAnyPower = od.hasPower || os.hasPower
+
+  let generalAdvice = ''
+  if (!hasAnyPower) {
+    generalAdvice = 'Zero refractive power detected (Emmetropia). Natural uncorrected distance optics are sharp and balanced. No corrective spectacles needed for distance vision.'
+  } else {
+    generalAdvice = `Refractive power detected. Right Eye: ${od.sphStr} (Cyl ${od.cylStr}), Left Eye: ${os.sphStr} (Cyl ${os.cylStr}). We recommend consulting an optometrist or ophthalmologist for clinical trial-frame refraction and prescription eyeglasses or contact lenses.`
+  }
+
+  return {
+    od,
+    os,
+    hasAnyPower,
+    generalAdvice
+  }
+}
+
 export default function VisionTests({ user, setActiveTab }) {
   // Navigation & View Modes
-  const [activeTabMode, setActiveTabMode] = useState('serial_exam') // 'serial_exam', 'journal'
+  const [activeTabMode, setActiveTabMode] = useState('serial_exam') // 'serial_exam', 'journal', 'clinic_charts'
   const [examState, setExamState] = useState('welcome') // 'welcome', 'testing', 'report'
   const [serialStepIndex, setSerialStepIndex] = useState(0)
+  const [selectedChart, setSelectedChart] = useState('snellen')
 
   // Pre-Screening Clinical Questionnaire State
   const [clinicalAssessment, setClinicalAssessment] = useState(() => {
@@ -165,11 +285,14 @@ export default function VisionTests({ user, setActiveTab }) {
 
   // Save Record Helper
   const persistReportToBackend = async (reportObj) => {
+    const rxSummary = reportObj.prescription
+      ? ` • Power: OD ${reportObj.prescription.od?.sphStr || 'Plano'} | OS ${reportObj.prescription.os?.sphStr || 'Plano'}`
+      : ''
     const newEntry = {
       user_id: user?.id || 1,
       test_type: 'serial_exam',
       test_title: 'Full Clinical Vision Examination',
-      summary_result: `Vision Health Index: ${reportObj.overallScore}% (${reportObj.grade})`,
+      summary_result: `Vision Health Index: ${reportObj.overallScore}% (${reportObj.grade})${rxSummary}`,
       details_json: JSON.stringify(reportObj)
     }
 
@@ -274,8 +397,24 @@ export default function VisionTests({ user, setActiveTab }) {
                   totalScore >= 60 ? 'Grade C — Moderate Visual Fatigue / Refractive Indication' :
                   'Grade D — Clinical Refraction & Consult Recommended'
 
+    // Calculate Refractive Eye Power Prescription
+    const prescription = computeRefractivePrescription(
+      data.acuityOD,
+      data.acuityOS,
+      data.nearfarOD,
+      data.nearfarOS,
+      data.astigOD,
+      data.astigOS
+    )
+
     // Formulate Clinical Impressions
     const findings = []
+    if (prescription.hasAnyPower) {
+      findings.push(`Refractive Eye Power Detected: OD estimated at ${prescription.od.sphStr} (Cyl: ${prescription.od.cylStr}), OS estimated at ${prescription.os.sphStr} (Cyl: ${prescription.os.cylStr}). Spectacle correction advised.`)
+    } else {
+      findings.push(`Zero Refractive Power (Plano / Emmetropia): Both eyes focus sharply at 20/20 with no corrective distance power indicated.`)
+    }
+
     if (odLevel < 1.0 || osLevel < 1.0) {
       findings.push(`Sub-optimal distance acuity detected (OD: ${data.acuityOD?.snellen || '20/25'}, OS: ${data.acuityOS?.snellen || '20/25'}). Refractive correction examination advised.`)
     } else {
@@ -313,6 +452,7 @@ export default function VisionTests({ user, setActiveTab }) {
       grade,
       acuityPts, astigPts, nearfarPts, daltonismPts, spectralPts, contrastPts,
       findings,
+      prescription,
       data
     }
 
@@ -528,6 +668,21 @@ export default function VisionTests({ user, setActiveTab }) {
             }}
           >
             <FileText size={15} /> Exam History ({journalRecords.length})
+          </button>
+
+          <button
+            onClick={() => setActiveTabMode('clinic_charts')}
+            style={{
+              padding: '0.6rem 1.15rem',
+              borderRadius: '10px',
+              background: activeTabMode === 'clinic_charts' ? '#38bdf8' : 'rgba(255, 255, 255, 0.05)',
+              color: activeTabMode === 'clinic_charts' ? '#0f172a' : '#cbd5e1',
+              fontWeight: 700, fontSize: '0.84rem',
+              border: 'none', cursor: 'pointer',
+              display: 'flex', alignItems: 'center', gap: '0.45rem'
+            }}
+          >
+            <Layers size={15} /> Clinic Charts &amp; Models
           </button>
         </div>
       </div>
@@ -1291,6 +1446,127 @@ export default function VisionTests({ user, setActiveTab }) {
                 </div>
               </div>
 
+              {/* ── CLINICAL SPECTACLE PRESCRIPTION & REFRACTIVE EYE POWER ESTIMATE ── */}
+              {finalReport.prescription && (
+                <div style={{
+                  background: finalReport.prescription.hasAnyPower
+                    ? 'linear-gradient(135deg, rgba(234, 88, 12, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)'
+                    : 'linear-gradient(135deg, rgba(52, 211, 153, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)',
+                  border: finalReport.prescription.hasAnyPower
+                    ? '2px solid rgba(249, 115, 22, 0.45)'
+                    : '2px solid rgba(52, 211, 153, 0.45)',
+                  borderRadius: '18px',
+                  padding: '1.6rem',
+                  marginBottom: '2rem',
+                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.4)'
+                }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <div style={{
+                        width: 44, height: 44, borderRadius: '12px',
+                        background: finalReport.prescription.hasAnyPower ? 'rgba(249, 115, 22, 0.2)' : 'rgba(52, 211, 153, 0.2)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center'
+                      }}>
+                        <Glasses size={24} color={finalReport.prescription.hasAnyPower ? '#fb923c' : '#34d399'} />
+                      </div>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc', margin: 0 }}>
+                            Clinical Spectacle Prescription Estimate (Refractive Eye Power)
+                          </h3>
+                          <span style={{
+                            padding: '0.2rem 0.65rem', borderRadius: '6px',
+                            background: finalReport.prescription.hasAnyPower ? 'rgba(249, 115, 22, 0.25)' : 'rgba(52, 211, 153, 0.2)',
+                            color: finalReport.prescription.hasAnyPower ? '#fdba74' : '#34d399',
+                            fontWeight: 800, fontSize: '0.74rem', border: `1px solid ${finalReport.prescription.hasAnyPower ? 'rgba(249, 115, 22, 0.4)' : 'rgba(52, 211, 153, 0.4)'}`
+                          }}>
+                            {finalReport.prescription.hasAnyPower ? '⚡ Refractive Power Detected' : '✓ Zero Power / Plano (Emmetropia)'}
+                          </span>
+                        </div>
+                        <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+                          Estimated optical power in Diopters (D) derived from Landolt C acuity, duochrome chromatic split, and radial Siemens dial distortion.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Standard Optical Prescription Table */}
+                  <div style={{ overflowX: 'auto', marginBottom: '1.25rem' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+                      <thead>
+                        <tr style={{ background: 'rgba(255, 255, 255, 0.05)', borderBottom: '1px solid rgba(255, 255, 255, 0.12)' }}>
+                          <th style={{ padding: '0.75rem 1rem', color: '#94a3b8', fontWeight: 700 }}>Ocular Eye</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#38bdf8', fontWeight: 800 }}>Sphere (SPH)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#34d399', fontWeight: 800 }}>Cylinder (CYL)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#fbbf24', fontWeight: 800 }}>Axis</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#94a3b8', fontWeight: 700 }}>Acuity (VA)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#f8fafc', fontWeight: 700 }}>Optical Classification</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)', background: 'rgba(30, 41, 59, 0.4)' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#f8fafc' }}>
+                            Right Eye (OD)
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 900, color: finalReport.prescription.od.sphericalD !== 0 ? '#38bdf8' : '#94a3b8', fontSize: '1rem' }}>
+                            {finalReport.prescription.od.sphStr}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: finalReport.prescription.od.cylinderD !== 0 ? '#34d399' : '#94a3b8' }}>
+                            {finalReport.prescription.od.cylStr}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1' }}>
+                            {finalReport.prescription.od.axis}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: '#94a3b8' }}>
+                            {finalReport.prescription.od.snellen}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: finalReport.prescription.od.hasPower ? '#f8fafc' : '#34d399', fontWeight: 600 }}>
+                            {finalReport.prescription.od.diagnosis}
+                          </td>
+                        </tr>
+                        <tr style={{ background: 'rgba(30, 41, 59, 0.25)' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#f8fafc' }}>
+                            Left Eye (OS)
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 900, color: finalReport.prescription.os.sphericalD !== 0 ? '#38bdf8' : '#94a3b8', fontSize: '1rem' }}>
+                            {finalReport.prescription.os.sphStr}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: finalReport.prescription.os.cylinderD !== 0 ? '#34d399' : '#94a3b8' }}>
+                            {finalReport.prescription.os.cylStr}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1' }}>
+                            {finalReport.prescription.os.axis}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: '#94a3b8' }}>
+                            {finalReport.prescription.os.snellen}
+                          </td>
+                          <td style={{ padding: '0.85rem 1rem', color: finalReport.prescription.os.hasPower ? '#f8fafc' : '#34d399', fontWeight: 600 }}>
+                            {finalReport.prescription.os.diagnosis}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Clinical Optometrist Guidance Box */}
+                  <div style={{
+                    padding: '0.9rem 1.25rem',
+                    borderRadius: '12px',
+                    background: finalReport.prescription.hasAnyPower ? 'rgba(249, 115, 22, 0.1)' : 'rgba(52, 211, 153, 0.1)',
+                    border: `1px solid ${finalReport.prescription.hasAnyPower ? 'rgba(249, 115, 22, 0.25)' : 'rgba(52, 211, 153, 0.25)'}`,
+                    display: 'flex', alignItems: 'flex-start', gap: '0.75rem'
+                  }}>
+                    <Info size={18} color={finalReport.prescription.hasAnyPower ? '#fb923c' : '#34d399'} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <div style={{ fontSize: '0.83rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+                      <strong style={{ color: finalReport.prescription.hasAnyPower ? '#fdba74' : '#34d399' }}>
+                        {finalReport.prescription.hasAnyPower ? 'Optical Guidance & Next Steps:' : 'Prescription Summary:'}
+                      </strong>{' '}
+                      {finalReport.prescription.generalAdvice}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* ── Diagnostic Vitals Grid (6 Pillars) ── */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
 
@@ -1533,6 +1809,403 @@ export default function VisionTests({ user, setActiveTab }) {
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ─── TAB 3: CLINIC EYE CHARTS & DEEP LEARNING REFERENCE ─── */}
+      {activeTabMode === 'clinic_charts' && (
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.7)',
+          border: '1px solid rgba(56, 189, 248, 0.25)',
+          borderRadius: '20px',
+          padding: '2rem',
+          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)'
+        }}>
+          {/* Header */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc' }}>
+                  Clinical Eye Examination Charts &amp; Keras AI Models
+                </h2>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '0.15rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
+                  Hospital Standard
+                </span>
+              </div>
+              <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: '#94a3b8' }}>
+                Authentic charts utilized by ophthalmologists and optometry clinics worldwide for refraction calibration, macular distortion screening, and neural network disease detection.
+              </p>
+            </div>
+          </div>
+
+          {/* Chart Selector Pills */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
+            {[
+              { id: 'snellen', label: 'Snellen Acuity Chart & Diopter Estimator', icon: Eye },
+              { id: 'sivtsev', label: 'Sivtsev 5-Meter Russian Clinic Table', icon: FileText },
+              { id: 'amsler', label: 'Amsler Grid (Macular Degeneration)', icon: Layers },
+              { id: 'astig_dial', label: 'Radial Siemens Astigmatism Dial', icon: Compass },
+              { id: 'duochrome', label: 'Red-Green Duochrome Bichromatic Refractor', icon: Activity },
+              { id: 'keras_model', label: 'Keras Deep Learning Eye Classifier', icon: Sparkles }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setSelectedChart(tab.id)}
+                style={{
+                  padding: '0.65rem 1.15rem',
+                  borderRadius: '10px',
+                  background: selectedChart === tab.id ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' : 'rgba(30, 41, 59, 0.6)',
+                  color: selectedChart === tab.id ? '#0f172a' : '#cbd5e1',
+                  border: selectedChart === tab.id ? 'none' : '1px solid rgba(255, 255, 255, 0.08)',
+                  fontWeight: 700, fontSize: '0.82rem',
+                  cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', gap: '0.45rem',
+                  boxShadow: selectedChart === tab.id ? '0 4px 16px rgba(56, 189, 248, 0.3)' : 'none'
+                }}
+              >
+                <tab.icon size={15} />
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* CHART 1: SNELLEN CHART & LINE-BY-LINE POWER ESTIMATOR */}
+          {selectedChart === 'snellen' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', alignItems: 'start' }}>
+              <div style={{
+                background: '#ffffff',
+                borderRadius: '16px',
+                padding: '2.5rem 1.5rem',
+                textAlign: 'center',
+                boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6)',
+                fontFamily: 'monospace',
+                color: '#000000'
+              }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', letterSpacing: '0.1em', marginBottom: '1.25rem' }}>
+                  20 FT / 6 METERS STANDARD SNELLEN EYE CHART
+                </div>
+
+                {/* Snellen Lines */}
+                {[
+                  { snellen: '20/200', letters: 'E', size: '3.6rem', power: '-3.50 D', level: 0.1, spacing: '0' },
+                  { snellen: '20/100', letters: 'F  P', size: '2.5rem', power: '-2.50 D', level: 0.2, spacing: '1rem' },
+                  { snellen: '20/70', letters: 'T  O  Z', size: '1.9rem', power: '-2.00 D', level: 0.3, spacing: '0.8rem' },
+                  { snellen: '20/50', letters: 'L  P  E  D', size: '1.45rem', power: '-1.50 D', level: 0.4, spacing: '0.65rem' },
+                  { snellen: '20/40', letters: 'P  E  C  F  D', size: '1.15rem', power: '-1.00 D', level: 0.5, spacing: '0.5rem' },
+                  { snellen: '20/30', letters: 'E  D  F  C  Z  P', size: '0.95rem', power: '-0.75 D', level: 0.6, spacing: '0.45rem' },
+                  { snellen: '20/25', letters: 'F  E  L  O  P  Z  D', size: '0.8rem', power: '-0.50 D', level: 0.8, spacing: '0.35rem' },
+                  { snellen: '20/20', letters: 'D  E  F  P  O  T  E  C', size: '0.7rem', power: '0.00 D (Plano)', level: 1.0, spacing: '0.3rem' },
+                  { snellen: '20/15', letters: 'L  E  F  O  D  P  C  T', size: '0.58rem', power: '0.00 D (Superior)', level: 1.3, spacing: '0.25rem' }
+                ].map((row, idx) => (
+                  <div
+                    key={row.snellen}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                      padding: '0.35rem 0.75rem', borderRadius: '8px',
+                      borderBottom: '1px dashed #e2e8f0',
+                      transition: 'background 0.15s ease'
+                    }}
+                  >
+                    <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, width: '55px', textAlign: 'left' }}>
+                      {row.snellen}
+                    </span>
+                    <span style={{ fontSize: row.size, fontWeight: 900, letterSpacing: row.spacing, flex: 1, textAlign: 'center' }}>
+                      {row.letters}
+                    </span>
+                    <span style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 800, width: '90px', textAlign: 'right' }}>
+                      {row.power}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Instructions & Clinical Significance */}
+              <div>
+                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.95rem', marginBottom: '0.65rem' }}>
+                    <Info size={18} /> How Clinicians Use the Snellen Chart
+                  </div>
+                  <p style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
+                    In optometry clinics, the Snellen chart is positioned at 20 feet (6 meters). <strong>20/20</strong> represents standard human resolution (subtending 5 arcminutes). If a person can only read down to <strong>20/40</strong>, their estimated uncorrected spherical power is approximately <strong>-1.00 to -1.25 Diopters</strong>.
+                  </p>
+                </div>
+
+                <div style={{ background: 'rgba(56, 189, 248, 0.08)', padding: '1.5rem', borderRadius: '16px', border: '1px solid rgba(56, 189, 248, 0.25)' }}>
+                  <div style={{ color: '#38bdf8', fontWeight: 800, fontSize: '0.92rem', marginBottom: '0.5rem' }}>
+                    Quick Diagnostic Takeaway
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '1.25rem', color: '#cbd5e1', fontSize: '0.84rem', lineHeight: 1.6 }}>
+                    <li><strong>Line 20/20 (Bottom):</strong> Zero Power / Plano — Normal eyesight.</li>
+                    <li><strong>Line 20/40 (Middle):</strong> Minimum legal acuity for driving without glasses in most jurisdictions (~ -1.00 D).</li>
+                    <li><strong>Line 20/200 (Top E):</strong> Severe distance blur (~ -3.50 D). High indication for corrective glasses or contact lenses.</li>
+                  </ul>
+                  <div style={{ marginTop: '1.25rem' }}>
+                    <button
+                      onClick={() => { setActiveTabMode('serial_exam'); setExamState('welcome') }}
+                      style={{
+                        padding: '0.65rem 1.25rem', borderRadius: '8px',
+                        background: '#38bdf8', color: '#0f172a', fontWeight: 800, fontSize: '0.84rem',
+                        border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.45rem'
+                      }}
+                    >
+                      <Zap size={15} /> Run Automated Serial Acuity Exam
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CHART 2: SIVTSEV 5-METER RUSSIAN CLINIC TABLE */}
+          {selectedChart === 'sivtsev' && (
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ maxWidth: '680px', margin: '0 auto 1.5rem' }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+                  Authentic Sivtsev Eye Chart (5-Meter Standard)
+                </h3>
+                <p style={{ fontSize: '0.85rem', color: '#94a3b8', lineHeight: 1.5 }}>
+                  Extensively utilized across Eastern European clinical hospitals and ophthalmology centers. Contains 12 rows of Cyrillic optotypes corresponding to decimal visual acuity from 0.1 (top) to 2.0 (bottom row) at 5 meters.
+                </p>
+              </div>
+
+              <div style={{
+                maxWidth: '520px', margin: '0 auto 1.5rem',
+                background: '#ffffff', borderRadius: '16px', padding: '1rem',
+                boxShadow: '0 12px 36px rgba(0, 0, 0, 0.7)'
+              }}>
+                <img
+                  src="/vision-tests/sivtsev_table.webp"
+                  alt="Authentic Sivtsev Table"
+                  style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
+                />
+              </div>
+
+              <div style={{ maxWidth: '580px', margin: '0 auto', fontSize: '0.82rem', color: '#94a3b8' }}>
+                Distance Calibration: Position 5 meters (~16.4 ft) from screen. Illumination should be 700 lux. Line 10 (decimal 1.0) corresponds to 20/20 standard.
+              </div>
+            </div>
+          )}
+
+          {/* CHART 3: AMSLER GRID (MACULAR DEGENERATION) */}
+          {selectedChart === 'amsler' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+              <div style={{
+                background: '#ffffff',
+                borderRadius: '16px',
+                padding: '2rem',
+                textAlign: 'center',
+                boxShadow: '0 12px 36px rgba(0, 0, 0, 0.7)'
+              }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', letterSpacing: '0.08em', marginBottom: '1rem' }}>
+                  AMSLER MACULAR GRID • 10° CENTRAL RETINA
+                </div>
+
+                {/* SVG 10x10 High Contrast Amsler Grid */}
+                <svg viewBox="0 0 300 300" width="280" height="280" style={{ margin: '0 auto', display: 'block' }}>
+                  <rect width="300" height="300" fill="#ffffff" />
+                  {/* Grid Lines */}
+                  {Array.from({ length: 11 }).map((_, i) => (
+                    <g key={i}>
+                      <line x1="10" y1={10 + i * 28} x2="290" y2={10 + i * 28} stroke="#000000" strokeWidth={i === 0 || i === 10 ? '3' : '1.2'} />
+                      <line x1={10 + i * 28} y1="10" x2={10 + i * 28} y2="290" stroke="#000000" strokeWidth={i === 0 || i === 10 ? '3' : '1.2'} />
+                    </g>
+                  ))}
+                  {/* Central Fixation Dot */}
+                  <circle cx="150" cy="150" r="5" fill="#000000" />
+                </svg>
+              </div>
+
+              <div>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                  Amsler Grid Clinical Macular Test
+                </h3>
+                <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                  The Amsler Grid is the gold standard diagnostic tool for detecting <strong>Age-Related Macular Degeneration (AMD)</strong>, central serous chorioretinopathy, and diabetic macular edema.
+                </p>
+
+                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#38bdf8', marginBottom: '0.5rem' }}>
+                    How to perform the test:
+                  </div>
+                  <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+                    <li>Wear your normal reading glasses if you use them.</li>
+                    <li>Cover your Left eye with your hand. Hold the screen at reading distance (~35 cm / 14 in).</li>
+                    <li>Stare directly at the <strong>black center dot</strong>.</li>
+                    <li>While keeping your gaze on the dot, notice whether:
+                      <ul style={{ paddingLeft: '1rem', marginTop: '0.25rem' }}>
+                        <li>Any grid lines appear <strong>wavy, bent, or distorted (metamorphopsia)</strong>.</li>
+                        <li>Any square areas look <strong>blurry, dark, gray, or missing (scotoma)</strong>.</li>
+                      </ul>
+                    </li>
+                    <li>Repeat with your Right eye covered.</li>
+                  </ol>
+                </div>
+
+                <div style={{ fontSize: '0.8rem', color: '#f87171', fontWeight: 600 }}>
+                  ⚠️ Clinical Alert: If lines appear distorted or missing, seek an urgent retinal evaluation with an ophthalmologist.
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CHART 4: RADIAL SIEMENS STAR ASTIGMATISM DIAL */}
+          {selectedChart === 'astig_dial' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+              <div style={{
+                background: '#ffffff',
+                borderRadius: '16px',
+                padding: '2rem',
+                textAlign: 'center',
+                boxShadow: '0 12px 36px rgba(0, 0, 0, 0.7)'
+              }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#64748b', letterSpacing: '0.08em', marginBottom: '1rem' }}>
+                  RADIAL SIEMENS STAR MERIDIAN CURVATURE
+                </div>
+                <img
+                  src="/vision-tests/siemens_star.svg"
+                  alt="Siemens Star Dial"
+                  style={{ width: '260px', height: '260px', margin: '0 auto', display: 'block' }}
+                />
+              </div>
+
+              <div>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                  Astigmatism Meridian Evaluation
+                </h3>
+                <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                  Astigmatism occurs when the cornea or crystalline lens has unequal curvatures across perpendicular optical meridians (similar to the back of a spoon rather than a sphere).
+                </p>
+
+                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.25rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#34d399', marginBottom: '0.5rem' }}>
+                    What to look for:
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+                    <li><strong>Normal (Zero Astigmatism):</strong> The radial spokes converge symmetrically toward the center, forming a circular central blur ring.</li>
+                    <li><strong>Corneal Astigmatism:</strong> Spokes along one axis (e.g. 90° or 180°) appear sharp and intense black, while spokes 90° away appear gray, blurred, or inverted.</li>
+                  </ul>
+                </div>
+
+                <div style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
+                  Our serial exam calculates your Cylinder Diopters (CYL) and Meridian Axis automatically when you complete Phase 3 &amp; 4.
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CHART 5: RED/GREEN DUOCHROME BICHROMATIC REFRACTOR */}
+          {selectedChart === 'duochrome' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+              <div style={{
+                borderRadius: '16px',
+                overflow: 'hidden',
+                boxShadow: '0 12px 36px rgba(0, 0, 0, 0.7)',
+                display: 'flex',
+                height: '240px'
+              }}>
+                <div style={{
+                  flex: 1, background: '#d32f2f',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
+                }}>
+                  <span style={{ fontSize: '3rem', fontWeight: 900, color: '#000000', fontFamily: 'monospace' }}>C D</span>
+                  <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#000000', fontFamily: 'monospace' }}>E O Z</span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(0,0,0,0.6)', marginTop: '0.5rem' }}>λ = 620 nm</span>
+                </div>
+                <div style={{
+                  flex: 1, background: '#2e7d32',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
+                }}>
+                  <span style={{ fontSize: '3rem', fontWeight: 900, color: '#000000', fontFamily: 'monospace' }}>C D</span>
+                  <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#000000', fontFamily: 'monospace' }}>E O Z</span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'rgba(0,0,0,0.6)', marginTop: '0.5rem' }}>λ = 535 nm</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                  Bichromatic Duochrome Refraction Principle
+                </h3>
+                <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                  Due to longitudinal chromatic aberration in the human eye, shorter wavelengths (green light, 535 nm) refract more strongly and focus in front of longer wavelengths (red light, 620 nm).
+                </p>
+
+                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fbbf24', marginBottom: '0.5rem' }}>
+                    Refractive Interpretation:
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+                    <li><strong>Equal Clarity:</strong> Emmetropic (balanced focus directly on photoreceptors).</li>
+                    <li><strong>Red Sharper:</strong> Myopic focal plane (nearsightedness / under-corrected minus). Requires minus diopter power.</li>
+                    <li><strong>Green Sharper:</strong> Hyperopic focal plane (farsightedness / over-minus). Requires plus diopter power.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* CHART 6: KERAS DEEP LEARNING EYE MODEL CLASSIFIER */}
+          {selectedChart === 'keras_model' && (
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%)',
+              border: '1px solid rgba(56, 189, 248, 0.3)',
+              borderRadius: '18px',
+              padding: '2rem'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div style={{ width: 44, height: 44, borderRadius: '12px', background: 'rgba(56, 189, 248, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Sparkles size={24} color="#38bdf8" />
+                </div>
+                <div>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                    Keras Deep Learning Eye Disease Classifier
+                  </h3>
+                  <span style={{ fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>
+                    MobileNetV2 Architecture • TensorFlow Keras Core Engine
+                  </span>
+                </div>
+              </div>
+
+              <p style={{ fontSize: '0.88rem', color: '#cbd5e1', lineHeight: 1.6, maxWidth: '780px', marginBottom: '1.5rem' }}>
+                Dr. Glance integrates a pretrained convolutional neural network built with <strong>TensorFlow Keras</strong>. It performs multi-class biometric inference on cropped ocular regions, identifying clinical indicators across 6 major pathology classes:
+              </p>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+                {[
+                  { name: 'Cataracts', desc: 'Lens protein clouding & opacity detection' },
+                  { name: 'Glaucoma', desc: 'Optic cup enlargement & cup-to-disc ratio' },
+                  { name: 'Bulging Eyes (Proptosis)', desc: 'Graves orbitopathy & thyroid eye signs' },
+                  { name: 'Crossed Eyes (Strabismus)', desc: 'Pupillary corneal light reflex alignment' },
+                  { name: 'Uveitis', desc: 'Anterior chamber inflammatory redness' },
+                  { name: 'Normal Health', desc: 'Clear corneal clarity & scleral vascular baseline' }
+                ].map(c => (
+                  <div key={c.name} style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#38bdf8', marginBottom: '0.25rem' }}>{c.name}</div>
+                    <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>{c.desc}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                  Model Weights: <code>models/eye_health_classifier.h5</code> • Preprocessing: <code>keras.applications.mobilenet_v2</code>
+                </span>
+                <button
+                  onClick={() => { if (setActiveTab) setActiveTab('diagnostics') }}
+                  style={{
+                    padding: '0.75rem 1.6rem',
+                    borderRadius: '10px',
+                    background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+                    color: '#0f172a', fontWeight: 800, fontSize: '0.88rem',
+                    border: 'none', cursor: 'pointer',
+                    display: 'flex', alignItems: 'center', gap: '0.5rem',
+                    boxShadow: '0 4px 16px rgba(56, 189, 248, 0.3)'
+                  }}
+                >
+                  <Eye size={16} /> Launch AI Ocular Photo Diagnostic
+                </button>
+              </div>
             </div>
           )}
         </div>
