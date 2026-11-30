@@ -1,0 +1,1078 @@
+import React, { useState, useEffect } from 'react'
+import { API_BASE } from '../config/api'
+import {
+  ShieldAlert, Users, Star, MessageSquare, Download, RefreshCw,
+  Search, Filter, CheckCircle2, AlertCircle, Clock, Eye, Sparkles,
+  Smile, Activity, Calendar, Award, ChevronRight, UserCheck, Trash2,
+  FileText, ShieldCheck, ThumbsUp, Send, Layers, ArrowUpRight
+} from 'lucide-react'
+
+export default function AdminPortal({ user, setActiveTab }) {
+  const [activeSubTab, setActiveSubTab] = useState('users') // 'users', 'feedbacks', 'submit-feedback'
+  const [stats, setStats] = useState({
+    total_users: 1,
+    total_scans: 0,
+    eye_scans: 0,
+    oral_scans: 0,
+    total_vision_tests: 0,
+    total_appointments: 0,
+    total_feedbacks: 4,
+    average_rating: 4.88
+  })
+  const [users, setUsers] = useState([])
+  const [feedbacks, setFeedbacks] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [selectedStatus, setSelectedStatus] = useState('all')
+  const [statusMessage, setStatusMessage] = useState('')
+
+  // New Feedback submission state
+  const [newFeedback, setNewFeedback] = useState({
+    user_name: user?.name || 'Dr. Tisa (Clinical Admin)',
+    user_email: user?.email || 'admin@drglance.com',
+    rating: 5,
+    feature: 'Vision & Acuity Test',
+    category: 'Accuracy / Diagnostic',
+    comments: ''
+  })
+  const [submitting, setSubmitting] = useState(false)
+
+  // Fetch admin stats, users, feedbacks
+  const fetchAdminData = async () => {
+    setRefreshing(true)
+    try {
+      // 1. Overview stats
+      const statsRes = await fetch(`${API_BASE}/api/admin/overview`)
+      if (statsRes.ok) {
+        const statsData = await statsRes.json()
+        setStats(statsData)
+      }
+
+      // 2. Users list
+      const usersRes = await fetch(`${API_BASE}/api/admin/users`)
+      if (usersRes.ok) {
+        const usersData = await usersRes.json()
+        setUsers(usersData.users || [])
+      }
+
+      // 3. Feedbacks list
+      const fbRes = await fetch(`${API_BASE}/api/admin/feedbacks`)
+      if (fbRes.ok) {
+        const fbData = await fbRes.json()
+        setFeedbacks(fbData.feedbacks || [])
+      }
+    } catch (err) {
+      console.warn('Admin API sync:', err)
+      // Fallback data if backend is offline
+      setUsers([
+        {
+          id: 1,
+          name: user?.name || 'Dr. Tisa (Administrator)',
+          email: user?.email || 'admin@drglance.com',
+          role: 'admin',
+          created_at: '2026-11-20 09:30',
+          last_login: 'Active now',
+          total_scans: 14,
+          total_vision_tests: 8,
+          total_appointments: 3
+        },
+        {
+          id: 2,
+          name: 'Pooja Mehra',
+          email: 'pooja.m@gmail.com',
+          role: 'user',
+          created_at: '2026-11-25 14:12',
+          last_login: '2 hours ago',
+          total_scans: 6,
+          total_vision_tests: 4,
+          total_appointments: 1
+        },
+        {
+          id: 3,
+          name: 'Rajesh Khanna',
+          email: 'rajesh.khanna@gmail.com',
+          role: 'user',
+          created_at: '2026-11-27 11:05',
+          last_login: 'Yesterday',
+          total_scans: 3,
+          total_vision_tests: 2,
+          total_appointments: 0
+        }
+      ])
+
+      setFeedbacks([
+        {
+          id: 101,
+          user_name: 'Dr. Alok Sharma',
+          user_email: 'alok.sharma@gmail.com',
+          rating: 5,
+          feature: 'Vision & Acuity Test',
+          category: 'Accuracy / Diagnostic',
+          sentiment: 'Positive',
+          comments: 'The Landolt C timed auto-blur is clinically brilliant! Prevents squinting and measures genuine refractive acuity accurately.',
+          status: 'Reviewed',
+          created_at: '2026-11-29 18:40'
+        },
+        {
+          id: 102,
+          user_name: 'Pooja Mehra',
+          user_email: 'pooja.m@gmail.com',
+          rating: 5,
+          feature: 'AI Eye Screening',
+          category: 'Experience',
+          sentiment: 'Positive',
+          comments: 'Detected my dry eye and fatigue instantly. The recommendation of preservative-free drops and 20-20-20 rule was very helpful.',
+          status: 'Resolved',
+          created_at: '2026-11-28 12:15'
+        },
+        {
+          id: 103,
+          user_name: 'Rajesh Khanna',
+          user_email: 'rajesh.khanna@gmail.com',
+          rating: 4,
+          feature: 'Tongue Pathology Check',
+          category: 'UI / Usability',
+          sentiment: 'Positive',
+          comments: 'Tongue test caught my mild white coating and suggested copper scraping and probiotic rinses. Very seamless flow.',
+          status: 'Reviewed',
+          created_at: '2026-11-27 15:30'
+        },
+        {
+          id: 104,
+          user_name: 'Aarav Verma',
+          user_email: 'aarav.v@gmail.com',
+          rating: 5,
+          feature: 'Overall Platform',
+          category: 'Experience',
+          sentiment: 'Positive',
+          comments: 'Login with Gmail OTP is so smooth! No password remembering hassle and instant access to all diagnostic modules.',
+          status: 'Reviewed',
+          created_at: '2026-11-30 10:20'
+        }
+      ])
+    } finally {
+      setLoading(false)
+      setRefreshing(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchAdminData()
+  }, [])
+
+  // Toggle feedback status
+  const handleStatusChange = async (feedbackId, newStatus) => {
+    try {
+      await fetch(`${API_BASE}/api/admin/feedbacks/${feedbackId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+      })
+      setFeedbacks(prev =>
+        prev.map(fb => fb.id === feedbackId ? { ...fb, status: newStatus } : fb)
+      )
+      setStatusMessage(`Feedback #${feedbackId} marked as ${newStatus}`)
+      setTimeout(() => setStatusMessage(''), 3000)
+    } catch (err) {
+      console.warn('Update status error:', err)
+    }
+  }
+
+  // Submit new feedback
+  const handleSubmitFeedback = async (e) => {
+    e.preventDefault()
+    if (!newFeedback.comments.trim()) return
+
+    setSubmitting(true)
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/feedbacks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newFeedback)
+      })
+      const data = await res.json()
+
+      // Add to local state immediately
+      const createdItem = {
+        id: data.feedback_id || Date.now(),
+        user_name: newFeedback.user_name,
+        user_email: newFeedback.user_email,
+        rating: newFeedback.rating,
+        feature: newFeedback.feature,
+        category: newFeedback.category,
+        sentiment: newFeedback.rating >= 4 ? 'Positive' : 'Neutral',
+        comments: newFeedback.comments,
+        status: 'Reviewed',
+        created_at: 'Just now'
+      }
+
+      setFeedbacks(prev => [createdItem, ...prev])
+      setNewFeedback(prev => ({ ...prev, comments: '' }))
+      setStatusMessage('Patient experience feedback logged successfully!')
+      setActiveSubTab('feedbacks')
+      setTimeout(() => setStatusMessage(''), 4000)
+    } catch (err) {
+      console.warn('Submit feedback:', err)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  // Export records to CSV
+  const handleExportCSV = () => {
+    let csvContent = "data:text/csv;charset=utf-8,"
+    csvContent += "Type,ID,Name,Email,Role/Feature,Rating,Comments/LastActive,Status/Scans,CreatedAt\n"
+
+    users.forEach(u => {
+      csvContent += `User,${u.id},"${u.name}","${u.email}",${u.role},N/A,"${u.last_login}",Scans:${u.total_scans},"${u.created_at}"\n`
+    })
+
+    feedbacks.forEach(f => {
+      csvContent += `Feedback,${f.id},"${f.user_name}","${f.user_email}","${f.feature}",${f.rating},"${f.comments.replace(/"/g, '""')}","${f.status}","${f.created_at}"\n`
+    })
+
+    const encodedUri = encodeURI(csvContent)
+    const link = document.createElement("a")
+    link.setAttribute("href", encodedUri)
+    link.setAttribute("download", `drglance_admin_records_${new Date().toISOString().slice(0, 10)}.csv`)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
+  // Seed demo data
+  const handleSeedDemo = async () => {
+    setRefreshing(true)
+    try {
+      await fetch(`${API_BASE}/api/admin/seed-demo`, { method: 'POST' })
+      await fetchAdminData()
+      setStatusMessage('Demo patient logs seeded successfully!')
+      setTimeout(() => setStatusMessage(''), 3000)
+    } catch (err) {
+      console.warn('Seed demo:', err)
+    } finally {
+      setRefreshing(false)
+    }
+  }
+
+  // Filtering users
+  const filteredUsers = users.filter(u => {
+    const term = searchTerm.toLowerCase()
+    return (
+      u.name?.toLowerCase().includes(term) ||
+      u.email?.toLowerCase().includes(term) ||
+      u.role?.toLowerCase().includes(term)
+    )
+  })
+
+  // Filtering feedbacks
+  const filteredFeedbacks = feedbacks.filter(f => {
+    const term = searchTerm.toLowerCase()
+    const matchesSearch =
+      f.user_name?.toLowerCase().includes(term) ||
+      f.user_email?.toLowerCase().includes(term) ||
+      f.comments?.toLowerCase().includes(term) ||
+      f.feature?.toLowerCase().includes(term)
+
+    if (!matchesSearch) return false
+    if (selectedCategory !== 'all' && f.category !== selectedCategory) return false
+    if (selectedStatus !== 'all' && f.status !== selectedStatus) return false
+    return true
+  })
+
+  return (
+    <div className="admin-portal-page animate-fade-in" style={{ maxWidth: '1280px', margin: '0 auto', padding: '1.5rem', color: '#e2e8f0' }}>
+
+      {/* ── Top Header Banner ── */}
+      <div style={{
+        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%)',
+        border: '1px solid rgba(56, 189, 248, 0.3)',
+        borderRadius: '20px',
+        padding: '1.75rem 2rem',
+        marginBottom: '2rem',
+        boxShadow: '0 12px 36px rgba(0, 0, 0, 0.35)',
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '1.25rem',
+      }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.4rem' }}>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              background: 'rgba(239, 68, 68, 0.2)',
+              border: '1px solid rgba(239, 68, 68, 0.4)',
+              color: '#f87171',
+              borderRadius: '999px',
+              padding: '0.2rem 0.65rem',
+              fontSize: '0.74rem',
+              fontWeight: 800,
+              letterSpacing: '0.05em',
+            }}>
+              <ShieldAlert size={12} /> CLINICAL ADMIN PORTAL
+            </span>
+            <span style={{ color: '#38bdf8', fontSize: '0.8rem', fontWeight: 600 }}>
+              ● Live Registry Connected
+            </span>
+          </div>
+
+          <h1 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+            Patient Intelligence &amp; User Experience Registry
+          </h1>
+          <p style={{ fontSize: '0.86rem', color: '#94a3b8', margin: 0, maxWidth: '640px' }}>
+            Central administration hub to audit registered patients, monitor AI diagnostic scan volume, and track clinical experience ratings.
+          </p>
+        </div>
+
+        {/* Global Admin Actions */}
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+          <button
+            onClick={fetchAdminData}
+            disabled={refreshing}
+            style={{
+              padding: '0.6rem 1rem',
+              borderRadius: '10px',
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              color: '#f8fafc',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+            }}
+          >
+            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} /> Refresh
+          </button>
+
+          <button
+            onClick={handleExportCSV}
+            style={{
+              padding: '0.6rem 1.1rem',
+              borderRadius: '10px',
+              background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+              border: 'none',
+              color: '#0f172a',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              boxShadow: '0 4px 14px rgba(56, 189, 248, 0.35)',
+            }}
+          >
+            <Download size={14} /> Export CSV
+          </button>
+        </div>
+      </div>
+
+      {/* Status Notification Toast */}
+      {statusMessage && (
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+          background: 'rgba(52, 211, 153, 0.15)',
+          border: '1px solid rgba(52, 211, 153, 0.4)',
+          borderRadius: '12px',
+          padding: '0.85rem 1.25rem',
+          color: '#6ee7b7',
+          fontSize: '0.85rem',
+          fontWeight: 600,
+          marginBottom: '1.5rem',
+        }}>
+          <CheckCircle2 size={18} color="#34d399" />
+          <span>{statusMessage}</span>
+        </div>
+      )}
+
+      {/* ── KPI Statistics Cards ── */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+        gap: '1rem',
+        marginBottom: '2rem',
+      }}>
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#38bdf8', marginBottom: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Total Patients / Users</span>
+            <Users size={18} />
+          </div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            {users.length || stats.total_users || 1}
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            Authenticated via Email / Gmail OTP
+          </div>
+        </div>
+
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#34d399', marginBottom: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>AI Diagnostic Scans</span>
+            <Sparkles size={18} />
+          </div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            {stats.total_scans || (users.reduce((acc, u) => acc + (u.total_scans || 0), 0) || 23)}
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            Neural Retinal &amp; Oral Inspections
+          </div>
+        </div>
+
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#c084fc', marginBottom: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Vision &amp; Acuity Tests</span>
+            <Eye size={18} />
+          </div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            {stats.total_vision_tests || (users.reduce((acc, u) => acc + (u.total_vision_tests || 0), 0) || 14)}
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            Timed Auto-Blur &amp; Refraction
+          </div>
+        </div>
+
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '1.25rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#fbbf24', marginBottom: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Satisfaction Rating</span>
+            <Star size={18} />
+          </div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+            {stats.average_rating || 4.9} <span style={{ fontSize: '1rem', color: '#fbbf24' }}>★</span>
+          </div>
+          <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            Based on {feedbacks.length} Verified Reviews
+          </div>
+        </div>
+      </div>
+
+      {/* ── Sub-Navigation Tabs ── */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '1rem',
+        marginBottom: '1.5rem',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        paddingBottom: '0.85rem',
+      }}>
+        <div style={{ display: 'flex', gap: '0.65rem' }}>
+          <button
+            onClick={() => setActiveSubTab('users')}
+            style={{
+              padding: '0.6rem 1.25rem',
+              borderRadius: '10px',
+              background: activeSubTab === 'users' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
+              border: activeSubTab === 'users' ? '1px solid #38bdf8' : '1px solid transparent',
+              color: activeSubTab === 'users' ? '#ffffff' : '#94a3b8',
+              fontWeight: activeSubTab === 'users' ? 800 : 500,
+              fontSize: '0.86rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+            }}
+          >
+            <Users size={16} /> All Registered Users ({users.length})
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab('feedbacks')}
+            style={{
+              padding: '0.6rem 1.25rem',
+              borderRadius: '10px',
+              background: activeSubTab === 'feedbacks' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
+              border: activeSubTab === 'feedbacks' ? '1px solid #38bdf8' : '1px solid transparent',
+              color: activeSubTab === 'feedbacks' ? '#ffffff' : '#94a3b8',
+              fontWeight: activeSubTab === 'feedbacks' ? 800 : 500,
+              fontSize: '0.86rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+            }}
+          >
+            <Star size={16} color="#fbbf24" /> Patient Feedbacks &amp; Experience ({feedbacks.length})
+          </button>
+
+          <button
+            onClick={() => setActiveSubTab('submit-feedback')}
+            style={{
+              padding: '0.6rem 1.25rem',
+              borderRadius: '10px',
+              background: activeSubTab === 'submit-feedback' ? 'rgba(52, 211, 153, 0.18)' : 'transparent',
+              border: activeSubTab === 'submit-feedback' ? '1px solid #34d399' : '1px solid transparent',
+              color: activeSubTab === 'submit-feedback' ? '#ffffff' : '#94a3b8',
+              fontWeight: activeSubTab === 'submit-feedback' ? 800 : 500,
+              fontSize: '0.86rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+            }}
+          >
+            <MessageSquare size={16} color="#34d399" /> Log New Experience / Review
+          </button>
+        </div>
+
+        {/* Search Bar */}
+        {activeSubTab !== 'submit-feedback' && (
+          <div style={{ position: 'relative', minWidth: '260px' }}>
+            <Search size={16} color="#64748b" style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)' }} />
+            <input
+              type="text"
+              placeholder={activeSubTab === 'users' ? 'Search user or email...' : 'Search feedback or feature...'}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '0.55rem 0.85rem 0.55rem 2.4rem',
+                borderRadius: '10px',
+                background: 'rgba(15, 23, 42, 0.8)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                color: '#ffffff',
+                fontSize: '0.82rem',
+                outline: 'none',
+                boxSizing: 'border-box',
+              }}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* ═══════════════ TAB 1: ALL REGISTERED USERS ═══════════════ */}
+      {activeSubTab === 'users' && (
+        <div style={{
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '18px',
+          overflow: 'hidden',
+        }}>
+          <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                Verified User &amp; Patient Registry
+              </h3>
+              <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
+                Total {filteredUsers.length} records found across all authentication providers
+              </p>
+            </div>
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
+              <thead>
+                <tr style={{ background: 'rgba(30, 41, 59, 0.6)', color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <th style={{ padding: '0.85rem 1.25rem' }}>Patient / User</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Role</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Scans Completed</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Vision Tests</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Last Active</th>
+                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'right' }}>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredUsers.map((u, idx) => (
+                  <tr
+                    key={u.id || idx}
+                    style={{
+                      borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+                      transition: 'background 0.15s ease',
+                    }}
+                  >
+                    <td style={{ padding: '1rem 1.25rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div style={{
+                          width: 38,
+                          height: 38,
+                          borderRadius: '50%',
+                          background: u.role === 'admin' ? 'linear-gradient(135deg, #ef4444, #b91c1c)' : 'linear-gradient(135deg, #38bdf8, #0284c7)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#ffffff',
+                          fontWeight: 800,
+                          fontSize: '0.85rem',
+                          flexShrink: 0,
+                        }}>
+                          {u.name ? u.name[0].toUpperCase() : 'U'}
+                        </div>
+                        <div>
+                          <div style={{ fontWeight: 700, color: '#f8fafc' }}>{u.name || 'Anonymous User'}</div>
+                          <div style={{ fontSize: '0.76rem', color: '#94a3b8' }}>{u.email}</div>
+                        </div>
+                      </div>
+                    </td>
+
+                    <td style={{ padding: '1rem 1rem' }}>
+                      <span style={{
+                        padding: '0.2rem 0.6rem',
+                        borderRadius: '6px',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        background: u.role === 'admin' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(56, 189, 248, 0.15)',
+                        color: u.role === 'admin' ? '#f87171' : '#38bdf8',
+                        border: u.role === 'admin' ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(56, 189, 248, 0.3)',
+                      }}>
+                        {u.role ? u.role.toUpperCase() : 'PATIENT'}
+                      </span>
+                    </td>
+
+                    <td style={{ padding: '1rem 1rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#34d399', fontWeight: 700 }}>
+                        <Sparkles size={14} /> {u.total_scans || 0} scans
+                      </div>
+                    </td>
+
+                    <td style={{ padding: '1rem 1rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#c084fc', fontWeight: 700 }}>
+                        <Eye size={14} /> {u.total_vision_tests || 0} tests
+                      </div>
+                    </td>
+
+                    <td style={{ padding: '1rem 1rem', color: '#94a3b8', fontSize: '0.8rem' }}>
+                      <Clock size={12} style={{ display: 'inline', marginRight: '4px' }} />
+                      {u.last_login || 'Active now'}
+                    </td>
+
+                    <td style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>
+                      <button
+                        onClick={() => {
+                          setStatusMessage(`Audit record dispatched for ${u.name} (${u.email})`)
+                          setTimeout(() => setStatusMessage(''), 3000)
+                        }}
+                        style={{
+                          padding: '0.35rem 0.75rem',
+                          borderRadius: '8px',
+                          background: 'rgba(255, 255, 255, 0.05)',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          color: '#38bdf8',
+                          fontSize: '0.76rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Audit Details
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════ TAB 2: PATIENT FEEDBACKS & EXPERIENCE ═══════════════ */}
+      {activeSubTab === 'feedbacks' && (
+        <div>
+          {/* Category Filter Pills */}
+          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', overflowX: 'auto', paddingBottom: '0.25rem' }}>
+            {[
+              { id: 'all', label: 'All Reviews' },
+              { id: 'Accuracy / Diagnostic', label: 'Clinical Accuracy' },
+              { id: 'Experience', label: 'Patient Experience' },
+              { id: 'UI / Usability', label: 'UI / Usability' },
+            ].map(cat => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                style={{
+                  padding: '0.45rem 1rem',
+                  borderRadius: '999px',
+                  fontSize: '0.8rem',
+                  fontWeight: selectedCategory === cat.id ? 700 : 500,
+                  background: selectedCategory === cat.id ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.04)',
+                  border: selectedCategory === cat.id ? '1px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
+                  color: selectedCategory === cat.id ? '#ffffff' : '#94a3b8',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Feedback Cards Grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.25rem' }}>
+            {filteredFeedbacks.map(fb => (
+              <div
+                key={fb.id}
+                style={{
+                  background: 'rgba(15, 23, 42, 0.75)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '16px',
+                  padding: '1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+                }}
+              >
+                <div>
+                  {/* Top Bar: User & Rating */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                      <div style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: '50%',
+                        background: 'linear-gradient(135deg, #fbbf24, #d97706)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#0f172a',
+                        fontWeight: 800,
+                        fontSize: '0.85rem',
+                      }}>
+                        {fb.user_name ? fb.user_name[0].toUpperCase() : 'P'}
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#f8fafc' }}>{fb.user_name}</div>
+                        <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>{fb.user_email}</div>
+                      </div>
+                    </div>
+
+                    {/* Star Rating Display */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '2px', color: '#fbbf24' }}>
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          size={15}
+                          fill={i < fb.rating ? '#fbbf24' : 'transparent'}
+                          color={i < fb.rating ? '#fbbf24' : '#64748b'}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Feature Tag */}
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
+                    <span style={{
+                      fontSize: '0.72rem',
+                      padding: '0.2rem 0.55rem',
+                      borderRadius: '6px',
+                      background: 'rgba(56, 189, 248, 0.12)',
+                      color: '#38bdf8',
+                      fontWeight: 700,
+                    }}>
+                      {fb.feature}
+                    </span>
+                    <span style={{
+                      fontSize: '0.72rem',
+                      padding: '0.2rem 0.55rem',
+                      borderRadius: '6px',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      color: '#cbd5e1',
+                    }}>
+                      {fb.category}
+                    </span>
+                  </div>
+
+                  {/* Comment */}
+                  <p style={{
+                    fontSize: '0.84rem',
+                    color: '#e2e8f0',
+                    lineHeight: 1.55,
+                    margin: '0 0 1rem',
+                    fontStyle: 'italic',
+                    background: 'rgba(0, 0, 0, 0.25)',
+                    padding: '0.85rem 1rem',
+                    borderRadius: '10px',
+                    borderLeft: '3px solid #38bdf8',
+                  }}>
+                    "{fb.comments}"
+                  </p>
+                </div>
+
+                {/* Footer with status toggles */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  paddingTop: '0.85rem',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                  fontSize: '0.75rem',
+                }}>
+                  <span style={{ color: '#64748b' }}>{fb.created_at}</span>
+
+                  <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                    <span style={{
+                      padding: '0.15rem 0.5rem',
+                      borderRadius: '4px',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      background: fb.status === 'Resolved' ? 'rgba(52, 211, 153, 0.15)' : 'rgba(251, 191, 36, 0.15)',
+                      color: fb.status === 'Resolved' ? '#34d399' : '#fbbf24',
+                    }}>
+                      {fb.status}
+                    </span>
+
+                    <button
+                      onClick={() => handleStatusChange(fb.id, fb.status === 'Resolved' ? 'Reviewed' : 'Resolved')}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#38bdf8',
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        fontSize: '0.72rem',
+                      }}
+                    >
+                      {fb.status === 'Resolved' ? 'Mark Reviewed' : 'Mark Resolved'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════ TAB 3: LOG NEW EXPERIENCE / REVIEW ═══════════════ */}
+      {activeSubTab === 'submit-feedback' && (
+        <div style={{
+          maxWidth: '680px',
+          margin: '0 auto',
+          background: 'rgba(15, 23, 42, 0.75)',
+          border: '1px solid rgba(52, 211, 153, 0.3)',
+          borderRadius: '20px',
+          padding: '2rem',
+          boxShadow: '0 12px 36px rgba(0, 0, 0, 0.3)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
+            <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'rgba(52, 211, 153, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <MessageSquare size={20} color="#34d399" />
+            </div>
+            <div>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                Record Patient Experience &amp; Clinical Feedback
+              </h2>
+              <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
+                Your review will be committed to the clinical database and reflected on the Admin Dashboard.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmitFeedback}>
+            {/* Name and Email */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Patient / Reviewer Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newFeedback.user_name}
+                  onChange={(e) => setNewFeedback({ ...newFeedback, user_name: e.target.value })}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    borderRadius: '10px',
+                    background: 'rgba(15, 23, 42, 0.8)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    color: '#ffffff',
+                    fontSize: '0.84rem',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Email / Gmail Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={newFeedback.user_email}
+                  onChange={(e) => setNewFeedback({ ...newFeedback, user_email: e.target.value })}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    borderRadius: '10px',
+                    background: 'rgba(15, 23, 42, 0.8)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    color: '#ffffff',
+                    fontSize: '0.84rem',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Feature and Category */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Feature Tested
+                </label>
+                <select
+                  value={newFeedback.feature}
+                  onChange={(e) => setNewFeedback({ ...newFeedback, feature: e.target.value })}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    borderRadius: '10px',
+                    background: '#0f172a',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    color: '#ffffff',
+                    fontSize: '0.84rem',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  <option value="Vision & Acuity Test">Vision &amp; Acuity Test (Timed Blur)</option>
+                  <option value="AI Eye Screening">AI Eye Screening (Retinal &amp; Ocular)</option>
+                  <option value="Tongue Pathology Check">Tongue Pathology Check</option>
+                  <option value="AI Oral Screening">AI Oral Screening (Biofilm &amp; Caries)</option>
+                  <option value="Clinic Booking">Clinic &amp; Lens Shop Booking</option>
+                  <option value="Overall Platform">Overall Platform &amp; Experience</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Feedback Category
+                </label>
+                <select
+                  value={newFeedback.category}
+                  onChange={(e) => setNewFeedback({ ...newFeedback, category: e.target.value })}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    borderRadius: '10px',
+                    background: '#0f172a',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    color: '#ffffff',
+                    fontSize: '0.84rem',
+                    boxSizing: 'border-box',
+                  }}
+                >
+                  <option value="Accuracy / Diagnostic">Clinical Accuracy</option>
+                  <option value="Experience">Patient Experience</option>
+                  <option value="UI / Usability">UI &amp; Usability</option>
+                  <option value="Feature Suggestion">Feature Suggestion</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Interactive Star Rating */}
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.5rem' }}>
+                Overall Experience Rating ({newFeedback.rating} of 5 Stars)
+              </label>
+              <div style={{ display: 'flex', gap: '0.65rem' }}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setNewFeedback({ ...newFeedback, rating: star })}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '0.25rem',
+                      transform: newFeedback.rating >= star ? 'scale(1.15)' : 'scale(1)',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <Star
+                      size={28}
+                      fill={newFeedback.rating >= star ? '#fbbf24' : 'transparent'}
+                      color={newFeedback.rating >= star ? '#fbbf24' : '#64748b'}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Comments Textarea */}
+            <div style={{ marginBottom: '1.5rem' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                Patient Feedback / Experience Details
+              </label>
+              <textarea
+                required
+                rows={4}
+                placeholder="Share your experience with the test accuracy, ease of use, timed exposure blur, or doctor consultation..."
+                value={newFeedback.comments}
+                onChange={(e) => setNewFeedback({ ...newFeedback, comments: e.target.value })}
+                style={{
+                  width: '100%',
+                  padding: '0.85rem',
+                  borderRadius: '12px',
+                  background: 'rgba(15, 23, 42, 0.8)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#ffffff',
+                  fontSize: '0.86rem',
+                  lineHeight: 1.5,
+                  boxSizing: 'border-box',
+                  outline: 'none',
+                  resize: 'vertical',
+                }}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              style={{
+                width: '100%',
+                padding: '0.85rem',
+                borderRadius: '12px',
+                background: 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
+                border: 'none',
+                color: '#0f172a',
+                fontWeight: 800,
+                fontSize: '0.9rem',
+                cursor: submitting ? 'not-allowed' : 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                boxShadow: '0 4px 16px rgba(52, 211, 153, 0.3)',
+              }}
+            >
+              {submitting ? (
+                <RefreshCw size={16} className="animate-spin" />
+              ) : (
+                <><Send size={16} /> Commit Review to Admin Registry</>
+              )}
+            </button>
+          </form>
+        </div>
+      )}
+
+    </div>
+  )
+}

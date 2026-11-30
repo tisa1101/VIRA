@@ -163,6 +163,15 @@ function MountainDawnHero({ score = 88, setActiveTab }) {
           >
             Vision Testing Suite
           </button>
+          {user?.role === 'admin' && (
+            <button
+              className="oura-btn oura-btn-outline"
+              onClick={() => setActiveTab && setActiveTab('admin-portal')}
+              style={{ borderColor: 'rgba(239, 68, 68, 0.6)', color: '#f87171', background: 'rgba(239, 68, 68, 0.12)' }}
+            >
+              🛡️ Admin Portal
+            </button>
+          )}
         </div>
       </div>
     </div>

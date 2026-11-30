@@ -1,3 +1,9 @@
+import os
+import sys
+# Set KERAS_HOME within workspace to prevent sandboxed permission issues
+os.environ["KERAS_HOME"] = os.path.abspath(os.path.join(os.path.dirname(__file__), ".keras"))
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+
 from fastapi import FastAPI, UploadFile, File, Form, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -7,13 +13,12 @@ import cv2
 import numpy as np
 import base64
 from dotenv import load_dotenv
-import os
 
 # Load environment variables
 load_dotenv()
 
 # Import internal modules
-from routers import analysis, chat, reminders, diet, auth, history, appointments, facilities, vision_tests
+from routers import analysis, chat, reminders, diet, auth, history, appointments, facilities, vision_tests, admin
 
 app = FastAPI(title="AI Smart Eye & Oral Health Monitoring API")
 
@@ -39,6 +44,7 @@ app.include_router(diet.router, prefix="/api/diet", tags=["Diet & Tips"])
 app.include_router(appointments.router, prefix="/api/appointments", tags=["Appointments"])
 app.include_router(facilities.router, prefix="/api/facilities", tags=["Facilities"])
 app.include_router(vision_tests.router, prefix="/api/vision-tests", tags=["Vision Testing Suite"])
+app.include_router(admin.router, prefix="/api/admin", tags=["Admin Portal"])
 
 @app.get("/")
 def read_root():

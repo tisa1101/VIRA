@@ -1,3 +1,6 @@
+import os
+os.environ["KERAS_HOME"] = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".keras"))
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 import cv2
 import numpy as np
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends

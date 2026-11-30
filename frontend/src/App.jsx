@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Activity, Camera, Home, MessageSquare, Apple, Bell, LogOut,
   MapPin, Stethoscope, Clock, Menu, X, Sparkles, Moon, Heart, Flame,
-  Sun, Plus, Zap, BookOpen, Globe, Eye
+  Sun, Plus, Zap, BookOpen, Globe, Eye, ShieldAlert
 } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Diagnostics from './pages/Diagnostics'
@@ -16,6 +16,7 @@ import DietTips from './pages/DietTips'
 import LandingPage from './pages/LandingPage'
 import VisionTests from './pages/VisionTests'
 import HealthClinicHub from './pages/HealthClinicHub'
+import AdminPortal from './pages/AdminPortal'
 import TelemetryDrawer from './components/TelemetryDrawer'
 import DrGlanceLogo from './components/DrGlanceLogo'
 
@@ -42,6 +43,12 @@ const NAV_SECTIONS = [
     label: 'NETWORK',
     items: [
       { key: 'appointments', icon: MapPin, label: 'Verified Clinics' },
+    ]
+  },
+  {
+    label: 'MANAGEMENT',
+    items: [
+      { key: 'admin-portal', icon: ShieldAlert, label: 'Admin Portal', badge: 'PORTAL' },
     ]
   },
 ]
@@ -122,6 +129,7 @@ function App() {
       case 'vision-tests':   return <VisionTests user={user} setActiveTab={setActiveTab} />
       case 'reminders':      return <Reminders user={user} />
       case 'diet-tips':      return <DietTips user={user} />
+      case 'admin-portal':   return <AdminPortal user={user} setActiveTab={setActiveTab} />
       default:               return <Dashboard user={user} setActiveTab={setActiveTab} />
     }
   }
@@ -202,6 +210,23 @@ function App() {
             <Zap size={16} className="nav-icon" style={{ color: 'var(--oura-cyan)' }} />
             <span className="nav-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Engine Telemetry</span>
           </div>
+
+          {/* Quick Admin Portal Pill */}
+          {user?.role === 'admin' && (
+            <div
+              className="nav-item"
+              onClick={() => setActiveTab('admin-portal')}
+              style={{
+                background: 'rgba(239, 68, 68, 0.12)',
+                borderColor: 'rgba(239, 68, 68, 0.35)',
+                color: '#f87171',
+                cursor: 'pointer',
+              }}
+            >
+              <ShieldAlert size={16} className="nav-icon" style={{ color: '#ef4444' }} />
+              <span className="nav-label" style={{ fontWeight: 800, fontSize: '0.82rem' }}>Admin Registry</span>
+            </div>
+          )}
 
           {/* User Profile Capsule */}
           <div className="sidebar-user">

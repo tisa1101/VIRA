@@ -13,8 +13,35 @@ class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True, index=True)
-    hashed_password = Column(String)
+    hashed_password = Column(String, nullable=True)
     name = Column(String)
+    role = Column(String, default="user") # "admin", "user", "clinician"
+    phone = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    last_login = Column(DateTime, default=datetime.datetime.utcnow)
+
+class EmailOTP(Base):
+    __tablename__ = "email_otps"
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, index=True)
+    otp_code = Column(String)
+    expires_at = Column(DateTime)
+    is_verified = Column(Integer, default=0)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+class Feedback(Base):
+    __tablename__ = "feedbacks"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, nullable=True)
+    user_name = Column(String)
+    user_email = Column(String)
+    rating = Column(Integer, default=5) # 1 to 5 stars
+    feature = Column(String, default="Overall Platform") # "Vision & Acuity Test", "AI Eye Screening", "Tongue Pathology Check", "AI Oral Screening", "Clinic Booking", "Overall Platform"
+    sentiment = Column(String, default="Positive") # "Positive", "Neutral", "Needs Attention"
+    category = Column(String, default="Experience") # "Experience", "Accuracy / Diagnostic", "UI / Usability", "Bug Report", "Feature Suggestion"
+    comments = Column(String)
+    status = Column(String, default="Reviewed") # "Pending", "Reviewed", "Resolved"
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
 class ScanHistory(Base):
     __tablename__ = "scan_history"
@@ -54,6 +81,28 @@ class VisionTestHistory(Base):
     timestamp = Column(DateTime, default=datetime.datetime.utcnow)
 
 Base.metadata.create_all(bind=engine)
+
+# Safe SQLite table migration helper
+def run_db_migrations():
+    import sqlite3
+    try:
+        con = sqlite3.connect("health_monitor.db")
+        cur = con.cursor()
+        user_cols = [c[1] for c in cur.execute("PRAGMA table_info(users);").fetchall()]
+        if "role" not in user_cols:
+            cur.execute("ALTER TABLE users ADD COLUMN role VARCHAR DEFAULT 'user';")
+        if "phone" not in user_cols:
+            cur.execute("ALTER TABLE users ADD COLUMN phone VARCHAR;")
+        if "created_at" not in user_cols:
+            cur.execute("ALTER TABLE users ADD COLUMN created_at DATETIME;")
+        if "last_login" not in user_cols:
+            cur.execute("ALTER TABLE users ADD COLUMN last_login DATETIME;")
+        con.commit()
+        con.close()
+    except Exception as e:
+        print("Database migration check:", e)
+
+run_db_migrations()
 
 def get_db():
     db = SessionLocal()
