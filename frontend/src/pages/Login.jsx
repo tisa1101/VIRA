@@ -3,7 +3,8 @@ import { API_BASE } from '../config/api'
 import {
   Sparkles, Shield, ArrowRight, Eye, Smile, Activity, Check, Zap,
   Mail, KeyRound, RefreshCw, AlertCircle, CheckCircle2, User, Lock,
-  ChevronRight, Laptop, ShieldCheck, Heart, LogIn, Smartphone, Phone
+  ChevronRight, Laptop, ShieldCheck, Heart, LogIn, Smartphone, Phone,
+  Settings, ExternalLink, X
 } from 'lucide-react'
 import DrGlanceLogo from '../components/DrGlanceLogo'
 
@@ -11,6 +12,16 @@ export default function Login({ onLogin, onBackToLanding }) {
   // Mode: 'phone' (Flipkart/Amazon style Mobile SMS OTP), 'otp' (email OTP), 'google' (gmail 1-click), 'password' (classic)
   const [authMode, setAuthMode] = useState('phone')
   
+  // Real Delivery Gateway Configuration State
+  const [showGatewayModal, setShowGatewayModal] = useState(false)
+  const [gatewayStatus, setGatewayStatus] = useState({ email_configured: false, sms_configured: false, smtp_user: '' })
+  const [configGmail, setConfigGmail] = useState('tisabiswal29@gmail.com')
+  const [configAppPassword, setConfigAppPassword] = useState('')
+  const [configFast2Sms, setConfigFast2Sms] = useState('')
+  const [configLoading, setConfigLoading] = useState(false)
+  const [configMsg, setConfigMsg] = useState('')
+  const [configError, setConfigError] = useState('')
+
   // Mobile Phone OTP State
   const [phone, setPhone] = useState('')
   const [formattedPhone, setFormattedPhone] = useState('')
@@ -52,10 +63,52 @@ export default function Login({ onLogin, onBackToLanding }) {
     return () => clearInterval(interval)
   }, [resendTimer])
 
-  // Pre-warm the backend immediately
+  // Pre-warm backend and fetch Gateway status
   useEffect(() => {
     fetch(`${API_BASE}/`, { method: 'GET', cache: 'no-store' }).catch(() => {})
+    fetch(`${API_BASE}/api/auth/gateway-status`)
+      .then(res => res.json())
+      .then(data => {
+        setGatewayStatus(data)
+        if (data.smtp_user) setConfigGmail(data.smtp_user)
+      })
+      .catch(() => {})
   }, [])
+
+  // Save Real Delivery Gateway Configuration
+  const handleSaveGatewayConfig = async (e) => {
+    if (e) e.preventDefault()
+    setConfigLoading(true)
+    setConfigError('')
+    setConfigMsg('')
+
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/save-gateway-config`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          smtp_user: configGmail.trim(),
+          smtp_password: configAppPassword.trim(),
+          fast2sms_key: configFast2Sms.trim() || undefined
+        })
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.detail || 'Failed to save configuration')
+
+      setConfigMsg(data.message)
+      if (data.email_configured) {
+        setGatewayStatus(prev => ({
+          ...prev,
+          email_configured: true,
+          smtp_user: configGmail.trim()
+        }))
+      }
+    } catch (err) {
+      setConfigError(err.message || 'Failed to connect gateway')
+    } finally {
+      setConfigLoading(false)
+    }
+  }
 
   // ─── Phone OTP Handlers (Flipkart / Amazon Pattern) ───
   const handleSendPhoneOtp = async (e) => {
@@ -86,7 +139,11 @@ export default function Login({ onLogin, onBackToLanding }) {
       setFormattedPhone(data.formatted_phone || `+91 ${cleanPhone}`)
       setPhoneOtpSent(true)
       setPhoneResendTimer(60)
-      setSuccessMsg(data.message || `A 6-digit SMS verification code has been dispatched to ${data.formatted_phone}.`)
+      if (data.sms_delivered) {
+        setSuccessMsg(`A 6-digit SMS verification code has been dispatched to ${data.formatted_phone}. Please check your phone messages.`)
+      } else {
+        setSuccessMsg(`Verification code generated for ${data.formatted_phone}. (To broadcast live SMS via telecom networks, connect Fast2SMS in Settings above).`)
+      }
     } catch (err) {
       // Graceful offline fallback
       const display = `+91 ${cleanPhone.slice(0, 5)} ${cleanPhone.slice(5)}`
@@ -210,7 +267,11 @@ export default function Login({ onLogin, onBackToLanding }) {
 
       setOtpSent(true)
       setResendTimer(60)
-      setSuccessMsg(`A 6-digit verification code has been dispatched to ${cleanEmail}. Please check your email.`)
+      if (data.email_delivered) {
+        setSuccessMsg(`A 6-digit verification code has been dispatched directly to ${cleanEmail}. Please check your email inbox!`)
+      } else {
+        setSuccessMsg(`Verification code generated for ${cleanEmail}. (To deliver live emails to your real inbox without opening logs, connect your Gmail App Password in Settings above).`)
+      }
     } catch (err) {
       // Offline fallback: prompt user to enter verification code
       setOtpSent(true)
@@ -516,6 +577,270 @@ export default function Login({ onLogin, onBackToLanding }) {
           padding: '2.5rem 2rem',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
         }}>
+
+          {/* Real Delivery Gateway Status Bar */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0.6rem 0.85rem',
+            borderRadius: '12px',
+            background: gatewayStatus?.email_configured ? 'rgba(52, 211, 153, 0.08)' : 'rgba(56, 189, 248, 0.08)',
+            border: gatewayStatus?.email_configured ? '1px solid rgba(52, 211, 153, 0.25)' : '1px solid rgba(56, 189, 248, 0.25)',
+            marginBottom: '1.25rem',
+            gap: '0.5rem',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', overflow: 'hidden' }}>
+              <span style={{
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                background: gatewayStatus?.email_configured ? '#10b981' : '#38bdf8',
+                boxShadow: gatewayStatus?.email_configured ? '0 0 8px #10b981' : '0 0 8px #38bdf8',
+                flexShrink: 0
+              }} />
+              <div style={{ fontSize: '0.74rem', color: '#e2e8f0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {gatewayStatus?.email_configured ? (
+                  <>Real Gmail Active: <strong style={{ color: '#6ee7b7' }}>{gatewayStatus.smtp_user}</strong></>
+                ) : (
+                  <>Real Delivery: <strong style={{ color: '#38bdf8' }}>Connect Gmail App Password</strong></>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => { setShowGatewayModal(true); setConfigError(''); setConfigMsg(''); }}
+              style={{
+                background: gatewayStatus?.email_configured ? 'rgba(255, 255, 255, 0.08)' : 'linear-gradient(135deg, #38bdf8, #0284c7)',
+                color: gatewayStatus?.email_configured ? '#ffffff' : '#0f172a',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '0.3rem 0.65rem',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                flexShrink: 0,
+              }}
+            >
+              <Settings size={12} /> {gatewayStatus?.email_configured ? 'Manage' : 'Connect'}
+            </button>
+          </div>
+
+          {/* Real Delivery Gateway Modal */}
+          {showGatewayModal && (
+            <div style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 9999,
+              background: 'rgba(0, 0, 0, 0.85)',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.5rem',
+            }}>
+              <div style={{
+                width: '100%',
+                maxWidth: '520px',
+                background: '#0f172a',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                borderRadius: '20px',
+                padding: '2rem',
+                boxShadow: '0 25px 60px rgba(0,0,0,0.8)',
+                color: '#ffffff',
+                maxHeight: '90vh',
+                overflowY: 'auto',
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{ width: 34, height: 34, borderRadius: '10px', background: 'rgba(56, 189, 248, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Settings size={18} color="#38bdf8" />
+                    </div>
+                    <div>
+                      <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>Connect Real Delivery</h3>
+                      <p style={{ margin: 0, fontSize: '0.74rem', color: '#94a3b8' }}>Deliver OTPs directly to real Gmail inboxes &amp; mobile phones</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowGatewayModal(false)}
+                    style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 4 }}
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                {configMsg && (
+                  <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'rgba(52, 211, 153, 0.15)', border: '1px solid rgba(52, 211, 153, 0.3)', color: '#6ee7b7', fontSize: '0.8rem', marginBottom: '1rem', display: 'flex', gap: '0.4rem' }}>
+                    <CheckCircle2 size={16} color="#34d399" style={{ flexShrink: 0 }} />
+                    <span>{configMsg}</span>
+                  </div>
+                )}
+
+                {configError && (
+                  <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#fca5a5', fontSize: '0.8rem', marginBottom: '1rem', display: 'flex', gap: '0.4rem' }}>
+                    <AlertCircle size={16} color="#ef4444" style={{ flexShrink: 0 }} />
+                    <span>{configError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleSaveGatewayConfig}>
+                  <div style={{ padding: '1rem', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.25rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                        <Mail size={15} /> 1. Real Gmail Delivery (100% Free)
+                      </div>
+                      <a
+                        href="https://myaccount.google.com/apppasswords"
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ fontSize: '0.72rem', color: '#38bdf8', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 600 }}
+                      >
+                        Get Google App Password <ExternalLink size={11} />
+                      </a>
+                    </div>
+                    
+                    <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: '0 0 0.85rem', lineHeight: 1.5 }}>
+                      Google allows any Gmail account to deliver emails via TLS. Generate a 16-character App Password under your Google Account security settings and enter it below:
+                    </p>
+
+                    <div style={{ marginBottom: '0.75rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.74rem', color: '#cbd5e1', marginBottom: '0.3rem', fontWeight: 600 }}>
+                        Your Gmail Address
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={configGmail}
+                        onChange={(e) => setConfigGmail(e.target.value)}
+                        placeholder="you@gmail.com"
+                        style={{
+                          width: '100%',
+                          padding: '0.65rem 0.85rem',
+                          borderRadius: '8px',
+                          background: 'rgba(15, 23, 42, 0.8)',
+                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          color: '#ffffff',
+                          fontSize: '0.85rem',
+                          outline: 'none',
+                          boxSizing: 'border-box'
+                        }}
+                      />
+                    </div>
+
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.74rem', color: '#cbd5e1', marginBottom: '0.3rem', fontWeight: 600 }}>
+                        16-Character Google App Password
+                      </label>
+                      <input
+                        type="password"
+                        required
+                        value={configAppPassword}
+                        onChange={(e) => setConfigAppPassword(e.target.value)}
+                        placeholder="e.g. abcd efgh ijkl mnop"
+                        style={{
+                          width: '100%',
+                          padding: '0.65rem 0.85rem',
+                          borderRadius: '8px',
+                          background: 'rgba(15, 23, 42, 0.8)',
+                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          color: '#ffffff',
+                          fontSize: '0.85rem',
+                          outline: 'none',
+                          boxSizing: 'border-box',
+                          letterSpacing: '0.05em'
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ padding: '1rem', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.5rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#c084fc', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                        <Smartphone size={15} /> 2. Real Mobile SMS Gateway (Fast2SMS)
+                      </div>
+                      <a
+                        href="https://www.fast2sms.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ fontSize: '0.72rem', color: '#c084fc', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 600 }}
+                      >
+                        Fast2SMS Free Portal <ExternalLink size={11} />
+                      </a>
+                    </div>
+                    
+                    <p style={{ fontSize: '0.75rem', color: '#94a3b8', margin: '0 0 0.85rem', lineHeight: 1.5 }}>
+                      Optional: To broadcast physical SMS packets to telecom networks (Airtel/Jio/Vi), paste your Fast2SMS authorization key:
+                    </p>
+
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.74rem', color: '#cbd5e1', marginBottom: '0.3rem', fontWeight: 600 }}>
+                        Fast2SMS API Key <span style={{ color: '#64748b', fontWeight: 400 }}>(Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={configFast2Sms}
+                        onChange={(e) => setConfigFast2Sms(e.target.value)}
+                        placeholder="Paste your Fast2SMS authorization key"
+                        style={{
+                          width: '100%',
+                          padding: '0.65rem 0.85rem',
+                          borderRadius: '8px',
+                          background: 'rgba(15, 23, 42, 0.8)',
+                          border: '1px solid rgba(255, 255, 255, 0.15)',
+                          color: '#ffffff',
+                          fontSize: '0.85rem',
+                          outline: 'none',
+                          boxSizing: 'border-box'
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                    <button
+                      type="button"
+                      onClick={() => setShowGatewayModal(false)}
+                      style={{
+                        padding: '0.65rem 1.25rem',
+                        borderRadius: '10px',
+                        background: 'rgba(255, 255, 255, 0.06)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        color: '#94a3b8',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Close
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={configLoading}
+                      style={{
+                        padding: '0.65rem 1.5rem',
+                        borderRadius: '10px',
+                        background: 'linear-gradient(135deg, #38bdf8, #0284c7)',
+                        border: 'none',
+                        color: '#0f172a',
+                        fontSize: '0.84rem',
+                        fontWeight: 800,
+                        cursor: configLoading ? 'not-allowed' : 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                      }}
+                    >
+                      {configLoading ? <RefreshCw size={14} className="animate-spin" /> : 'Connect & Test Delivery'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
 
           {/* Mode Switcher Pills */}
           <div style={{

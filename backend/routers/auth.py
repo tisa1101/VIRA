@@ -41,6 +41,14 @@ class VerifyPhoneOTPRequest(BaseModel):
     otp: str
     name: Optional[str] = None
 
+class GatewayConfigRequest(BaseModel):
+    smtp_user: Optional[str] = None
+    smtp_password: Optional[str] = None
+    fast2sms_key: Optional[str] = None
+    twilio_sid: Optional[str] = None
+    twilio_token: Optional[str] = None
+    twilio_from: Optional[str] = None
+
 class GoogleAuthRequest(BaseModel):
     email: str
     name: Optional[str] = None
@@ -115,8 +123,8 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         "role": db_user.role or "user"
     }
 
-def dispatch_otp_email(recipient_email: str, otp_code: str) -> bool:
-    smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER")
+def dispatch_otp_email(recipient_email: str, otp_code: str) -> tuple[bool, str]:
+    smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER") or "smtp.gmail.com"
     smtp_port = int(os.getenv("SMTP_PORT", 587))
     smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
     smtp_password = os.getenv("SMTP_PASSWORD")
@@ -156,33 +164,84 @@ def dispatch_otp_email(recipient_email: str, otp_code: str) -> bool:
 </body>
 </html>"""
 
-    # Secure log on server console only (never revealed to client frontend)
+    # Secure log on server console
     print("\n=======================================================")
-    print(f" [VIRA / DR. GLANCE REAL OTP DISPATCHED TO EMAIL]")
-    print(f" To: {recipient_email}")
+    print(f" [VIRA / DR. GLANCE OTP DISPATCHED]")
+    print(f" Recipient Email: {recipient_email}")
     print(f" Subject: {subject}")
-    print(f" OTP: {otp_code}")
+    print(f" OTP Code: {otp_code}")
     print(f" Valid: 10 minutes")
     print("=======================================================\n")
 
-    if smtp_host and smtp_user and smtp_password:
-        try:
-            msg = MIMEMultipart("alternative")
-            msg["Subject"] = subject
-            msg["From"] = f"VIRA Security <{sender_email}>"
-            msg["To"] = recipient_email
-            msg.attach(MIMEText(html_content, "html"))
+    if not smtp_user or not smtp_password:
+        msg = "SMTP not configured: Set SMTP_USER and SMTP_PASSWORD (Google App Password) in backend/.env"
+        print(f"[SMTP Warning] {msg}")
+        return False, msg
 
-            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
-                server.starttls()
-                server.login(smtp_user, smtp_password)
-                server.sendmail(sender_email, recipient_email, msg.as_string())
-                print(f"[SMTP Success] Real email delivered via TLS to {recipient_email}")
-                return True
+    try:
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = subject
+        msg["From"] = f"VIRA Security <{sender_email}>"
+        msg["To"] = recipient_email
+        msg.attach(MIMEText(html_content, "html"))
+
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=12) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_password)
+            server.sendmail(sender_email, recipient_email, msg.as_string())
+            print(f"[SMTP Success] Real email delivered via TLS to {recipient_email}")
+            return True, f"Real email delivered to {recipient_email}"
+    except Exception as e:
+        err_msg = f"Live SMTP delivery failed: {str(e)}"
+        print(f"[SMTP Error] {err_msg}")
+        return False, err_msg
+
+def dispatch_otp_sms(clean_phone: str, otp_code: str) -> tuple[bool, str]:
+    fast2sms_key = os.getenv("FAST2SMS_API_KEY")
+    twilio_sid = os.getenv("TWILIO_ACCOUNT_SID")
+    twilio_token = os.getenv("TWILIO_AUTH_TOKEN")
+    twilio_from = os.getenv("TWILIO_FROM")
+
+    # Fast2SMS (India numbers)
+    if fast2sms_key:
+        try:
+            import urllib.request
+            import urllib.parse
+            import json
+            url = f"https://www.fast2sms.com/dev/bulkV2?authorization={urllib.parse.quote(fast2sms_key)}&route=q&message={urllib.parse.quote(f'Your VIRA Dr Glance verification code is {otp_code}. Valid for 10 minutes.')}&language=english&numbers={clean_phone}"
+            req = urllib.request.Request(url, headers={"cache-control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                res_data = json.loads(r.read().decode())
+                if res_data.get("return"):
+                    print(f"[SMS Success] Real SMS dispatched via Fast2SMS to +91 {clean_phone}")
+                    return True, f"Real SMS sent to +91 {clean_phone}"
+                else:
+                    return False, f"Fast2SMS error: {res_data.get('message', 'Failed')}"
         except Exception as e:
-            print(f"[SMTP Notice] Live delivery attempted to {recipient_email}: {e}")
-            return False
-    return False
+            return False, f"Fast2SMS connection error: {str(e)}"
+
+    # Twilio (International)
+    if twilio_sid and twilio_token and twilio_from:
+        try:
+            import urllib.request
+            import urllib.parse
+            import base64
+            auth_header = "Basic " + base64.b64encode(f"{twilio_sid}:{twilio_token}".encode()).decode()
+            url = f"https://api.twilio.com/2010-04-01/Accounts/{twilio_sid}/Messages.json"
+            formatted_dest = f"+91{clean_phone}" if len(clean_phone) == 10 else f"+{clean_phone}"
+            data = urllib.parse.urlencode({
+                "To": formatted_dest,
+                "From": twilio_from,
+                "Body": f"Your VIRA Dr Glance verification code is {otp_code}. Valid for 10 minutes."
+            }).encode()
+            req = urllib.request.Request(url, data=data, headers={"Authorization": auth_header})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                print(f"[SMS Success] Real SMS dispatched via Twilio to {formatted_dest}")
+                return True, f"Real SMS sent to {formatted_dest}"
+        except Exception as e:
+            return False, f"Twilio connection error: {str(e)}"
+
+    return False, "SMS Gateway not configured in backend/.env"
 
 # ─── Send 6-Digit Email / Gmail OTP ───
 @router.post("/send-otp")
@@ -208,8 +267,18 @@ def send_otp(req: SendOTPRequest, db: Session = Depends(get_db)):
     db.add(new_otp)
     db.commit()
 
-    # Dispatch to patient's respective email (SMTP or secure server log)
-    dispatch_otp_email(clean_email, otp_code)
+    # Dispatch to patient's respective email
+    delivered, detail = dispatch_otp_email(clean_email, otp_code)
+
+    return {
+        "success": True,
+        "email_delivered": delivered,
+        "delivery_status": "delivered_to_inbox" if delivered else "not_configured",
+        "message": f"A 6-digit verification code has been dispatched to {clean_email}." if delivered else f"SMTP not configured: Set Google App Password to deliver live to {clean_email}.",
+        "email": clean_email,
+        "expires_in_seconds": 600,
+        "gateway_detail": detail
+    }
 
     return {
         "success": True,
@@ -354,19 +423,26 @@ def send_phone_otp(req: SendPhoneOTPRequest, db: Session = Depends(get_db)):
     db.add(new_otp)
     db.commit()
 
+    # Dispatch to mobile phone via SMS gateway if configured
+    delivered, detail = dispatch_otp_sms(clean_phone, otp_code)
+
     print("\n=======================================================")
     print(f" [VIRA / DR. GLANCE SMS OTP DISPATCHED TO MOBILE]")
     print(f" To Mobile: {formatted_display}")
     print(f" OTP Code: {otp_code}")
+    print(f" SMS Delivered: {delivered} ({detail})")
     print(f" Valid: 10 minutes")
     print("=======================================================\n")
 
     return {
         "success": True,
-        "message": f"A 6-digit SMS verification code has been dispatched to {formatted_display}.",
+        "sms_delivered": delivered,
+        "delivery_status": "delivered_to_phone" if delivered else "not_configured",
+        "message": f"A 6-digit SMS verification code has been dispatched to {formatted_display}." if delivered else f"SMS gateway not yet configured: Set FAST2SMS_API_KEY in backend/.env to deliver live SMS.",
         "phone": clean_phone,
         "formatted_phone": formatted_display,
-        "expires_in_seconds": 600
+        "expires_in_seconds": 600,
+        "gateway_detail": detail
     }
 
 # ─── Verify Phone / Mobile SMS OTP ───
@@ -435,4 +511,93 @@ def verify_phone_otp(req: VerifyPhoneOTPRequest, db: Session = Depends(get_db)):
         "email": db_user.email,
         "phone": clean_phone,
         "role": db_user.role or "user"
+    }
+
+# ─── Live Delivery Gateway Status & Configuration ───
+@router.get("/gateway-status")
+def get_gateway_status():
+    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
+    smtp_password = os.getenv("SMTP_PASSWORD")
+    fast2sms_key = os.getenv("FAST2SMS_API_KEY")
+    twilio_sid = os.getenv("TWILIO_ACCOUNT_SID")
+    
+    return {
+        "email_configured": bool(smtp_user and smtp_password),
+        "smtp_user": smtp_user if smtp_user else None,
+        "sms_configured": bool(fast2sms_key or twilio_sid),
+        "sms_provider": "Fast2SMS" if fast2sms_key else ("Twilio" if twilio_sid else "None"),
+        "admin_email": "tisabiswal29@gmail.com"
+    }
+
+@router.post("/save-gateway-config")
+def save_gateway_config(cfg: GatewayConfigRequest):
+    env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+    
+    lines = []
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+    
+    env_dict = {}
+    for line in lines:
+        line_clean = line.strip()
+        if line_clean and not line_clean.startswith("#") and "=" in line_clean:
+            k, v = line_clean.split("=", 1)
+            env_dict[k.strip()] = v.strip()
+
+    if cfg.smtp_user:
+        user_clean = cfg.smtp_user.strip()
+        env_dict["SMTP_HOST"] = "smtp.gmail.com"
+        env_dict["SMTP_PORT"] = "587"
+        env_dict["SMTP_USER"] = user_clean
+        env_dict["SMTP_USERNAME"] = user_clean
+        env_dict["SMTP_FROM"] = user_clean
+        os.environ["SMTP_HOST"] = "smtp.gmail.com"
+        os.environ["SMTP_PORT"] = "587"
+        os.environ["SMTP_USER"] = user_clean
+        os.environ["SMTP_USERNAME"] = user_clean
+        os.environ["SMTP_FROM"] = user_clean
+
+    if cfg.smtp_password:
+        clean_pass = cfg.smtp_password.replace(" ", "").strip()
+        env_dict["SMTP_PASSWORD"] = clean_pass
+        os.environ["SMTP_PASSWORD"] = clean_pass
+
+    if cfg.fast2sms_key:
+        clean_key = cfg.fast2sms_key.strip()
+        env_dict["FAST2SMS_API_KEY"] = clean_key
+        os.environ["FAST2SMS_API_KEY"] = clean_key
+
+    if cfg.twilio_sid:
+        env_dict["TWILIO_ACCOUNT_SID"] = cfg.twilio_sid.strip()
+        os.environ["TWILIO_ACCOUNT_SID"] = cfg.twilio_sid.strip()
+    if cfg.twilio_token:
+        env_dict["TWILIO_AUTH_TOKEN"] = cfg.twilio_token.strip()
+        os.environ["TWILIO_AUTH_TOKEN"] = cfg.twilio_token.strip()
+    if cfg.twilio_from:
+        env_dict["TWILIO_FROM"] = cfg.twilio_from.strip()
+        os.environ["TWILIO_FROM"] = cfg.twilio_from.strip()
+
+    with open(env_path, "w", encoding="utf-8") as f:
+        for k, v in env_dict.items():
+            f.write(f"{k}={v}\n")
+
+    # Test SMTP handshake if credentials provided
+    test_result = "Configuration saved successfully."
+    email_active = False
+    if env_dict.get("SMTP_USER") and env_dict.get("SMTP_PASSWORD"):
+        try:
+            with smtplib.SMTP("smtp.gmail.com", 587, timeout=10) as server:
+                server.starttls()
+                server.login(env_dict["SMTP_USER"], env_dict["SMTP_PASSWORD"])
+                email_active = True
+                test_result = f"Connected successfully to Gmail SMTP as {env_dict['SMTP_USER']}! Live emails will be delivered directly to real inboxes."
+        except Exception as e:
+            test_result = f"Credentials saved to backend/.env, but Gmail SMTP test login failed: {str(e)}. Please verify you used a 16-character Google App Password (from https://myaccount.google.com/apppasswords)."
+
+    return {
+        "success": True,
+        "message": test_result,
+        "email_configured": email_active,
+        "sms_configured": bool(env_dict.get("FAST2SMS_API_KEY") or env_dict.get("TWILIO_ACCOUNT_SID"))
     }
