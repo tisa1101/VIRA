@@ -178,23 +178,34 @@ def dispatch_otp_email(recipient_email: str, otp_code: str) -> tuple[bool, str]:
         print(f"[SMTP Warning] {msg}")
         return False, msg
 
-    try:
-        msg = MIMEMultipart("alternative")
-        msg["Subject"] = subject
-        msg["From"] = f"VIRA Security <{sender_email}>"
-        msg["To"] = recipient_email
-        msg.attach(MIMEText(html_content, "html"))
+    hosts_to_try = [smtp_host]
+    if "gmail" in smtp_host or "192.178" in smtp_host:
+        hosts_to_try = [smtp_host, "192.178.158.108", "142.250.192.108", "172.217.194.108"]
 
-        with smtplib.SMTP(smtp_host, smtp_port, timeout=12) as server:
-            server.starttls()
-            server.login(smtp_user, smtp_password)
-            server.sendmail(sender_email, recipient_email, msg.as_string())
-            print(f"[SMTP Success] Real email delivered via TLS to {recipient_email}")
-            return True, f"Real email delivered to {recipient_email}"
-    except Exception as e:
-        err_msg = f"Live SMTP delivery failed: {str(e)}"
-        print(f"[SMTP Error] {err_msg}")
-        return False, err_msg
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = f"VIRA Security <{sender_email}>"
+    msg["To"] = recipient_email
+    msg.attach(MIMEText(html_content, "html"))
+
+    last_error = None
+    for h in hosts_to_try:
+        try:
+            with smtplib.SMTP(h, smtp_port, timeout=12) as server:
+                server.ehlo()
+                server.starttls()
+                server.ehlo()
+                server.login(smtp_user, smtp_password)
+                server.sendmail(sender_email, recipient_email, msg.as_string())
+                print(f"[SMTP Success] Real email delivered via TLS to {recipient_email} (via {h})")
+                return True, f"Real email delivered to {recipient_email}"
+        except Exception as e:
+            last_error = e
+            continue
+
+    err_msg = f"Live SMTP delivery failed: {str(last_error)}"
+    print(f"[SMTP Error] {err_msg}")
+    return False, err_msg
 
 def dispatch_otp_sms(clean_phone: str, otp_code: str) -> tuple[bool, str]:
     fast2sms_key = os.getenv("FAST2SMS_API_KEY")
