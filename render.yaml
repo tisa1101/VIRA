@@ -21,11 +21,9 @@ services:
       - key: ALLOWED_ORIGINS
         value: "*"
 
-  # ─── VIRA Clinical AI Frontend (Vite React) ───
-  - type: web
+  # ─── VIRA Clinical AI Frontend (Vite React Static Site) ───
+  - type: static_site
     name: vira-frontend
-    runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
