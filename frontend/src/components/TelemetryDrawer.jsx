@@ -71,38 +71,38 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
           width: '580px',
           maxWidth: '100vw',
           height: '100vh',
-          background: 'rgba(12, 14, 21, 0.97)',
+          background: '#fdf8f3',
           backdropFilter: 'blur(36px)',
           WebkitBackdropFilter: 'blur(36px)',
-          borderLeft: '1px solid rgba(255, 255, 255, 0.12)',
+          borderLeft: '1px solid #f0e2d2',
           padding: '2rem 2.25rem',
           overflowY: 'auto',
           display: 'flex',
           flexDirection: 'column',
           gap: '1.5rem',
-          boxShadow: '-20px 0 60px rgba(0, 0, 0, 0.85)',
+          boxShadow: '-20px 0 60px rgba(145, 92, 48, 0.16)',
           position: 'relative',
         }}
       >
         {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #f0e2d2', paddingBottom: '1.25rem' }}>
           <div>
             <div style={{
               fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase',
-              color: 'var(--oura-cyan, #38bdf8)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem'
+              color: '#e97a26', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem'
             }}>
               <Zap size={14} /> DISTRIBUTED SYSTEMS &amp; ENGINE SPECS
             </div>
-            <h2 style={{ fontFamily: "var(--font-serif, 'Newsreader', serif)", fontSize: '1.65rem', color: '#ffffff', fontWeight: 400, marginTop: '0.2rem' }}>
+            <h2 style={{ fontFamily: "var(--font-serif, 'Newsreader', serif)", fontSize: '1.65rem', color: '#1c1917', fontWeight: 700, marginTop: '0.2rem' }}>
               Engine &amp; Model Telemetry
             </h2>
           </div>
           <button
             onClick={onClose}
             style={{
-              background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: '#ffffff', border: '1px solid #ede0d2',
               borderRadius: '50%', width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', color: '#fff',
+              cursor: 'pointer', color: '#57534e',
             }}
             aria-label="Close telemetry drawer"
           >
@@ -112,17 +112,17 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
 
         {/* Tab Switcher: Systems vs Model Validation */}
         <div style={{
-          display: 'flex', background: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '9999px',
+          display: 'flex', background: '#ffffff',
+          border: '1px solid #f0e2d2', borderRadius: '9999px',
           padding: '4px',
         }}>
           <button
             onClick={() => setActiveTab('systems')}
             style={{
               flex: 1, padding: '0.55rem', borderRadius: '9999px', border: 'none',
-              fontFamily: 'inherit', fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer',
-              background: activeTab === 'systems' ? '#ffffff' : 'transparent',
-              color: activeTab === 'systems' ? '#090a0f' : 'var(--text-2, #9ca3af)',
+              fontFamily: 'inherit', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+              background: activeTab === 'systems' ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' : 'transparent',
+              color: activeTab === 'systems' ? '#ffffff' : '#78716c',
               transition: 'all 0.2s ease',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
             }}
@@ -133,9 +133,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
             onClick={() => setActiveTab('model')}
             style={{
               flex: 1, padding: '0.55rem', borderRadius: '9999px', border: 'none',
-              fontFamily: 'inherit', fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer',
-              background: activeTab === 'model' ? '#ffffff' : 'transparent',
-              color: activeTab === 'model' ? '#090a0f' : 'var(--text-2, #9ca3af)',
+              fontFamily: 'inherit', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer',
+              background: activeTab === 'model' ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' : 'transparent',
+              color: activeTab === 'model' ? '#ffffff' : '#78716c',
               transition: 'all 0.2s ease',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
             }}
@@ -164,16 +164,16 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-                <div style={{ fontFamily: "var(--font-sans)", fontSize: '2.5rem', fontWeight: 800, color: '#ffffff' }}>
+                <div style={{ fontFamily: "var(--font-sans)", fontSize: '2.5rem', fontWeight: 800, color: '#1c1917' }}>
                   {livePing !== null ? `${livePing}ms` : 'Measuring...'}
                 </div>
-                <span style={{ fontSize: '0.82rem', color: '#34d399', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.82rem', color: '#16a34a', fontWeight: 600 }}>
                   ● Zero Packet Loss · TLS 1.3
                 </span>
               </div>
 
               {/* Mini Latency Distribution Bar */}
-              <div style={{ display: 'flex', gap: '4px', height: '6px', borderRadius: '4px', overflow: 'hidden', margin: '0.85rem 0 0.5rem', background: 'rgba(255,255,255,0.06)' }}>
+              <div style={{ display: 'flex', gap: '4px', height: '6px', borderRadius: '4px', overflow: 'hidden', margin: '0.85rem 0 0.5rem', background: '#f2e7dc' }}>
                 <div style={{ width: '12%', background: '#f59e0b' }} title="Client Preprocessing (12%)" />
                 <div style={{ width: '62%', background: '#38bdf8' }} title="Network RTT (62%)" />
                 <div style={{ width: '6%',  background: '#c084fc' }} title="FastAPI Event Loop (6%)" />
@@ -202,16 +202,16 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                 ].map((step, idx) => (
                   <div key={idx} style={{
                     padding: '0.75rem 1rem', borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)',
+                    background: '#ffffff', border: '1px solid #f0e2d2',
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between'
                   }}>
                     <div>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#ffffff' }}>{step.phase}</div>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#1c1917' }}>{step.phase}</div>
                       <div style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>{step.tech}</div>
                     </div>
                     <span style={{
                       fontSize: '0.78rem', fontWeight: 700, color: step.color,
-                      padding: '0.2rem 0.55rem', borderRadius: '6px', background: 'rgba(255,255,255,0.05)'
+                      padding: '0.2rem 0.55rem', borderRadius: '6px', background: '#fdf8f3'
                     }}>
                       {step.time}
                     </span>
@@ -228,8 +228,8 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
 
               <div style={{
                 padding: '1.25rem', borderRadius: '16px',
-                background: 'rgba(0, 0, 0, 0.4)', border: '1px solid rgba(255, 255, 255, 0.08)',
-                fontFamily: 'monospace', fontSize: '0.78rem', lineHeight: 1.6, color: '#94a3b8'
+                background: '#ffffff', border: '1px solid #f0e2d2',
+                fontFamily: 'monospace', fontSize: '0.78rem', lineHeight: 1.6, color: '#57534e'
               }}>
                 <div style={{ color: '#38bdf8', fontWeight: 700 }}>[Client Edge Layer]</div>
                 <div>React 18 + Vite SPA (Vercel CDN Edge)</div>
@@ -248,9 +248,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
             {/* Performance & Optimization Notes (Trilogy Specific) */}
             <div style={{
               padding: '1.15rem', borderRadius: '16px',
-              background: 'rgba(56, 189, 248, 0.05)', border: '1px solid rgba(56, 189, 248, 0.15)',
+              background: '#fff3e8', border: '1px solid #f7dec4',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', color: 'var(--oura-cyan)', fontWeight: 600, fontSize: '0.84rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', color: '#e97a26', fontWeight: 700, fontSize: '0.84rem' }}>
                 <Layers size={16} /> Architectural Highlights for Reviewers:
               </div>
               <ul style={{ paddingLeft: '1.25rem', fontSize: '0.78rem', color: 'var(--text-2)', display: 'flex', flexDirection: 'column', gap: '0.35rem', lineHeight: 1.5 }}>
@@ -268,24 +268,24 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {/* 4-Stat Metric Banner */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.75rem' }}>
-              <div style={{ padding: '0.85rem', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'center' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '14px', background: '#ffffff', border: '1px solid #f0e2d2', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.66rem', color: 'var(--text-3)', fontWeight: 700, textTransform: 'uppercase' }}>ROC-AUC</div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--oura-cyan, #38bdf8)', marginTop: '0.2rem' }}>0.962</div>
-                <div style={{ fontSize: '0.64rem', color: '#34d399' }}>Macro OvR</div>
+                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#e97a26', marginTop: '0.2rem' }}>0.962</div>
+                <div style={{ fontSize: '0.64rem', color: '#16a34a' }}>Macro OvR</div>
               </div>
-              <div style={{ padding: '0.85rem', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'center' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '14px', background: '#ffffff', border: '1px solid #f0e2d2', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.66rem', color: 'var(--text-3)', fontWeight: 700, textTransform: 'uppercase' }}>Sensitivity</div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#34d399', marginTop: '0.2rem' }}>{dynamicSensitivity}%</div>
+                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#16a34a', marginTop: '0.2rem' }}>{dynamicSensitivity}%</div>
                 <div style={{ fontSize: '0.64rem', color: 'var(--text-3)' }}>Recall Rate</div>
               </div>
-              <div style={{ padding: '0.85rem', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'center' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '14px', background: '#ffffff', border: '1px solid #f0e2d2', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.66rem', color: 'var(--text-3)', fontWeight: 700, textTransform: 'uppercase' }}>Specificity</div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#a78bfa', marginTop: '0.2rem' }}>{dynamicSpecificity}%</div>
+                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#7c3aed', marginTop: '0.2rem' }}>{dynamicSpecificity}%</div>
                 <div style={{ fontSize: '0.64rem', color: 'var(--text-3)' }}>True Negative</div>
               </div>
-              <div style={{ padding: '0.85rem', borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'center' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '14px', background: '#ffffff', border: '1px solid #f0e2d2', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.66rem', color: 'var(--text-3)', fontWeight: 700, textTransform: 'uppercase' }}>F1-Score</div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f59e0b', marginTop: '0.2rem' }}>0.948</div>
+                <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#d97706', marginTop: '0.2rem' }}>0.948</div>
                 <div style={{ fontSize: '0.64rem', color: 'var(--text-3)' }}>Weighted Avg</div>
               </div>
             </div>
@@ -294,12 +294,12 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
             <div className="card" style={{ margin: 0, padding: '1.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Sliders size={15} color="var(--oura-cyan)" />
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#fff' }}>
-                    Clinical Operating Threshold: <span style={{ color: 'var(--oura-cyan)' }}>{threshold.toFixed(2)}</span>
+                  <Sliders size={15} color="#e97a26" />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#1c1917' }}>
+                    Clinical Operating Threshold: <span style={{ color: '#e97a26' }}>{threshold.toFixed(2)}</span>
                   </span>
                 </div>
-                <span className="oura-capsule-badge" style={{ fontSize: '0.68rem', color: '#34d399', background: 'rgba(52, 211, 153, 0.12)' }}>
+                <span className="oura-capsule-badge" style={{ fontSize: '0.68rem', color: '#15803d', background: '#dcfce7' }}>
                   {threshold <= 0.35 ? 'High Sensitivity (Screening)' : 'Balanced Operating Point'}
                 </span>
               </div>
@@ -311,7 +311,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                 step="0.05"
                 value={threshold}
                 onChange={(e) => setThreshold(parseFloat(e.target.value))}
-                style={{ width: '100%', accentColor: 'var(--oura-cyan)', cursor: 'pointer' }}
+                style={{ width: '100%', accentColor: '#e97a26', cursor: 'pointer' }}
               />
 
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--text-3)', marginTop: '0.4rem' }}>
@@ -322,11 +322,11 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
 
               <div style={{
                 marginTop: '0.85rem', padding: '0.65rem 0.85rem', borderRadius: '8px',
-                background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)',
+                background: '#fcfaf7', border: '1px solid #f0e4d7',
                 fontSize: '0.74rem', color: 'var(--text-2)', lineHeight: 1.5
               }}>
-                <strong style={{ color: '#ffffff' }}>Clinical Triage Rationale: </strong>
-                In medical screening, missing a disease (false negative: <span style={{ color: '#ef4444', fontWeight: 700 }}>{falseNegativeRate}%</span>) has far higher clinical cost than a follow-up false positive. A lower threshold of 0.35 optimizes for recall.
+                <strong style={{ color: '#1c1917' }}>Clinical Triage Rationale: </strong>
+                In medical screening, missing a disease (false negative: <span style={{ color: '#dc2626', fontWeight: 700 }}>{falseNegativeRate}%</span>) has far higher clinical cost than a follow-up false positive. A lower threshold of 0.35 optimizes for recall.
               </div>
             </div>
 
@@ -336,33 +336,33 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-3)' }}>
                   ROC-AUC Receiver Operating Characteristic
                 </span>
-                <span style={{ fontSize: '0.72rem', color: 'var(--oura-cyan)', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.72rem', color: '#e97a26', fontWeight: 700 }}>
                   AUC = 0.962 (95% CI: 0.954 - 0.970)
                 </span>
               </div>
 
-              <div style={{ position: 'relative', width: '100%', height: '160px', background: 'rgba(0,0,0,0.3)', borderRadius: '10px', padding: '10px' }}>
+              <div style={{ position: 'relative', width: '100%', height: '160px', background: '#fdf8f3', borderRadius: '10px', padding: '10px', border: '1px solid #f0e4d7' }}>
                 <svg viewBox="0 0 300 140" width="100%" height="100%" style={{ overflow: 'visible' }}>
                   {/* Grid lines */}
-                  <line x1="30" y1="10" x2="290" y2="10" stroke="rgba(255,255,255,0.05)" strokeDasharray="3 3" />
-                  <line x1="30" y1="70" x2="290" y2="70" stroke="rgba(255,255,255,0.05)" strokeDasharray="3 3" />
-                  <line x1="30" y1="130" x2="290" y2="130" stroke="rgba(255,255,255,0.15)" />
-                  <line x1="30" y1="10" x2="30" y2="130" stroke="rgba(255,255,255,0.15)" />
+                  <line x1="30" y1="10" x2="290" y2="10" stroke="#e5d5c5" strokeDasharray="3 3" />
+                  <line x1="30" y1="70" x2="290" y2="70" stroke="#e5d5c5" strokeDasharray="3 3" />
+                  <line x1="30" y1="130" x2="290" y2="130" stroke="#cbd5e1" />
+                  <line x1="30" y1="10" x2="30" y2="130" stroke="#cbd5e1" />
 
                   {/* 45 degree random classifier line */}
-                  <line x1="30" y1="130" x2="290" y2="10" stroke="rgba(255,255,255,0.2)" strokeDasharray="4 4" />
+                  <line x1="30" y1="130" x2="290" y2="10" stroke="#d6c8bc" strokeDasharray="4 4" />
 
                   {/* Shaded Area Under Curve */}
                   <path
                     d="M 30 130 C 45 40, 90 18, 290 10 L 290 130 Z"
-                    fill="rgba(56, 189, 248, 0.12)"
+                    fill="rgba(233, 122, 38, 0.14)"
                   />
 
                   {/* Empirical ROC Curve */}
                   <path
                     d="M 30 130 C 45 40, 90 18, 290 10"
                     fill="none"
-                    stroke="var(--oura-cyan, #38bdf8)"
+                    stroke="#e97a26"
                     strokeWidth="2.5"
                   />
 
@@ -372,12 +372,12 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                     const cy = 10 + (threshold) * 20
                     return (
                       <g>
-                        <circle cx={cx} cy={cy} r="6" fill="#38bdf8" />
-                        <circle cx={cx} cy={cy} r="12" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity="0.6">
+                        <circle cx={cx} cy={cy} r="6" fill="#e97a26" />
+                        <circle cx={cx} cy={cy} r="12" fill="none" stroke="#e97a26" strokeWidth="1.5" opacity="0.6">
                           <animate attributeName="r" values="6;16;6" dur="2s" repeatCount="indefinite" />
                           <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite" />
                         </circle>
-                        <text x={cx + 10} y={cy - 4} fill="#fff" fontSize="9" fontWeight="bold">
+                        <text x={cx + 10} y={cy - 4} fill="#1c1917" fontSize="9" fontWeight="bold">
                           Threshold {threshold.toFixed(2)}
                         </text>
                       </g>
@@ -407,7 +407,7 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
                     <tr>
                       <th style={{ padding: '0.35rem', textAlign: 'left', color: 'var(--text-3)', fontSize: '0.66rem' }}>Ground \ Pred</th>
                       {CONFUSION_DATA.classes.map((cls, i) => (
-                        <th key={i} style={{ padding: '0.35rem', color: '#fff', fontSize: '0.66rem', maxWidth: '60px' }}>
+                        <th key={i} style={{ padding: '0.35rem', color: '#1c1917', fontSize: '0.66rem', maxWidth: '60px' }}>
                           {cls.slice(0, 5)}…
                         </th>
                       ))}
@@ -478,9 +478,9 @@ export default function TelemetryDrawer({ isOpen, onClose }) {
             {/* Class Imbalance & Training Dataset Telemetry */}
             <div style={{
               padding: '1.15rem', borderRadius: '16px',
-              background: 'rgba(56, 189, 248, 0.05)', border: '1px solid rgba(56, 189, 248, 0.15)',
+              background: '#fff3e8', border: '1px solid #f7dec4',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', color: 'var(--oura-cyan)', fontWeight: 600, fontSize: '0.84rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', color: '#e97a26', fontWeight: 700, fontSize: '0.84rem' }}>
                 <CheckCircle size={16} /> Data Engineering &amp; Bias Mitigation:
               </div>
               <ul style={{ paddingLeft: '1.25rem', fontSize: '0.78rem', color: 'var(--text-2)', display: 'flex', flexDirection: 'column', gap: '0.35rem', lineHeight: 1.5 }}>

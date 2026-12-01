@@ -33,7 +33,7 @@ export default function EnterpriseFooter({ onLaunchPortal, onOpenDemoModal, onNa
           {/* Col 1: Brand & Tagline */}
           <div>
             <div style={{ marginBottom: '1.25rem' }}>
-              <DrGlanceLogo size="md" variant="horizontal" glow={false} />
+              <DrGlanceLogo size="md" variant="horizontal" theme="dark" glow={false} />
             </div>
 
             <p style={{ fontSize: '0.86rem', lineHeight: 1.6, color: '#94a3b8', marginBottom: '1.5rem' }}>

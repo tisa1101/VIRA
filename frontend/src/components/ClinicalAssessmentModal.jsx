@@ -401,51 +401,51 @@ export default function ClinicalAssessmentModal({
       padding: '1rem'
     }}>
       <div style={{
-        background: 'linear-gradient(135deg, #0d1527 0%, #080d1a 100%)',
-        border: '1.5px solid rgba(56, 189, 248, 0.35)',
+        background: '#ffffff',
+        border: '1.5px solid #f0e2d2',
         borderRadius: '24px',
         width: '100%',
         maxWidth: '680px',
         maxHeight: '94vh',
         display: 'flex',
         flexDirection: 'column',
-        boxShadow: '0 24px 64px rgba(0, 0, 0, 0.8)',
+        boxShadow: '0 24px 64px rgba(145, 92, 48, 0.2)',
         overflow: 'hidden',
-        color: '#f8fafc'
+        color: '#1c1917'
       }}>
         {/* Modal Header */}
         <div style={{
           padding: '1.2rem 1.6rem',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid #f0e2d2',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(15, 23, 42, 0.65)'
+          background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <div style={{
               width: 38, height: 38, borderRadius: '10px',
-              background: selectedTrack === 'oral' ? 'rgba(52, 211, 153, 0.18)' : 'rgba(56, 189, 248, 0.18)',
-              border: `1px solid ${selectedTrack === 'oral' ? 'rgba(52, 211, 153, 0.4)' : 'rgba(56, 189, 248, 0.4)'}`,
+              background: selectedTrack === 'oral' ? '#dcfce7' : '#ffedd5',
+              border: `1px solid ${selectedTrack === 'oral' ? '#86efac' : '#fdba74'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center'
             }}>
-              {selectedTrack === 'oral' ? <Smile size={20} color="#34d399" /> : <Eye size={20} color="#38bdf8" />}
+              {selectedTrack === 'oral' ? <Smile size={20} color="#16a34a" /> : <Eye size={20} color="#e97a26" />}
             </div>
             <div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1c1917', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 Pre-Screening Clinical Intake
-                <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.12rem 0.5rem', borderRadius: '999px', background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+                <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '0.12rem 0.5rem', borderRadius: '999px', background: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca' }}>
                   Mandatory Before Upload
                 </span>
               </div>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.74rem', color: '#78716c' }}>
                 Select your assessment track: Tailored specifically for your scan target.
               </div>
             </div>
           </div>
           <button
             onClick={onClose}
-            style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '0.4rem' }}
+            style={{ background: 'transparent', border: 'none', color: '#78716c', cursor: 'pointer', padding: '0.4rem' }}
             aria-label="Close clinical assessment modal"
           >
             <X size={20} />
@@ -455,15 +455,15 @@ export default function ClinicalAssessmentModal({
         {/* Patient Track Selector Pills */}
         <div style={{
           display: 'flex', gap: '0.5rem', padding: '0.75rem 1.6rem',
-          background: 'rgba(10, 16, 29, 0.75)', borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+          background: '#fdf8f3', borderBottom: '1px solid #f0e2d2'
         }}>
           <button
             onClick={() => handleSelectTrack('oral')}
             style={{
               flex: 1, padding: '0.5rem 0.75rem', borderRadius: '10px',
-              border: selectedTrack === 'oral' ? '1.5px solid #34d399' : '1px solid rgba(255, 255, 255, 0.08)',
-              background: selectedTrack === 'oral' ? 'rgba(52, 211, 153, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-              color: selectedTrack === 'oral' ? '#34d399' : '#94a3b8',
+              border: selectedTrack === 'oral' ? '1.5px solid #16a34a' : '1px solid #ede0d2',
+              background: selectedTrack === 'oral' ? '#dcfce7' : '#ffffff',
+              color: selectedTrack === 'oral' ? '#15803d' : '#57534e',
               fontWeight: selectedTrack === 'oral' ? 700 : 500, fontSize: '0.78rem',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', cursor: 'pointer',
               transition: 'all 0.2s ease'
@@ -476,9 +476,9 @@ export default function ClinicalAssessmentModal({
             onClick={() => handleSelectTrack('ocular')}
             style={{
               flex: 1, padding: '0.5rem 0.75rem', borderRadius: '10px',
-              border: selectedTrack === 'ocular' ? '1.5px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
-              background: selectedTrack === 'ocular' ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-              color: selectedTrack === 'ocular' ? '#38bdf8' : '#94a3b8',
+              border: selectedTrack === 'ocular' ? '1.5px solid #e97a26' : '1px solid #ede0d2',
+              background: selectedTrack === 'ocular' ? '#fff3e8' : '#ffffff',
+              color: selectedTrack === 'ocular' ? '#c25e14' : '#57534e',
               fontWeight: selectedTrack === 'ocular' ? 700 : 500, fontSize: '0.78rem',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', cursor: 'pointer',
               transition: 'all 0.2s ease'
@@ -491,9 +491,9 @@ export default function ClinicalAssessmentModal({
             onClick={() => handleSelectTrack('comprehensive')}
             style={{
               flex: 1, padding: '0.5rem 0.75rem', borderRadius: '10px',
-              border: selectedTrack === 'comprehensive' ? '1.5px solid #a855f7' : '1px solid rgba(255, 255, 255, 0.08)',
-              background: selectedTrack === 'comprehensive' ? 'rgba(168, 85, 247, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-              color: selectedTrack === 'comprehensive' ? '#c084fc' : '#94a3b8',
+              border: selectedTrack === 'comprehensive' ? '1.5px solid #7c3aed' : '1px solid #ede0d2',
+              background: selectedTrack === 'comprehensive' ? '#ede9fe' : '#ffffff',
+              color: selectedTrack === 'comprehensive' ? '#6d28d9' : '#57534e',
               fontWeight: selectedTrack === 'comprehensive' ? 700 : 500, fontSize: '0.78rem',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', cursor: 'pointer',
               transition: 'all 0.2s ease'
@@ -504,42 +504,42 @@ export default function ClinicalAssessmentModal({
         </div>
 
         {/* Progress Strip */}
-        <div style={{ padding: '0.85rem 1.6rem 0.4rem' }}>
+        <div style={{ padding: '0.85rem 1.6rem 0.4rem', background: '#ffffff' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#e97a26', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               {selectedTrack.toUpperCase()} ASSESSMENT · QUESTION {safeStep + 1} OF {totalSteps}
             </span>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.72rem', color: '#78716c', fontWeight: 600 }}>
               {progressPct}% Completed
             </span>
           </div>
-          <div style={{ height: '5px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '3px', overflow: 'hidden' }}>
+          <div style={{ height: '6px', background: '#fae5d2', borderRadius: '3px', overflow: 'hidden' }}>
             <div style={{
               height: '100%',
               width: `${progressPct}%`,
-              background: selectedTrack === 'oral' ? 'linear-gradient(90deg, #34d399, #10b981)' :
-                          selectedTrack === 'ocular' ? 'linear-gradient(90deg, #38bdf8, #0284c7)' :
-                          'linear-gradient(90deg, #a855f7, #6366f1)',
+              background: selectedTrack === 'oral' ? 'linear-gradient(90deg, #22c55e, #16a34a)' :
+                          selectedTrack === 'ocular' ? 'linear-gradient(90deg, #f28a35, #e97a26)' :
+                          'linear-gradient(90deg, #a855f7, #7c3aed)',
               transition: 'width 0.3s ease'
             }} />
           </div>
         </div>
 
         {/* Modal Scrollable Body */}
-        <div style={{ padding: '1rem 1.6rem 1.4rem', overflowY: 'auto', flex: 1 }}>
+        <div style={{ padding: '1rem 1.6rem 1.4rem', overflowY: 'auto', flex: 1, background: '#ffffff' }}>
           {question && (
             <div>
               <div style={{ marginBottom: '1.15rem' }}>
                 <span style={{
                   fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px',
-                  background: 'rgba(255, 255, 255, 0.06)', color: '#94a3b8', fontWeight: 600
+                  background: '#fdf8f3', color: '#78716c', border: '1px solid #f0e4d7', fontWeight: 600
                 }}>
                   {question.category}
                 </span>
-                <h3 style={{ fontSize: '1.18rem', fontWeight: 700, margin: '0.4rem 0 0.25rem', color: '#fff' }}>
+                <h3 style={{ fontSize: '1.18rem', fontWeight: 700, margin: '0.4rem 0 0.25rem', color: '#1c1917' }}>
                   {question.title}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: '0.82rem', color: '#57534e', lineHeight: 1.5 }}>
                   {question.description}
                 </p>
               </div>
@@ -554,14 +554,14 @@ export default function ClinicalAssessmentModal({
                       onClick={() => handleSelectOption(i)}
                       style={{
                         padding: '0.85rem 1.1rem',
-                        borderRadius: '12px',
+                        borderRadius: '14px',
                         cursor: 'pointer',
                         border: isSelected
-                          ? (selectedTrack === 'oral' ? '1.5px solid #34d399' : '1.5px solid #38bdf8')
-                          : '1px solid rgba(255, 255, 255, 0.08)',
+                          ? (selectedTrack === 'oral' ? '1.5px solid #16a34a' : '1.5px solid #e97a26')
+                          : '1px solid #efe4d9',
                         background: isSelected
-                          ? (selectedTrack === 'oral' ? 'rgba(52, 211, 153, 0.12)' : 'rgba(56, 189, 248, 0.12)')
-                          : 'rgba(255, 255, 255, 0.02)',
+                          ? (selectedTrack === 'oral' ? '#f0fdf4' : '#fff3e8')
+                          : '#fcfaf7',
                         transition: 'all 0.18s ease',
                         display: 'flex',
                         alignItems: 'center',
@@ -570,21 +570,21 @@ export default function ClinicalAssessmentModal({
                     >
                       <div style={{ flex: 1, paddingRight: '0.8rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
-                          <span style={{ fontSize: '0.88rem', fontWeight: isSelected ? 700 : 500, color: isSelected ? '#fff' : '#cbd5e1' }}>
+                          <span style={{ fontSize: '0.88rem', fontWeight: isSelected ? 700 : 500, color: '#1c1917' }}>
                             {opt.text}
                           </span>
                           <span style={{
                             fontSize: '0.65rem', padding: '0.1rem 0.4rem', borderRadius: '4px',
-                            background: opt.score === 0 ? 'rgba(52, 211, 153, 0.15)' :
-                                        opt.score >= 3 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(251, 191, 36, 0.15)',
-                            color: opt.score === 0 ? '#34d399' :
-                                   opt.score >= 3 ? '#f87171' : '#fbbf24',
+                            background: opt.score === 0 ? '#dcfce7' :
+                                        opt.score >= 3 ? '#fee2e2' : '#fef3c7',
+                            color: opt.score === 0 ? '#15803d' :
+                                   opt.score >= 3 ? '#dc2626' : '#d97706',
                             fontWeight: 600
                           }}>
                             {opt.tag}
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                        <div style={{ fontSize: '0.74rem', color: '#78716c' }}>
                           {opt.desc}
                         </div>
                       </div>
@@ -592,14 +592,14 @@ export default function ClinicalAssessmentModal({
                       <div style={{
                         width: 22, height: 22, borderRadius: '50%',
                         border: isSelected
-                          ? (selectedTrack === 'oral' ? '2px solid #34d399' : '2px solid #38bdf8')
-                          : '2px solid rgba(255, 255, 255, 0.25)',
+                          ? (selectedTrack === 'oral' ? '2px solid #16a34a' : '2px solid #e97a26')
+                          : '2px solid #d6c8bc',
                         background: isSelected
-                          ? (selectedTrack === 'oral' ? '#34d399' : '#38bdf8')
+                          ? (selectedTrack === 'oral' ? '#16a34a' : '#e97a26')
                           : 'transparent',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                       }}>
-                        {isSelected && <Check size={13} color="#0f172a" strokeWidth={3} />}
+                        {isSelected && <Check size={13} color="#ffffff" strokeWidth={3} />}
                       </div>
                     </div>
                   )
@@ -612,21 +612,21 @@ export default function ClinicalAssessmentModal({
         {/* Modal Footer Controls */}
         <div style={{
           padding: '1rem 1.6rem',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          borderTop: '1px solid #f0e2d2',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          background: 'rgba(15, 23, 42, 0.7)'
+          background: '#fdf8f3'
         }}>
           <button
             onClick={handleBack}
             disabled={safeStep === 0}
             style={{
               padding: '0.6rem 1.1rem',
-              borderRadius: '10px',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              background: 'transparent',
-              color: safeStep === 0 ? '#475569' : '#94a3b8',
+              borderRadius: '999px',
+              border: '1px solid #ede0d2',
+              background: '#ffffff',
+              color: safeStep === 0 ? '#a8a29e' : '#57534e',
               fontWeight: 600, fontSize: '0.84rem',
               cursor: safeStep === 0 ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', gap: '0.4rem'
@@ -640,17 +640,17 @@ export default function ClinicalAssessmentModal({
             disabled={!isCurrentAnswered}
             style={{
               padding: '0.65rem 1.4rem',
-              borderRadius: '10px',
+              borderRadius: '999px',
               border: 'none',
-              background: !isCurrentAnswered ? 'rgba(255, 255, 255, 0.08)' :
-                          selectedTrack === 'oral' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' :
-                          selectedTrack === 'ocular' ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' :
+              background: !isCurrentAnswered ? '#f0e4d7' :
+                          selectedTrack === 'oral' ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' :
+                          selectedTrack === 'ocular' ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' :
                           'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)',
-              color: !isCurrentAnswered ? '#64748b' : '#ffffff',
+              color: !isCurrentAnswered ? '#a8a29e' : '#ffffff',
               fontWeight: 700, fontSize: '0.86rem',
               cursor: !isCurrentAnswered ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', gap: '0.45rem',
-              boxShadow: isCurrentAnswered ? '0 4px 16px rgba(0, 0, 0, 0.3)' : 'none'
+              boxShadow: isCurrentAnswered ? '0 8px 20px rgba(233, 122, 38, 0.25)' : 'none'
             }}
           >
             {safeStep + 1 === totalSteps ? (

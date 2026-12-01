@@ -144,35 +144,35 @@ const SymptomChecker = ({ setActiveTab }) => {
         overflow: 'hidden', pointerEvents: 'none', zIndex: 0, opacity: 0.38
       }}>
         <svg viewBox="0 0 1200 380" width="100%" height="100%" preserveAspectRatio="none">
-          {/* Night Sky Stars */}
-          <circle cx="150" cy="40" r="1.5" fill="#ffffff" opacity="0.8" />
-          <circle cx="380" cy="65" r="1.2" fill="#ffffff" opacity="0.6" />
-          <circle cx="620" cy="30" r="2" fill="#ffffff" opacity="0.9" />
-          <circle cx="850" cy="75" r="1.5" fill="#ffffff" opacity="0.75" />
-          <circle cx="1050" cy="45" r="1.8" fill="#ffffff" opacity="0.85" />
-          {/* Distant Alpine Peaks */}
-          <polygon points="0,380 280,140 440,230 600,85 760,210 980,105 1120,200 1200,150 1200,380" fill="#0b1b36" />
-          {/* Snow Summit Caps */}
-          <polygon points="600,85 550,130 650,130" fill="#ffffff" opacity="0.95" />
-          <polygon points="980,105 925,150 1030,150" fill="#ffffff" opacity="0.95" />
-          <polygon points="280,140 235,180 320,180" fill="#ffffff" opacity="0.85" />
-          {/* Foreground Mountain Silhouette */}
-          <polygon points="0,380 200,260 400,290 600,210 820,270 1040,230 1200,280 1200,380" fill="#081329" />
+          {/* Warm Sunlit Motes */}
+          <circle cx="150" cy="40" r="2" fill="#e97a26" opacity="0.25" />
+          <circle cx="380" cy="65" r="1.5" fill="#f59e0b" opacity="0.22" />
+          <circle cx="620" cy="30" r="2.2" fill="#e97a26" opacity="0.25" />
+          <circle cx="850" cy="75" r="1.6" fill="#f59e0b" opacity="0.22" />
+          <circle cx="1050" cy="45" r="2" fill="#e97a26" opacity="0.24" />
+          {/* Distant Peach Ridge */}
+          <polygon points="0,380 280,140 440,230 600,85 760,210 980,105 1120,200 1200,150 1200,380" fill="#fcead7" />
+          {/* Highlight Caps */}
+          <polygon points="600,85 550,130 650,130" fill="#fff7ed" opacity="0.85" />
+          <polygon points="980,105 925,150 1030,150" fill="#fff7ed" opacity="0.85" />
+          <polygon points="280,140 235,180 320,180" fill="#fff7ed" opacity="0.75" />
+          {/* Foreground Peach Hills */}
+          <polygon points="0,380 200,260 400,290 600,210 820,270 1040,230 1200,280 1200,380" fill="#f6d5b3" />
         </svg>
       </div>
 
       <div style={{ position: 'relative', zIndex: 1 }}>
         {/* Breadcrumb */}
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#38bdf8', marginBottom: '0.35rem', letterSpacing: '0.04em' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e97a26', marginBottom: '0.35rem', letterSpacing: '0.04em' }}>
           / Smart Symptom Radar
         </div>
 
         {/* Page Header */}
         <div style={{ marginBottom: '1.75rem' }}>
-          <h1 style={{ fontSize: '2.3rem', fontWeight: 800, color: '#f8fafc', margin: 0, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '2.3rem', fontWeight: 800, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
             Smart Symptom Radar
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.94rem', margin: '0.35rem 0 0' }}>
+          <p style={{ color: '#78716c', fontSize: '0.94rem', margin: '0.35rem 0 0' }}>
             Interactive clinical evaluation &amp; differential diagnosis mapping
           </p>
         </div>
@@ -180,12 +180,13 @@ const SymptomChecker = ({ setActiveTab }) => {
         {/* Category Tabs: Eye Symptoms / Mouth Symptoms */}
         <div style={{
           display: 'inline-flex',
-          background: 'rgba(255, 255, 255, 0.05)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          background: '#ffffff',
+          border: '1px solid #f0e2d2',
           borderRadius: '999px',
           padding: '4px',
           marginBottom: '1.75rem',
-          gap: '6px'
+          gap: '6px',
+          boxShadow: '0 4px 16px rgba(175, 115, 65, 0.06)'
         }}>
           <button 
             type="button"
@@ -194,16 +195,16 @@ const SymptomChecker = ({ setActiveTab }) => {
               padding: '0.65rem 1.4rem',
               borderRadius: '999px',
               border: 'none',
-              background: activeTab === 'eye' ? 'linear-gradient(135deg, #0284c7, #38bdf8)' : 'transparent',
-              color: activeTab === 'eye' ? '#07132b' : '#94a3b8',
-              fontWeight: 800,
+              background: activeTab === 'eye' ? 'linear-gradient(135deg, #f28a35, #e97a26)' : 'transparent',
+              color: activeTab === 'eye' ? '#ffffff' : '#78716c',
+              fontWeight: 700,
               fontSize: '0.88rem',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
               transition: 'all 0.2s ease',
-              boxShadow: activeTab === 'eye' ? '0 4px 14px rgba(56, 189, 248, 0.35)' : 'none'
+              boxShadow: activeTab === 'eye' ? '0 6px 16px rgba(233, 122, 38, 0.28)' : 'none'
             }}
           >
             <Eye size={17} /> Eye Symptoms
@@ -215,38 +216,39 @@ const SymptomChecker = ({ setActiveTab }) => {
               padding: '0.65rem 1.4rem',
               borderRadius: '999px',
               border: 'none',
-              background: activeTab === 'mouth' ? 'linear-gradient(135deg, #059669, #34d399)' : 'transparent',
-              color: activeTab === 'mouth' ? '#07132b' : '#94a3b8',
-              fontWeight: 800,
+              background: activeTab === 'mouth' ? 'linear-gradient(135deg, #16a34a, #22c55e)' : 'transparent',
+              color: activeTab === 'mouth' ? '#ffffff' : '#78716c',
+              fontWeight: 700,
               fontSize: '0.88rem',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
               transition: 'all 0.2s ease',
-              boxShadow: activeTab === 'mouth' ? '0 4px 14px rgba(52, 211, 153, 0.35)' : 'none'
+              boxShadow: activeTab === 'mouth' ? '0 6px 16px rgba(22, 163, 74, 0.25)' : 'none'
             }}
           >
             <Smile size={17} /> Mouth Symptoms
           </button>
         </div>
 
-        {/* ─── Active Selected Symptoms Chips with Edit / Clear (Matching PDF Page 6) ─── */}
+        {/* ─── Active Selected Symptoms Chips with Edit / Clear ─── */}
         <div style={{
-          background: 'rgba(15, 27, 51, 0.75)',
-          borderRadius: '18px',
-          padding: '1.25rem 1.5rem',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff',
+          borderRadius: '24px',
+          padding: '1.35rem 1.65rem',
+          border: '1px solid #f0e2d2',
+          boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           marginBottom: '2rem'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#78716c' }}>
               Selected Discomfort Markers ({selectedSymptoms.length})
             </span>
             {selectedSymptoms.length > 0 && (
               <button
                 onClick={() => setSelectedSymptoms([])}
-                style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: '#e97a26', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
               >
                 Clear All ✕
               </button>
@@ -255,7 +257,7 @@ const SymptomChecker = ({ setActiveTab }) => {
 
           <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', alignItems: 'center' }}>
             {selectedSymptoms.length === 0 ? (
-              <span style={{ fontSize: '0.84rem', color: '#64748b', fontStyle: 'italic' }}>
+              <span style={{ fontSize: '0.84rem', color: '#78716c', fontStyle: 'italic' }}>
                 No symptoms selected. Click tags below to evaluate clinical risk.
               </span>
             ) : (
@@ -268,9 +270,9 @@ const SymptomChecker = ({ setActiveTab }) => {
                     gap: '0.45rem',
                     padding: '0.4rem 0.85rem',
                     borderRadius: '999px',
-                    background: 'rgba(56, 189, 248, 0.15)',
-                    border: '1px solid #38bdf8',
-                    color: '#f8fafc',
+                    background: '#fff3e8',
+                    border: '1px solid #e97a26',
+                    color: '#c25e14',
                     fontSize: '0.82rem',
                     fontWeight: 700
                   }}
@@ -279,7 +281,7 @@ const SymptomChecker = ({ setActiveTab }) => {
                   <button
                     onClick={() => removeSymptom(sym)}
                     style={{
-                      background: 'none', border: 'none', color: '#38bdf8',
+                      background: 'none', border: 'none', color: '#e97a26',
                       cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center'
                     }}
                   >
@@ -291,8 +293,8 @@ const SymptomChecker = ({ setActiveTab }) => {
           </div>
 
           {/* Available Symptoms Chips */}
-          <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-            <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginBottom: '0.65rem', fontWeight: 600 }}>
+          <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #f2e7dc' }}>
+            <div style={{ fontSize: '0.74rem', color: '#78716c', marginBottom: '0.65rem', fontWeight: 600 }}>
               Add observed symptoms:
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
@@ -303,11 +305,11 @@ const SymptomChecker = ({ setActiveTab }) => {
                     key={s}
                     onClick={() => toggleSymptom(s)}
                     style={{
-                      padding: '0.35rem 0.75rem',
-                      borderRadius: '8px',
-                      border: isSelected ? '1px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
-                      background: isSelected ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                      color: isSelected ? '#38bdf8' : '#cbd5e1',
+                      padding: '0.38rem 0.85rem',
+                      borderRadius: '999px',
+                      border: isSelected ? '1px solid #e97a26' : '1px solid #ede0d2',
+                      background: isSelected ? '#fff3e8' : '#fcfaf7',
+                      color: isSelected ? '#c25e14' : '#57534e',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -322,9 +324,9 @@ const SymptomChecker = ({ setActiveTab }) => {
           </div>
         </div>
 
-        {/* ─── 3 Distinct Clinical Outcome State Cards (Matching PDF Page 6) ─── */}
+        {/* ─── 3 Distinct Clinical Outcome State Cards ─── */}
         <div style={{ marginBottom: '2.5rem' }}>
-          <h3 style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8', marginBottom: '1.25rem' }}>
+          <h3 style={{ fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#78716c', marginBottom: '1.25rem' }}>
             Clinical Classification &amp; Triage Outcomes
           </h3>
 
@@ -335,88 +337,88 @@ const SymptomChecker = ({ setActiveTab }) => {
           }}>
             {/* 1. Normal State Card */}
             <div style={{
-              borderRadius: '20px',
+              borderRadius: '24px',
               padding: '1.75rem',
               background: dominantOutcome === 'Normal'
-                ? 'linear-gradient(145deg, rgba(16, 185, 129, 0.15), rgba(7, 19, 43, 0.95))'
-                : 'rgba(15, 27, 51, 0.6)',
+                ? 'linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%)'
+                : '#ffffff',
               border: dominantOutcome === 'Normal'
-                ? '2px solid #10b981'
-                : '1px solid rgba(255, 255, 255, 0.08)',
+                ? '2px solid #16a34a'
+                : '1px solid #f0e2d2',
               boxShadow: dominantOutcome === 'Normal'
-                ? '0 12px 36px rgba(16, 185, 129, 0.2)'
-                : 'none',
+                ? '0 12px 32px rgba(22, 163, 74, 0.15)'
+                : '0 8px 24px rgba(175, 115, 65, 0.05)',
               transition: 'all 0.25s ease'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
                 <div style={{
                   width: 38, height: 38, borderRadius: '10px',
-                  background: 'rgba(16, 185, 129, 0.2)',
+                  background: '#dcfce7',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#10b981'
+                  color: '#16a34a'
                 }}>
                   <CheckCircle2 size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#10b981' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#16a34a' }}>
                     Triage Tier 1
                   </span>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Normal Baseline
                   </h4>
                 </div>
               </div>
-              <p style={{ color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+              <p style={{ color: '#57534e', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
                 Symptoms reflect benign environmental or temporary fatigue factors. No active inflammatory or structural lesions detected.
               </p>
               <div style={{
-                background: 'rgba(255, 255, 255, 0.03)', borderRadius: '12px',
-                padding: '0.85rem', border: '1px solid rgba(255, 255, 255, 0.05)', fontSize: '0.8rem', color: '#cbd5e1'
+                background: '#fcfaf7', borderRadius: '12px',
+                padding: '0.85rem', border: '1px solid #ede0d2', fontSize: '0.8rem', color: '#44403c'
               }}>
-                <strong style={{ color: '#10b981' }}>Self-Care Advice: </strong>
+                <strong style={{ color: '#15803d' }}>Self-Care Advice: </strong>
                 Apply screen hygiene (20-20-20 rule), maintain hydration, and observe for 48 hours.
               </div>
             </div>
 
             {/* 2. Needs Attention Card */}
             <div style={{
-              borderRadius: '20px',
+              borderRadius: '24px',
               padding: '1.75rem',
               background: dominantOutcome === 'Needs Attention'
-                ? 'linear-gradient(145deg, rgba(245, 158, 11, 0.15), rgba(7, 19, 43, 0.95))'
-                : 'rgba(15, 27, 51, 0.6)',
+                ? 'linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%)'
+                : '#ffffff',
               border: dominantOutcome === 'Needs Attention'
-                ? '2px solid #f59e0b'
-                : '1px solid rgba(255, 255, 255, 0.08)',
+                ? '2px solid #d97706'
+                : '1px solid #f0e2d2',
               boxShadow: dominantOutcome === 'Needs Attention'
-                ? '0 12px 36px rgba(245, 158, 11, 0.2)'
-                : 'none',
+                ? '0 12px 32px rgba(217, 119, 6, 0.15)'
+                : '0 8px 24px rgba(175, 115, 65, 0.05)',
               transition: 'all 0.25s ease'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
                 <div style={{
                   width: 38, height: 38, borderRadius: '10px',
-                  background: 'rgba(245, 158, 11, 0.2)',
+                  background: '#fef3c7',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#f59e0b'
+                  color: '#d97706'
                 }}>
                   <AlertTriangle size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#f59e0b' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#d97706' }}>
                     Triage Tier 2
                   </span>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Needs Attention
                   </h4>
                 </div>
               </div>
-              <p style={{ color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+              <p style={{ color: '#57534e', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
                 Mild-to-moderate symptoms such as localized redness, gingival irritation, or tearing. Non-urgent clinical follow-up suggested.
               </p>
               <div style={{
-                background: 'rgba(255, 255, 255, 0.03)', borderRadius: '12px',
-                padding: '0.85rem', border: '1px solid rgba(255, 255, 255, 0.05)', fontSize: '0.8rem', color: '#cbd5e1'
+                background: '#fcfaf7', borderRadius: '12px',
+                padding: '0.85rem', border: '1px solid #ede0d2', fontSize: '0.8rem', color: '#44403c'
               }}>
                 <strong style={{ color: '#f59e0b' }}>Recommendation: </strong>
                 Avoid eye rubbing, use lubricating drops or antiseptic rinses, and schedule a routine checkup.
@@ -428,35 +430,35 @@ const SymptomChecker = ({ setActiveTab }) => {
               borderRadius: '20px',
               padding: '1.75rem',
               background: dominantOutcome === 'Seek Doctor Immediately'
-                ? 'linear-gradient(145deg, rgba(239, 68, 68, 0.18), rgba(7, 19, 43, 0.95))'
-                : 'rgba(15, 27, 51, 0.6)',
+                ? 'linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%)'
+                : '#ffffff',
               border: dominantOutcome === 'Seek Doctor Immediately'
                 ? '2px solid #ef4444'
-                : '1px solid rgba(255, 255, 255, 0.08)',
+                : '1px solid #f0e2d2',
               boxShadow: dominantOutcome === 'Seek Doctor Immediately'
-                ? '0 12px 36px rgba(239, 68, 68, 0.25)'
-                : 'none',
+                ? '0 12px 32px rgba(239, 68, 68, 0.16)'
+                : '0 8px 24px rgba(175, 115, 65, 0.05)',
               transition: 'all 0.25s ease'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
                 <div style={{
                   width: 38, height: 38, borderRadius: '10px',
-                  background: 'rgba(239, 68, 68, 0.2)',
+                  background: '#fee2e2',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#ef4444'
+                  color: '#dc2626'
                 }}>
                   <ShieldAlert size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#ef4444' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#dc2626' }}>
                     Triage Tier 3 &bull; Urgent
                   </span>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Seek Doctor Immediately
                   </h4>
                 </div>
               </div>
-              <p style={{ color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+              <p style={{ color: '#57534e', fontSize: '0.85rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
                 Red flag symptoms detected (severe acute pain, sudden loss of vision, persistent lesions). Immediate emergency care is recommended.
               </p>
               <button
@@ -464,10 +466,10 @@ const SymptomChecker = ({ setActiveTab }) => {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  borderRadius: '10px',
+                  borderRadius: '999px',
                   background: '#ef4444',
                   color: '#ffffff',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: '0.84rem',
                   border: 'none',
                   cursor: 'pointer',
@@ -475,7 +477,7 @@ const SymptomChecker = ({ setActiveTab }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.45rem',
-                  boxShadow: '0 4px 14px rgba(239, 68, 68, 0.35)'
+                  boxShadow: '0 6px 18px rgba(239, 68, 68, 0.25)'
                 }}
               >
                 <MapPin size={15} /> Locate Emergency Clinics &rarr;
@@ -487,35 +489,36 @@ const SymptomChecker = ({ setActiveTab }) => {
         {/* Differential Disease Matches Detail */}
         {matchedDiseases.length > 0 && (
           <div style={{
-            background: 'rgba(15, 27, 51, 0.75)',
-            borderRadius: '20px',
+            background: '#ffffff',
+            borderRadius: '24px',
             padding: '1.75rem',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            border: '1px solid #f0e2d2',
+            boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)'
           }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginBottom: '1.25rem' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1c1917', marginBottom: '1.25rem' }}>
               Differential Pathology Correlation ({matchedDiseases.length})
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {matchedDiseases.map(d => (
                 <div key={d.name} style={{
-                  padding: '1.2rem', borderRadius: '14px',
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  padding: '1.2rem', borderRadius: '16px',
+                  background: '#fcfaf7',
+                  border: '1px solid #f0e4d7',
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem'
                 }}>
                   <div>
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', margin: '0 0 0.3rem' }}>
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.3rem' }}>
                       {d.name}
                     </h4>
-                    <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                    <div style={{ fontSize: '0.82rem', color: '#57534e' }}>
                       {d.advice}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8' }}>
+                    <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#e97a26' }}>
                       {d.matchPercentage.toFixed(0)}%
                     </span>
-                    <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Correlation</div>
+                    <div style={{ fontSize: '0.72rem', color: '#78716c' }}>Correlation</div>
                   </div>
                 </div>
               ))}

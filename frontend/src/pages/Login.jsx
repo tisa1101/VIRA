@@ -508,7 +508,7 @@ export default function Login({ onLogin, onBackToLanding }) {
       }}>
         {/* Brand Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <DrGlanceLogo size="lg" variant="horizontal" />
+          <DrGlanceLogo size="lg" variant="horizontal" theme="dark" />
           {onBackToLanding && (
             <button
               type="button"

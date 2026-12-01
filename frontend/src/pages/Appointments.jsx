@@ -240,9 +240,10 @@ const Appointments = ({ user }) => {
             style={{
               padding: '0.45rem 1rem', borderRadius: '999px', fontSize: '0.82rem',
               fontWeight: selectedCategory === cat.id ? 700 : 500,
-              background: selectedCategory === cat.id ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-              border: selectedCategory === cat.id ? '1.5px solid var(--accent)' : '1px solid rgba(255, 255, 255, 0.08)',
-              color: selectedCategory === cat.id ? '#ffffff' : 'var(--text-muted)',
+              background: selectedCategory === cat.id ? '#e97a26' : '#ffffff',
+              border: selectedCategory === cat.id ? '1.5px solid #e97a26' : '1px solid #f0e2d2',
+              color: selectedCategory === cat.id ? '#ffffff' : '#57534e',
+              boxShadow: selectedCategory === cat.id ? '0 6px 16px rgba(233, 122, 38, 0.25)' : '0 2px 8px rgba(175, 115, 65, 0.04)',
               cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.18s ease'
             }}
           >
@@ -278,7 +279,7 @@ const Appointments = ({ user }) => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                       <h3 style={{ margin: 0 }}>{doctor.doctor_in_charge || doctor.name}</h3>
                       {doctor.degree && (
-                        <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', color: 'var(--accent)', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '6px', background: '#ffedd5', color: '#c25e14', fontWeight: 600 }}>
                           {doctor.degree}
                         </span>
                       )}
@@ -317,8 +318,8 @@ const Appointments = ({ user }) => {
                     <span className="availability">{doctor.availability}</span>
                   </div>
                   <div className="detail-item">
-                    <Coins size={14} style={{ flexShrink: 0, color: '#fbbf24' }} />
-                    <span style={{ color: '#fbbf24', fontWeight: 600 }}>200 coins (₹499 video consult)</span>
+                    <Coins size={14} style={{ flexShrink: 0, color: '#d97706' }} />
+                    <span style={{ color: '#b45309', fontWeight: 600 }}>200 coins (₹499 video consult)</span>
                   </div>
                 </div>
 

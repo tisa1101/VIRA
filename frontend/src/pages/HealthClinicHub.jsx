@@ -127,7 +127,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
       {/* ─── 1. TOP HEADER: HEALTH CLINIC / HEALTH HUB ─── */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.7) 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)',
         border: '1px solid rgba(56, 189, 248, 0.25)',
         borderRadius: '20px',
         padding: '1.5rem 2rem',
@@ -150,7 +150,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <h1 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#f8fafc', margin: 0, letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#1c1917', margin: 0, letterSpacing: '-0.02em' }}>
                 HEALTH CLINIC / HEALTH HUB
               </h1>
               <span style={{
@@ -197,7 +197,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#38bdf8' }}>
               STEP 1: SELECT HEALTH CATEGORY
             </span>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', margin: '0.2rem 0 0' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1c1917', margin: '0.2rem 0 0' }}>
               Choose Target Diagnostic Domain
             </h2>
           </div>
@@ -212,49 +212,49 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             onClick={() => setSelectedCategory('eye')}
             style={{
               padding: '1.5rem',
-              borderRadius: '18px',
+              borderRadius: '20px',
               background: selectedCategory === 'eye'
-                ? 'linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(15, 23, 42, 0.85) 100%)'
-                : 'rgba(30, 41, 59, 0.5)',
-              border: selectedCategory === 'eye' ? '2px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
+                ? 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)'
+                : '#ffffff',
+              border: selectedCategory === 'eye' ? '2px solid #e97a26' : '1px solid #f0e2d2',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: selectedCategory === 'eye' ? '0 8px 30px rgba(56, 189, 248, 0.3)' : 'none'
+              boxShadow: selectedCategory === 'eye' ? '0 10px 28px rgba(233, 122, 38, 0.18)' : '0 6px 20px rgba(175, 115, 65, 0.05)'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{
                 width: 44, height: 44, borderRadius: '12px',
-                background: 'rgba(56, 189, 248, 0.2)',
+                background: '#e0f2fe',
                 display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}>
-                <Eye size={24} color="#38bdf8" />
+                <Eye size={24} color="#0284c7" />
               </div>
               <span style={{
-                padding: '0.2rem 0.65rem', borderRadius: '6px',
-                background: selectedCategory === 'eye' ? '#38bdf8' : 'rgba(255, 255, 255, 0.06)',
-                color: selectedCategory === 'eye' ? '#0f172a' : '#94a3b8',
+                padding: '0.2rem 0.65rem', borderRadius: '999px',
+                background: selectedCategory === 'eye' ? '#e97a26' : '#fdf8f3',
+                color: selectedCategory === 'eye' ? '#ffffff' : '#78716c',
                 fontWeight: 800, fontSize: '0.74rem'
               }}>
                 {selectedCategory === 'eye' ? 'ACTIVE DOMAIN' : 'SELECT'}
               </span>
             </div>
 
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.4rem' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.4rem' }}>
               EYE HEALTH MODULE
             </h3>
-            <p style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: '0.84rem', color: '#57534e', lineHeight: 1.5, margin: 0 }}>
               Refraction &amp; power estimation, Landolt C visual acuity, 27 Rabkin color plates, and Keras deep learning cataract/glaucoma screening.
             </p>
 
             <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: '#fff3e8', color: '#c25e14', fontWeight: 600 }}>
                 • Vision / Power Test
               </span>
-              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: '#fff3e8', color: '#c25e14', fontWeight: 600 }}>
                 • AI Eye Assessment
               </span>
-              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: '#fff3e8', color: '#c25e14', fontWeight: 600 }}>
                 • Optical Shops
               </span>
             </div>
@@ -265,35 +265,35 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             onClick={() => setSelectedCategory('oral')}
             style={{
               padding: '1.5rem',
-              borderRadius: '18px',
+              borderRadius: '20px',
               background: selectedCategory === 'oral'
-                ? 'linear-gradient(135deg, rgba(52, 211, 153, 0.2) 0%, rgba(15, 23, 42, 0.85) 100%)'
-                : 'rgba(30, 41, 59, 0.5)',
-              border: selectedCategory === 'oral' ? '2px solid #34d399' : '1px solid rgba(255, 255, 255, 0.08)',
+                ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
+                : '#ffffff',
+              border: selectedCategory === 'oral' ? '2px solid #16a34a' : '1px solid #f0e2d2',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: selectedCategory === 'oral' ? '0 8px 30px rgba(52, 211, 153, 0.3)' : 'none'
+              boxShadow: selectedCategory === 'oral' ? '0 10px 28px rgba(22, 163, 74, 0.16)' : '0 6px 20px rgba(175, 115, 65, 0.05)'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{
                 width: 44, height: 44, borderRadius: '12px',
-                background: 'rgba(52, 211, 153, 0.2)',
+                background: '#dcfce7',
                 display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}>
-                <Smile size={24} color="#34d399" />
+                <Smile size={24} color="#16a34a" />
               </div>
               <span style={{
-                padding: '0.2rem 0.65rem', borderRadius: '6px',
-                background: selectedCategory === 'oral' ? '#34d399' : 'rgba(255, 255, 255, 0.06)',
-                color: selectedCategory === 'oral' ? '#0f172a' : '#94a3b8',
+                padding: '0.2rem 0.65rem', borderRadius: '999px',
+                background: selectedCategory === 'oral' ? '#16a34a' : '#fdf8f3',
+                color: selectedCategory === 'oral' ? '#ffffff' : '#78716c',
                 fontWeight: 800, fontSize: '0.74rem'
               }}>
                 {selectedCategory === 'oral' ? 'ACTIVE DOMAIN' : 'SELECT'}
               </span>
             </div>
 
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.4rem' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.4rem' }}>
               ORAL HEALTH MODULE
             </h3>
             <p style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>
@@ -319,7 +319,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
       {selectedCategory === 'eye' ? (
         /* ═══════════════ EYE HEALTH MODULE ═══════════════ */
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           border: '1px solid rgba(56, 189, 248, 0.25)',
           borderRadius: '20px',
           padding: '2rem',
@@ -327,7 +327,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.5rem' }}>
             <Eye size={22} color="#38bdf8" />
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
               Eye Health Module: Active Pipelines
             </h2>
           </div>
@@ -336,7 +336,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             
             {/* Track 1: Eye Tests (Vision / Power Test -> Power Result -> Optical Clinics) */}
             <div style={{
-              background: 'rgba(30, 41, 59, 0.5)',
+              background: '#fcfaf7',
               borderRadius: '16px',
               padding: '1.5rem',
               border: '1px solid rgba(56, 189, 248, 0.2)'
@@ -344,7 +344,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.9rem' }}>
                 <Zap size={16} /> Track 1: Interactive Eye Tests
               </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.5rem' }}>
                 Vision / Power Test
               </h3>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
@@ -353,16 +353,16 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
               {/* Sequential Flow Nodes */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>1. Landolt C Acuity (OS &amp; OD)</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>1. Landolt C Acuity (OS &amp; OD)</span>
                   <span style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700 }}>Timed Auto-Blur</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>2. Refractive Power Result</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>2. Refractive Power Result</span>
                   <span style={{ fontSize: '0.74rem', color: '#34d399', fontWeight: 700 }}>SPH / CYL / Axis</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>3. Nearby Optical Clinics &amp; Lens Shops</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>3. Nearby Optical Clinics &amp; Lens Shops</span>
                   <span style={{ fontSize: '0.74rem', color: '#fbbf24', fontWeight: 700 }}>Map Routing</span>
                 </div>
               </div>
@@ -372,8 +372,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                   onClick={() => setActiveTab('vision-tests')}
                   style={{
                     flex: 1, padding: '0.75rem', borderRadius: '10px',
-                    background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
-                    color: '#0f172a', fontWeight: 800, fontSize: '0.84rem',
+                    background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+                    color: '#ffffff', fontWeight: 800, fontSize: '0.84rem',
                     border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
                   }}
                 >
@@ -386,9 +386,9 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                   }}
                   style={{
                     padding: '0.75rem 1rem', borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.06)',
-                    color: '#f8fafc', fontWeight: 700, fontSize: '0.82rem',
-                    border: '1px solid rgba(255, 255, 255, 0.12)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem'
+                    background: '#fff3e8',
+                    color: '#c25e14', fontWeight: 700, fontSize: '0.82rem',
+                    border: '1px solid #f7dec4', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem'
                   }}
                   title="Find nearby optical lens shops"
                 >
@@ -399,7 +399,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
             {/* Track 2: AI Eye Assessment (Upload -> Quality Check -> AI Analysis -> Report) */}
             <div style={{
-              background: 'rgba(30, 41, 59, 0.5)',
+              background: '#fcfaf7',
               borderRadius: '16px',
               padding: '1.5rem',
               border: '1px solid rgba(56, 189, 248, 0.2)'
@@ -407,7 +407,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.9rem' }}>
                 <Sparkles size={16} /> Track 2: AI Eye Assessment
               </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.5rem' }}>
                 Neural Optical Diagnostics
               </h3>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
@@ -416,16 +416,16 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
               {/* Sequential Flow Nodes */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>1. Capture / Upload Eye Image</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>1. Capture / Upload Eye Image</span>
                   <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Camera HUD / Drop</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>2. Image Quality Check</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>2. Image Quality Check</span>
                   <span style={{ fontSize: '0.74rem', color: '#34d399', fontWeight: 700 }}>Good vs. Poor (Retake)</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>3. AI Assessment Report</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>3. AI Assessment Report</span>
                   <span style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700 }}>Tips / Products / Specialist</span>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                 onClick={() => setActiveTab('scan')}
                 style={{
                   width: '100%', padding: '0.75rem', borderRadius: '10px',
-                  background: '#38bdf8', color: '#0f172a', fontWeight: 800, fontSize: '0.84rem',
+                  background: '#e97a26', color: '#ffffff', fontWeight: 800, fontSize: '0.84rem',
                   border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
                 }}
               >
@@ -446,18 +446,18 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
           {/* Eye Assessment Report Outputs: Precautions, Products, Recommended Specialist */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: '#fdf8f3',
             borderRadius: '16px',
             padding: '1.5rem',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            border: '1px solid #f0e2d2'
           }}>
-            <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#1c1917', margin: '0 0 1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Eye Assessment Report Outputs (Delivered to Patient)
             </h4>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
               {/* Output A: Precautions & Eye Care Tips */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#38bdf8', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <Shield size={16} /> Precautions &amp; Eye Care Tips
                 </div>
@@ -469,14 +469,14 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               </div>
 
               {/* Output B: Relevant Products */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#fbbf24', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <ShoppingBag size={16} /> Relevant Products
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   {EYE_PRODUCTS.map((p) => (
                     <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.76rem', borderBottom: '1px dashed rgba(255,255,255,0.06)', paddingBottom: '0.25rem' }}>
-                      <span style={{ color: '#f8fafc' }}>{p.icon} {p.name}</span>
+                      <span style={{ color: '#1c1917' }}>{p.icon} {p.name}</span>
                       <strong style={{ color: '#fbbf24' }}>{p.price}</strong>
                     </div>
                   ))}
@@ -484,11 +484,11 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               </div>
 
               {/* Output C: Recommended Eye Specialist */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#34d399', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <Stethoscope size={16} /> Recommended Eye Specialist
                 </div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1c1917' }}>
                   {EYE_SPECIALIST.doctor_in_charge}
                 </div>
                 <div style={{ fontSize: '0.74rem', color: '#94a3b8', margin: '0.15rem 0 0.5rem' }}>
@@ -511,7 +511,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
       ) : (
         /* ═══════════════ ORAL HEALTH MODULE ═══════════════ */
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           border: '1px solid rgba(52, 211, 153, 0.25)',
           borderRadius: '20px',
           padding: '2rem',
@@ -519,7 +519,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.5rem' }}>
             <Smile size={22} color="#34d399" />
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
               Oral Health Module: Active Pipelines
             </h2>
           </div>
@@ -528,7 +528,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             
             {/* Track 1: Tongue Test (Tongue / Symptom Check -> Tongue Test Result -> Precautions) */}
             <div style={{
-              background: 'rgba(30, 41, 59, 0.5)',
+              background: '#fcfaf7',
               borderRadius: '16px',
               padding: '1.5rem',
               border: '1px solid rgba(52, 211, 153, 0.2)'
@@ -536,7 +536,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#34d399', fontWeight: 800, fontSize: '0.9rem' }}>
                 <Activity size={16} /> Track 1: Tongue Test &amp; Symptom Check
               </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.5rem' }}>
                 Tongue &amp; Mucosal Diagnostic Check
               </h3>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1rem' }}>
@@ -572,14 +572,14 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                       style={{
                         padding: '0.55rem 0.75rem',
                         borderRadius: '8px',
-                        background: tongueFinding?.id === c.id ? `${c.color}20` : 'rgba(15, 23, 42, 0.6)',
-                        border: `1px solid ${tongueFinding?.id === c.id ? c.color : 'rgba(255, 255, 255, 0.08)'}`,
+                        background: tongueFinding?.id === c.id ? `${c.color}20` : '#fcfaf7',
+                        border: `1px solid ${tongueFinding?.id === c.id ? c.color : '#ede0d2'}`,
                         cursor: 'pointer',
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      <span style={{ fontSize: '0.8rem', color: '#f8fafc', fontWeight: 600 }}>{c.title}</span>
+                      <span style={{ fontSize: '0.8rem', color: '#1c1917', fontWeight: 600 }}>{c.title}</span>
                       <span style={{ fontSize: '0.7rem', color: c.color, fontWeight: 700 }}>{c.badge}</span>
                     </div>
                   ))}
@@ -620,7 +620,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
             {/* Track 2: AI Oral Assessment (Upload -> Quality Check -> AI Analysis -> Report) */}
             <div style={{
-              background: 'rgba(30, 41, 59, 0.5)',
+              background: '#fcfaf7',
               borderRadius: '16px',
               padding: '1.5rem',
               border: '1px solid rgba(52, 211, 153, 0.2)'
@@ -628,7 +628,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: '#34d399', fontWeight: 800, fontSize: '0.9rem' }}>
                 <Sparkles size={16} /> Track 2: AI Oral Assessment
               </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.5rem' }}>
                 Neural Dental &amp; Gingival Scan
               </h3>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1.25rem' }}>
@@ -637,16 +637,16 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
               {/* Sequential Flow Nodes */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>1. Capture / Upload Oral Image</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>1. Capture / Upload Oral Image</span>
                   <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Camera HUD / Drop</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>2. Image Quality Check</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>2. Image Quality Check</span>
                   <span style={{ fontSize: '0.74rem', color: '#34d399', fontWeight: 700 }}>Lighting &amp; Mouth Aperture</span>
                 </div>
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.82rem', color: '#f8fafc', fontWeight: 600 }}>3. Oral Assessment Report</span>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #f0e2d2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.82rem', color: '#1c1917', fontWeight: 600 }}>3. Oral Assessment Report</span>
                   <span style={{ fontSize: '0.74rem', color: '#34d399', fontWeight: 700 }}>Tips / Products / Dentist</span>
                 </div>
               </div>
@@ -655,7 +655,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                 onClick={() => setActiveTab('scan')}
                 style={{
                   width: '100%', padding: '0.75rem', borderRadius: '10px',
-                  background: '#34d399', color: '#0f172a', fontWeight: 800, fontSize: '0.84rem',
+                  background: '#34d399', color: '#ffffff', fontWeight: 800, fontSize: '0.84rem',
                   border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
                 }}
               >
@@ -667,18 +667,18 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
           {/* Oral Assessment Report Outputs: Precautions, Products, Recommended Dentist */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: '#fdf8f3',
             borderRadius: '16px',
             padding: '1.5rem',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            border: '1px solid #f0e2d2'
           }}>
-            <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <h4 style={{ fontSize: '0.92rem', fontWeight: 800, color: '#1c1917', margin: '0 0 1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Oral Assessment Report Outputs (Delivered to Patient)
             </h4>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
               {/* Output A: Precautions & Oral Care Tips */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#34d399', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <Shield size={16} /> Precautions &amp; Oral Care Tips
                 </div>
@@ -690,14 +690,14 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               </div>
 
               {/* Output B: Relevant Products */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#fbbf24', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <ShoppingBag size={16} /> Relevant Products
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   {ORAL_PRODUCTS.map((p) => (
                     <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.76rem', borderBottom: '1px dashed rgba(255,255,255,0.06)', paddingBottom: '0.25rem' }}>
-                      <span style={{ color: '#f8fafc' }}>{p.icon} {p.name}</span>
+                      <span style={{ color: '#1c1917' }}>{p.icon} {p.name}</span>
                       <strong style={{ color: '#fbbf24' }}>{p.price}</strong>
                     </div>
                   ))}
@@ -705,11 +705,11 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               </div>
 
               {/* Output C: Recommended Dentist */}
-              <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#34d399', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                   <Stethoscope size={16} /> Recommended Dentist
                 </div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1c1917' }}>
                   {ORAL_SPECIALIST.doctor_in_charge}
                 </div>
                 <div style={{ fontSize: '0.74rem', color: '#94a3b8', margin: '0.15rem 0 0.5rem' }}>
@@ -734,9 +734,9 @@ export default function HealthClinicHub({ user, setActiveTab }) {
       {/* ─── 4. EMERGENCY / RED FLAGS? EVALUATION BANNER ─── */}
       <div style={{
         background: hasAnyRedFlag
-          ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.9) 100%)'
-          : 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%)',
-        border: hasAnyRedFlag ? '2px solid rgba(239, 68, 68, 0.5)' : '1px solid rgba(255, 255, 255, 0.1)',
+          ? 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)'
+          : '#ffffff',
+        border: hasAnyRedFlag ? '2px solid #fca5a5' : '1px solid #f0e2d2',
         borderRadius: '20px',
         padding: '1.75rem 2rem',
         marginBottom: '2.5rem',
@@ -753,7 +753,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                   Emergency / Red Flags Evaluation?
                 </h3>
                 <span style={{
@@ -825,8 +825,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               onClick={() => toggleRedFlag(flag.key)}
               style={{
                 padding: '0.4rem 0.75rem', borderRadius: '8px',
-                background: redFlags[flag.key] ? 'rgba(239, 68, 68, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${redFlags[flag.key] ? '#ef4444' : 'rgba(255, 255, 255, 0.1)'}`,
+                background: redFlags[flag.key] ? '#fee2e2' : '#fcfaf7',
+                border: `1px solid ${redFlags[flag.key] ? '#ef4444' : '#ede0d2'}`,
                 color: redFlags[flag.key] ? '#fca5a5' : '#cbd5e1',
                 fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer'
               }}
@@ -873,8 +873,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                 onClick={() => setActiveTab('appointments')}
                 style={{
                   padding: '0.7rem 1.15rem', borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.1)', border: '1px solid rgba(255, 255, 255, 0.2)',
-                  color: '#ffffff', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer',
+                  background: '#ffffff', border: '1px solid #f0e2d2',
+                  color: '#1c1917', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', gap: '0.4rem'
                 }}
               >
@@ -891,7 +891,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
       {/* ─── 5. HEALTHCARE RECOMMENDATIONS SUITE ─── */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)',
         border: '1px solid rgba(56, 189, 248, 0.25)',
         borderRadius: '20px',
         padding: '2rem',
@@ -901,7 +901,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
           <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#38bdf8' }}>
             STEP 3: HEALTHCARE RECOMMENDATIONS
           </span>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0.2rem 0 0' }}>
+          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1c1917', margin: '0.2rem 0 0' }}>
             Downstream Clinical Care Actions
           </h2>
         </div>
@@ -910,8 +910,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
           
           {/* Action 1: Online Doctor Consultation */}
           <div style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#fcfaf7',
+            border: '1px solid #f0e2d2',
             borderRadius: '14px',
             padding: '1.25rem',
             display: 'flex',
@@ -922,7 +922,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ width: 38, height: 38, borderRadius: '10px', background: 'rgba(56, 189, 248, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                 <Video size={20} color="#38bdf8" />
               </div>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1c1917', margin: '0 0 0.35rem' }}>
                 Online Doctor Consultation
               </h4>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1rem' }}>
@@ -933,7 +933,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               onClick={() => { setSelectedSpecialist(selectedCategory === 'eye' ? EYE_SPECIALIST : ORAL_SPECIALIST); setIsBookingOpen(true); }}
               style={{
                 width: '100%', padding: '0.65rem', borderRadius: '8px',
-                background: '#38bdf8', color: '#0f172a', fontWeight: 800, fontSize: '0.82rem',
+                background: '#e97a26', color: '#ffffff', fontWeight: 800, fontSize: '0.82rem',
                 border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
               }}
             >
@@ -943,8 +943,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
           {/* Action 2: Book Doctor Appointment */}
           <div style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#fcfaf7',
+            border: '1px solid #f0e2d2',
             borderRadius: '14px',
             padding: '1.25rem',
             display: 'flex',
@@ -955,7 +955,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ width: 38, height: 38, borderRadius: '10px', background: 'rgba(52, 211, 153, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                 <Calendar size={20} color="#34d399" />
               </div>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1c1917', margin: '0 0 0.35rem' }}>
                 Book Doctor Appointment
               </h4>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1rem' }}>
@@ -966,7 +966,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               onClick={() => { setSelectedSpecialist(selectedCategory === 'eye' ? EYE_SPECIALIST : ORAL_SPECIALIST); setIsBookingOpen(true); }}
               style={{
                 width: '100%', padding: '0.65rem', borderRadius: '8px',
-                background: '#34d399', color: '#0f172a', fontWeight: 800, fontSize: '0.82rem',
+                background: '#34d399', color: '#ffffff', fontWeight: 800, fontSize: '0.82rem',
                 border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem'
               }}
             >
@@ -976,8 +976,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
           {/* Action 3: Find Nearby Clinic */}
           <div style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#fcfaf7',
+            border: '1px solid #f0e2d2',
             borderRadius: '14px',
             padding: '1.25rem',
             display: 'flex',
@@ -988,7 +988,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ width: 38, height: 38, borderRadius: '10px', background: 'rgba(251, 191, 36, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                 <MapPin size={20} color="#fbbf24" />
               </div>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1c1917', margin: '0 0 0.35rem' }}>
                 Find Nearby Clinic
               </h4>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1rem' }}>
@@ -1010,8 +1010,8 @@ export default function HealthClinicHub({ user, setActiveTab }) {
 
           {/* Action 4: Save Report & View Scan History */}
           <div style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#fcfaf7',
+            border: '1px solid #f0e2d2',
             borderRadius: '14px',
             padding: '1.25rem',
             display: 'flex',
@@ -1022,7 +1022,7 @@ export default function HealthClinicHub({ user, setActiveTab }) {
               <div style={{ width: 38, height: 38, borderRadius: '10px', background: 'rgba(168, 85, 247, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                 <FileText size={20} color="#a855f7" />
               </div>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#1c1917', margin: '0 0 0.35rem' }}>
                 Save Report &amp; History
               </h4>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: 1.5, margin: '0 0 1rem' }}>

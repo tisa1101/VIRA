@@ -41,7 +41,7 @@ export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDe
           onClick={() => handleScrollTo('hero')}
           style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
         >
-          <DrGlanceLogo size="md" variant="horizontal" glow={true} />
+          <DrGlanceLogo size="md" variant="horizontal" theme="dark" glow={true} />
         </div>
 
         {/* Desktop Navigation Links */}

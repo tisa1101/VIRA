@@ -1,27 +1,29 @@
 import React from 'react'
 
 /**
- * DrGlanceLogo — Ultra-precision Clinical Biometric Vector Logo
- * Features concentric biometric iris aperture blades, telemetry calibration ticks,
- * a medical cross core, and radiant teal-cyan gradient styling.
+ * DrGlanceLogo — Warm Botanical Clinical Biometric Brand Lockup
+ * Features a crafted burnt-tangerine maple/biometric leaf emblem paired with DR.GLANCE typography.
  */
 export default function DrGlanceLogo({
   size = 'md',
   variant = 'horizontal',
+  theme = 'warm',
   glow = true,
   className = '',
   style = {},
 }) {
   const sizeMap = {
-    sm: { mark: 26, title: '0.95rem', subtitle: '0.62rem', gap: '0.65rem' },
-    md: { mark: 36, title: '1.15rem', subtitle: '0.68rem', gap: '0.85rem' },
-    lg: { mark: 48, title: '1.45rem', subtitle: '0.74rem', gap: '1rem' },
-    xl: { mark: 64, title: '1.9rem', subtitle: '0.82rem', gap: '1.2rem' },
+    sm: { mark: 26, title: '0.95rem', subtitle: '0.58rem', gap: '0.55rem' },
+    md: { mark: 34, title: '1.1rem', subtitle: '0.62rem', gap: '0.7rem' },
+    lg: { mark: 44, title: '1.35rem', subtitle: '0.68rem', gap: '0.85rem' },
+    xl: { mark: 58, title: '1.75rem', subtitle: '0.78rem', gap: '1rem' },
   }
 
   const currentSize = typeof size === 'number'
-    ? { mark: size, title: `${size * 0.32}px`, subtitle: `${size * 0.18}px`, gap: '0.75rem' }
+    ? { mark: size, title: `${size * 0.32}px`, subtitle: `${size * 0.18}px`, gap: '0.7rem' }
     : (sizeMap[size] || sizeMap.md)
+
+  const isDark = theme === 'dark'
 
   const markSvg = (
     <div
@@ -33,7 +35,7 @@ export default function DrGlanceLogo({
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
-        filter: glow ? 'drop-shadow(0 0 10px rgba(56, 189, 248, 0.35))' : 'none',
+        filter: glow ? 'drop-shadow(0 4px 10px rgba(233, 122, 38, 0.25))' : 'none',
       }}
     >
       <svg
@@ -45,77 +47,28 @@ export default function DrGlanceLogo({
         style={{ display: 'block' }}
       >
         <defs>
-          <linearGradient id="dg-cyan-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38bdf8" />
-            <stop offset="50%" stopColor="#2dd4bf" />
-            <stop offset="100%" stopColor="#10b981" />
+          <linearGradient id="dg-autumn-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f59e0b" />
+            <stop offset="55%" stopColor="#e97a26" />
+            <stop offset="100%" stopColor="#c2410c" />
           </linearGradient>
-          <radialGradient id="dg-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.35" />
-            <stop offset="65%" stopColor="#10b981" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#090a0f" stopOpacity="0" />
-          </radialGradient>
         </defs>
 
-        {/* Ambient Glow */}
-        <circle cx="32" cy="32" r="30" fill="url(#dg-halo)" />
+        {/* Soft Peach Halo */}
+        <circle cx="32" cy="32" r="29" fill="#fde9d9" fillOpacity={isDark ? '0.12' : '0.85'} />
 
-        {/* Outer Telemetry Calibration Track */}
-        <circle
-          cx="32"
-          cy="32"
-          r="28"
-          stroke="url(#dg-cyan-grad)"
-          strokeWidth="1.25"
-          strokeOpacity="0.4"
-        />
-
-        {/* 4 Cardinal Calibration Notches */}
-        <line x1="32" y1="2" x2="32" y2="6" stroke="url(#dg-cyan-grad)" strokeWidth="1.75" strokeLinecap="round" />
-        <line x1="32" y1="58" x2="32" y2="62" stroke="url(#dg-cyan-grad)" strokeWidth="1.75" strokeLinecap="round" />
-        <line x1="2" y1="32" x2="6" y2="32" stroke="url(#dg-cyan-grad)" strokeWidth="1.75" strokeLinecap="round" />
-        <line x1="58" y1="32" x2="62" y2="32" stroke="url(#dg-cyan-grad)" strokeWidth="1.75" strokeLinecap="round" />
-
-        {/* Biometric Aperture Segmented Iris Orbit */}
-        <circle
-          cx="32"
-          cy="32"
-          r="21"
-          stroke="url(#dg-cyan-grad)"
-          strokeWidth="1.8"
-          strokeDasharray="9 4 2 4"
-          strokeLinecap="round"
-          strokeOpacity="0.9"
-        />
-
-        {/* Inner Laser Reticle Target */}
-        <circle
-          cx="32"
-          cy="32"
-          r="14"
-          stroke="#ffffff"
-          strokeWidth="1.2"
-          strokeOpacity="0.25"
-        />
-
-        {/* Crosshair Hairlines */}
+        {/* Stylized Autumn Maple Leaf Silhouette */}
         <path
-          d="M32 17 V47 M17 32 H47"
-          stroke="url(#dg-cyan-grad)"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          strokeOpacity="0.45"
+          d="M32 10 L36.5 22 L49 19 L43 29.5 L53 34 L41.5 39.5 L44 48 L33.5 44 V54 H30.5 V44 L20 48 L22.5 39.5 L11 34 L21 29.5 L15 19 L27.5 22 Z"
+          fill="url(#dg-autumn-leaf)"
         />
-
-        {/* Central Precision Medical Cross Core */}
+        {/* Crisp Botanical Vein / Medical Spark Core */}
         <path
-          d="M30 25 H34 V30 H39 V34 H34 V39 H30 V34 H25 V30 H30 Z"
-          fill="url(#dg-cyan-grad)"
+          d="M32 21 V42 M32 32 L40 26 M32 34 L24 27"
+          stroke="#fffaf5"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
-
-        {/* Focal Laser Pip */}
-        <circle cx="32" cy="32" r="2.2" fill="#ffffff" />
-        <circle cx="32" cy="32" r="0.9" fill="#090a0f" />
       </svg>
     </div>
   )
@@ -135,7 +88,7 @@ export default function DrGlanceLogo({
       className={`drglance-logo-lockup ${className}`}
       style={{
         display: 'inline-flex',
-        alignItems: isVertical ? 'center' : 'center',
+        alignItems: 'center',
         flexDirection: isVertical ? 'column' : 'row',
         gap: currentSize.gap,
         textAlign: isVertical ? 'center' : 'left',
@@ -148,26 +101,26 @@ export default function DrGlanceLogo({
           style={{
             fontSize: currentSize.title,
             fontWeight: 800,
-            letterSpacing: '0.22em',
-            color: '#ffffff',
+            letterSpacing: '0.06em',
+            color: isDark ? '#ffffff' : '#1c1917',
             textTransform: 'uppercase',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.35rem',
+            gap: '0.15rem',
           }}
         >
           <span>DR</span>
-          <span style={{ color: 'var(--oura-cyan, #38bdf8)', opacity: 0.9 }}>•</span>
+          <span style={{ color: '#e97a26' }}>.</span>
           <span>GLANCE</span>
         </div>
         <div
           style={{
             fontSize: currentSize.subtitle,
-            fontWeight: 600,
-            letterSpacing: '0.14em',
-            color: 'var(--text-3, #94a3b8)',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            color: isDark ? '#94a3b8' : '#78716c',
             textTransform: 'uppercase',
-            marginTop: '0.2rem',
+            marginTop: '0.15rem',
           }}
         >
           CLINICAL AI BIOMETRICS

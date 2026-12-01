@@ -26,9 +26,8 @@ export default function AdminPortal({ user, setActiveTab }) {
           maxWidth: '460px',
           padding: '2.5rem 2rem',
           borderRadius: '20px',
-          background: 'rgba(15, 23, 42, 0.85)',
-          border: '1px solid rgba(239, 68, 68, 0.35)',
-          boxShadow: '0 20px 50px rgba(0,0,0,0.6)'
+          background: '#ffffff', boxShadow: '0 14px 36px rgba(175, 115, 65, 0.08)',
+          border: '1px solid rgba(239, 68, 68, 0.35)'
         }}>
           <div style={{ width: 56, height: 56, borderRadius: '16px', background: 'rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
             <ShieldAlert size={28} color="#ef4444" />
@@ -45,9 +44,9 @@ export default function AdminPortal({ user, setActiveTab }) {
             style={{
               padding: '0.75rem 1.5rem',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #38bdf8, #0284c7)',
+              background: 'linear-gradient(135deg, #f28a35, #e97a26)',
               border: 'none',
-              color: '#0f172a',
+              color: '#ffffff',
               fontSize: '0.85rem',
               fontWeight: 800,
               cursor: 'pointer'
@@ -334,12 +333,11 @@ export default function AdminPortal({ user, setActiveTab }) {
 
       {/* ── Top Header Banner ── */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)', boxShadow: '0 12px 32px rgba(175, 115, 65, 0.07)',
         border: '1px solid rgba(56, 189, 248, 0.3)',
         borderRadius: '20px',
         padding: '1.75rem 2rem',
         marginBottom: '2rem',
-        boxShadow: '0 12px 36px rgba(0, 0, 0, 0.35)',
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
@@ -368,7 +366,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+          <h1 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#1c1917', margin: '0 0 0.35rem' }}>
             Patient Intelligence &amp; User Experience Registry
           </h1>
           <p style={{ fontSize: '0.86rem', color: '#94a3b8', margin: 0, maxWidth: '640px' }}>
@@ -384,9 +382,9 @@ export default function AdminPortal({ user, setActiveTab }) {
             style={{
               padding: '0.6rem 1rem',
               borderRadius: '10px',
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              color: '#f8fafc',
+              background: '#fff3e8',
+              border: '1px solid #f7dec4',
+              color: '#c25e14',
               fontSize: '0.82rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -403,9 +401,9 @@ export default function AdminPortal({ user, setActiveTab }) {
             style={{
               padding: '0.6rem 1.1rem',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+              background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
               border: 'none',
-              color: '#0f172a',
+              color: '#ffffff',
               fontSize: '0.82rem',
               fontWeight: 800,
               cursor: 'pointer',
@@ -448,8 +446,8 @@ export default function AdminPortal({ user, setActiveTab }) {
         marginBottom: '2rem',
       }}>
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '16px',
           padding: '1.25rem',
         }}>
@@ -457,7 +455,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Total Patients / Users</span>
             <Users size={18} />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1c1917' }}>
             {users.length || stats.total_users || 1}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
@@ -466,8 +464,8 @@ export default function AdminPortal({ user, setActiveTab }) {
         </div>
 
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '16px',
           padding: '1.25rem',
         }}>
@@ -475,7 +473,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>AI Diagnostic Scans</span>
             <Sparkles size={18} />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1c1917' }}>
             {stats.total_scans || (users.reduce((acc, u) => acc + (u.total_scans || 0), 0) || 23)}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
@@ -484,8 +482,8 @@ export default function AdminPortal({ user, setActiveTab }) {
         </div>
 
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '16px',
           padding: '1.25rem',
         }}>
@@ -493,7 +491,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Vision &amp; Acuity Tests</span>
             <Eye size={18} />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1c1917' }}>
             {stats.total_vision_tests || (users.reduce((acc, u) => acc + (u.total_vision_tests || 0), 0) || 14)}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
@@ -502,8 +500,8 @@ export default function AdminPortal({ user, setActiveTab }) {
         </div>
 
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '16px',
           padding: '1.25rem',
         }}>
@@ -511,7 +509,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Satisfaction Rating</span>
             <Star size={18} />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1c1917' }}>
             {stats.average_rating || 4.9} <span style={{ fontSize: '1rem', color: '#fbbf24' }}>★</span>
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
@@ -520,8 +518,8 @@ export default function AdminPortal({ user, setActiveTab }) {
         </div>
 
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '16px',
           padding: '1.25rem',
         }}>
@@ -529,7 +527,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Email Dispatches</span>
             <Mail size={18} />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#f8fafc' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#1c1917' }}>
             {stats.total_notifications || emailLogs.length || 0}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.2rem' }}>
@@ -546,7 +544,7 @@ export default function AdminPortal({ user, setActiveTab }) {
         flexWrap: 'wrap',
         gap: '1rem',
         marginBottom: '1.5rem',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        borderBottom: '1px solid #f0e2d2',
         paddingBottom: '0.85rem',
       }}>
         <div style={{ display: 'flex', gap: '0.65rem' }}>
@@ -556,8 +554,8 @@ export default function AdminPortal({ user, setActiveTab }) {
               padding: '0.6rem 1.25rem',
               borderRadius: '10px',
               background: activeSubTab === 'users' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
-              border: activeSubTab === 'users' ? '1px solid #38bdf8' : '1px solid transparent',
-              color: activeSubTab === 'users' ? '#ffffff' : '#94a3b8',
+              border: activeSubTab === 'users' ? '1px solid #e97a26' : '1px solid transparent',
+              color: activeSubTab === 'users' ? '#c25e14' : '#78716c',
               fontWeight: activeSubTab === 'users' ? 800 : 500,
               fontSize: '0.86rem',
               cursor: 'pointer',
@@ -575,8 +573,8 @@ export default function AdminPortal({ user, setActiveTab }) {
               padding: '0.6rem 1.25rem',
               borderRadius: '10px',
               background: activeSubTab === 'feedbacks' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
-              border: activeSubTab === 'feedbacks' ? '1px solid #38bdf8' : '1px solid transparent',
-              color: activeSubTab === 'feedbacks' ? '#ffffff' : '#94a3b8',
+              border: activeSubTab === 'feedbacks' ? '1px solid #e97a26' : '1px solid transparent',
+              color: activeSubTab === 'feedbacks' ? '#c25e14' : '#78716c',
               fontWeight: activeSubTab === 'feedbacks' ? 800 : 500,
               fontSize: '0.86rem',
               cursor: 'pointer',
@@ -594,8 +592,8 @@ export default function AdminPortal({ user, setActiveTab }) {
               padding: '0.6rem 1.25rem',
               borderRadius: '10px',
               background: activeSubTab === 'notifications' ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
-              border: activeSubTab === 'notifications' ? '1px solid #38bdf8' : '1px solid transparent',
-              color: activeSubTab === 'notifications' ? '#ffffff' : '#94a3b8',
+              border: activeSubTab === 'notifications' ? '1px solid #e97a26' : '1px solid transparent',
+              color: activeSubTab === 'notifications' ? '#c25e14' : '#78716c',
               fontWeight: activeSubTab === 'notifications' ? 800 : 500,
               fontSize: '0.86rem',
               cursor: 'pointer',
@@ -614,7 +612,7 @@ export default function AdminPortal({ user, setActiveTab }) {
               borderRadius: '10px',
               background: activeSubTab === 'submit-feedback' ? 'rgba(52, 211, 153, 0.18)' : 'transparent',
               border: activeSubTab === 'submit-feedback' ? '1px solid #34d399' : '1px solid transparent',
-              color: activeSubTab === 'submit-feedback' ? '#ffffff' : '#94a3b8',
+              color: activeSubTab === 'submit-feedback' ? '#c25e14' : '#78716c',
               fontWeight: activeSubTab === 'submit-feedback' ? 800 : 500,
               fontSize: '0.86rem',
               cursor: 'pointer',
@@ -640,9 +638,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                 width: '100%',
                 padding: '0.55rem 0.85rem 0.55rem 2.4rem',
                 borderRadius: '10px',
-                background: 'rgba(15, 23, 42, 0.8)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#ffffff',
+                background: '#fcfaf7',
+                border: '1px solid #ede0d2',
+                color: '#1c1917',
                 fontSize: '0.82rem',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -655,14 +653,14 @@ export default function AdminPortal({ user, setActiveTab }) {
       {/* ═══════════════ TAB 1: ALL REGISTERED USERS ═══════════════ */}
       {activeSubTab === 'users' && (
         <div style={{
-          background: 'rgba(15, 23, 42, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+          border: '1px solid #f0e2d2',
           borderRadius: '18px',
           overflow: 'hidden',
         }}>
-          <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #f2e7dc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                 Verified User &amp; Patient Registry
               </h3>
               <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
@@ -702,7 +700,7 @@ export default function AdminPortal({ user, setActiveTab }) {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
               <thead>
-                <tr style={{ background: 'rgba(30, 41, 59, 0.6)', color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <tr style={{ background: '#fdf8f3', color: '#78716c', borderBottom: '1px solid #f0e2d2' }}>
                   <th style={{ padding: '0.85rem 1.25rem' }}>Registered Name &amp; Email</th>
                   <th style={{ padding: '0.85rem 1rem' }}>Phone Number</th>
                   <th style={{ padding: '0.85rem 1rem' }}>Role</th>
@@ -716,7 +714,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                   <tr
                     key={u.id || idx}
                     style={{
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
+                      borderBottom: '1px solid #f5ece2',
                       transition: 'background 0.15s ease',
                     }}
                   >
@@ -738,7 +736,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                           {u.name ? u.name[0].toUpperCase() : 'U'}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 700, color: '#f8fafc' }}>{u.name || 'Anonymous User'}</div>
+                          <div style={{ fontWeight: 700, color: '#1c1917' }}>{u.name || 'Anonymous User'}</div>
                           <div style={{ fontSize: '0.76rem', color: '#94a3b8' }}>{u.email}</div>
                         </div>
                       </div>
@@ -794,8 +792,8 @@ export default function AdminPortal({ user, setActiveTab }) {
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          background: '#fcfaf7',
+                          border: '1px solid #ede0d2',
                           color: '#38bdf8',
                           fontSize: '0.76rem',
                           fontWeight: 700,
@@ -843,9 +841,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                   borderRadius: '999px',
                   fontSize: '0.8rem',
                   fontWeight: selectedCategory === cat.id ? 700 : 500,
-                  background: selectedCategory === cat.id ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.04)',
-                  border: selectedCategory === cat.id ? '1px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.08)',
-                  color: selectedCategory === cat.id ? '#ffffff' : '#94a3b8',
+                  background: selectedCategory === cat.id ? '#fff3e8' : '#ffffff',
+                  border: selectedCategory === cat.id ? '1px solid #e97a26' : '1px solid #f0e2d2',
+                  color: selectedCategory === cat.id ? '#c25e14' : '#57534e',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -861,14 +859,13 @@ export default function AdminPortal({ user, setActiveTab }) {
               <div
                 key={fb.id}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.75)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+                  border: '1px solid #f0e2d2',
                   borderRadius: '16px',
                   padding: '1.5rem',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25)',
+                  justifyContent: 'space-between'
                 }}
               >
                 <div>
@@ -883,14 +880,14 @@ export default function AdminPortal({ user, setActiveTab }) {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#0f172a',
+                        color: '#ffffff',
                         fontWeight: 800,
                         fontSize: '0.85rem',
                       }}>
                         {fb.user_name ? fb.user_name[0].toUpperCase() : 'P'}
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#f8fafc' }}>{fb.user_name}</div>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1c1917' }}>{fb.user_name}</div>
                         <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>{fb.user_email}</div>
                       </div>
                     </div>
@@ -924,7 +921,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                       fontSize: '0.72rem',
                       padding: '0.2rem 0.55rem',
                       borderRadius: '6px',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: '#fcfaf7',
                       color: '#cbd5e1',
                     }}>
                       {fb.category}
@@ -953,7 +950,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingTop: '0.85rem',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                  borderTop: '1px solid #f2e7dc',
                   fontSize: '0.75rem',
                 }}>
                   <span style={{ color: '#64748b' }}>{fb.created_at}</span>
@@ -996,7 +993,7 @@ export default function AdminPortal({ user, setActiveTab }) {
         <div>
           {/* Top Control Bar: Batch Trigger & Custom Send */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
             border: '1px solid rgba(56, 189, 248, 0.25)',
             borderRadius: '16px',
             padding: '1.5rem',
@@ -1011,7 +1008,7 @@ export default function AdminPortal({ user, setActiveTab }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.86rem', marginBottom: '0.25rem' }}>
                 <Mail size={16} /> Automated Daily Patient Health Digest Engine
               </div>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.25rem' }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.25rem' }}>
                 Batch Dispatch &amp; Patient Email Scheduler
               </h3>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0, maxWidth: '580px' }}>
@@ -1025,9 +1022,9 @@ export default function AdminPortal({ user, setActiveTab }) {
               style={{
                 padding: '0.75rem 1.4rem',
                 borderRadius: '10px',
-                background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+                background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
                 border: 'none',
-                color: '#0f172a',
+                color: '#ffffff',
                 fontSize: '0.84rem',
                 fontWeight: 800,
                 cursor: runningBatch ? 'not-allowed' : 'pointer',
@@ -1044,8 +1041,8 @@ export default function AdminPortal({ user, setActiveTab }) {
 
           {/* Quick Targeted Send Box */}
           <form onSubmit={handleSendCustomEmail} style={{
-            background: 'rgba(30, 41, 59, 0.5)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#fdf8f3',
+            border: '1px solid #f0e2d2',
             borderRadius: '14px',
             padding: '1.25rem',
             marginBottom: '1.5rem',
@@ -1054,7 +1051,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             alignItems: 'center',
             gap: '0.75rem'
           }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc', minWidth: '180px' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1c1917', minWidth: '180px' }}>
               🎯 Targeted Checkup Email:
             </span>
             <input
@@ -1062,7 +1059,7 @@ export default function AdminPortal({ user, setActiveTab }) {
               placeholder="Patient Name (Optional)"
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
-              style={{ flex: '1 1 180px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.8)', border: '1px solid rgba(255, 255, 255, 0.12)', color: '#ffffff', fontSize: '0.82rem' }}
+              style={{ flex: '1 1 180px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: '#fcfaf7', border: '1px solid #ede0d2', color: '#ffffff', fontSize: '0.82rem' }}
             />
             <input
               type="email"
@@ -1070,7 +1067,7 @@ export default function AdminPortal({ user, setActiveTab }) {
               placeholder="patient@gmail.com"
               value={customEmail}
               onChange={(e) => setCustomEmail(e.target.value)}
-              style={{ flex: '1 1 240px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.8)', border: '1px solid rgba(255, 255, 255, 0.12)', color: '#ffffff', fontSize: '0.82rem' }}
+              style={{ flex: '1 1 240px', padding: '0.6rem 0.85rem', borderRadius: '8px', background: '#fcfaf7', border: '1px solid #ede0d2', color: '#ffffff', fontSize: '0.82rem' }}
             />
             <button
               type="submit"
@@ -1079,7 +1076,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                 borderRadius: '8px',
                 background: '#34d399',
                 border: 'none',
-                color: '#0f172a',
+                color: '#ffffff',
                 fontSize: '0.82rem',
                 fontWeight: 800,
                 cursor: 'pointer'
@@ -1091,14 +1088,14 @@ export default function AdminPortal({ user, setActiveTab }) {
 
           {/* Live Table of Email Logs */}
           <div style={{
-            background: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
+            border: '1px solid #f0e2d2',
             borderRadius: '18px',
             overflow: 'hidden'
           }}>
-            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #f2e7dc', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                   Email Dispatch Audit Registry
                 </h3>
                 <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
@@ -1113,7 +1110,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(30, 41, 59, 0.6)', color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <tr style={{ background: '#fdf8f3', color: '#78716c', borderBottom: '1px solid #f0e2d2' }}>
                     <th style={{ padding: '0.85rem 1.25rem' }}>Recipient</th>
                     <th style={{ padding: '0.85rem 1rem' }}>Notification Type</th>
                     <th style={{ padding: '0.85rem 1rem' }}>Subject Line</th>
@@ -1127,7 +1124,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                     emailLogs.map((log, idx) => (
                       <tr key={log.id || idx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.04)' }}>
                         <td style={{ padding: '1rem 1.25rem' }}>
-                          <div style={{ fontWeight: 700, color: '#f8fafc' }}>{log.recipient_name || 'Patient'}</div>
+                          <div style={{ fontWeight: 700, color: '#1c1917' }}>{log.recipient_name || 'Patient'}</div>
                           <div style={{ fontSize: '0.76rem', color: '#38bdf8' }}>{log.recipient_email}</div>
                         </td>
                         <td style={{ padding: '1rem 1rem' }}>
@@ -1175,18 +1172,17 @@ export default function AdminPortal({ user, setActiveTab }) {
         <div style={{
           maxWidth: '680px',
           margin: '0 auto',
-          background: 'rgba(15, 23, 42, 0.75)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           border: '1px solid rgba(52, 211, 153, 0.3)',
           borderRadius: '20px',
-          padding: '2rem',
-          boxShadow: '0 12px 36px rgba(0, 0, 0, 0.3)',
+          padding: '2rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
             <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'rgba(52, 211, 153, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <MessageSquare size={20} color="#34d399" />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                 Record Patient Experience &amp; Clinical Feedback
               </h2>
               <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0.2rem 0 0' }}>
@@ -1211,9 +1207,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '10px',
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
+                    background: '#fcfaf7',
+                    border: '1px solid #ede0d2',
+                    color: '#1c1917',
                     fontSize: '0.84rem',
                     boxSizing: 'border-box',
                   }}
@@ -1233,9 +1229,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '10px',
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
+                    background: '#fcfaf7',
+                    border: '1px solid #ede0d2',
+                    color: '#1c1917',
                     fontSize: '0.84rem',
                     boxSizing: 'border-box',
                   }}
@@ -1256,9 +1252,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '10px',
-                    background: '#0f172a',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
+                    background: '#fcfaf7',
+                    border: '1px solid #ede0d2',
+                    color: '#1c1917',
                     fontSize: '0.84rem',
                     boxSizing: 'border-box',
                   }}
@@ -1283,9 +1279,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '10px',
-                    background: '#0f172a',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
+                    background: '#fcfaf7',
+                    border: '1px solid #ede0d2',
+                    color: '#1c1917',
                     fontSize: '0.84rem',
                     boxSizing: 'border-box',
                   }}
@@ -1343,9 +1339,9 @@ export default function AdminPortal({ user, setActiveTab }) {
                   width: '100%',
                   padding: '0.85rem',
                   borderRadius: '12px',
-                  background: 'rgba(15, 23, 42, 0.8)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
+                  background: '#fcfaf7',
+                  border: '1px solid #ede0d2',
+                  color: '#1c1917',
                   fontSize: '0.86rem',
                   lineHeight: 1.5,
                   boxSizing: 'border-box',
@@ -1364,7 +1360,7 @@ export default function AdminPortal({ user, setActiveTab }) {
                 borderRadius: '12px',
                 background: 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
                 border: 'none',
-                color: '#0f172a',
+                color: '#ffffff',
                 fontWeight: 800,
                 fontSize: '0.9rem',
                 cursor: submitting ? 'not-allowed' : 'pointer',
@@ -1408,11 +1404,11 @@ export default function AdminPortal({ user, setActiveTab }) {
               maxWidth: '720px',
               maxHeight: '85vh',
               overflowY: 'auto',
-              background: '#0f172a',
+              background: '#ffffff',
               border: '1px solid rgba(56, 189, 248, 0.35)',
               borderRadius: '20px',
               padding: '1.75rem',
-              color: '#f8fafc',
+              color: '#1c1917',
               boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75)',
             }}
           >
@@ -1433,14 +1429,14 @@ export default function AdminPortal({ user, setActiveTab }) {
               <button
                 type="button"
                 onClick={() => setAuditModal(prev => ({ ...prev, open: false }))}
-                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', color: '#cbd5e1', padding: '0.4rem 0.75rem', cursor: 'pointer', fontWeight: 700 }}
+                style={{ background: '#fcfaf7', border: '1px solid #ede0d2', borderRadius: '8px', color: '#57534e', padding: '0.4rem 0.75rem', cursor: 'pointer', fontWeight: 700 }}
               >
                 Close ✕
               </button>
             </div>
 
             {auditModal.loading ? (
-              <div style={{ padding: '2.5rem', textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ padding: '2.5rem', textAlign: 'center', color: '#78716c' }}>
                 <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 0.75rem' }} />
                 <div>Loading clinical scans &amp; vision tests...</div>
               </div>
@@ -1448,22 +1444,22 @@ export default function AdminPortal({ user, setActiveTab }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 {/* AI Diagnostic Scans */}
                 <div>
-                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#34d399', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#15803d', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <Sparkles size={15} /> AI Diagnostic Scans ({auditModal.scans.length})
                   </h4>
                   {auditModal.scans.length === 0 ? (
-                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.8rem' }}>
+                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: '#fdf8f3', color: '#78716c', fontSize: '0.8rem' }}>
                       No AI scans recorded yet for this user.
                     </div>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                       {auditModal.scans.map(s => (
-                        <div key={s.id} style={{ padding: '0.75rem 1rem', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                        <div key={s.id} style={{ padding: '0.75rem 1rem', borderRadius: '12px', background: '#fcfaf7', border: '1px solid #f0e2d2', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#ffffff' }}>{s.detected_condition}</div>
-                            <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Type: {s.scan_type?.toUpperCase()} &bull; {s.timestamp}</div>
+                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#1c1917' }}>{s.detected_condition}</div>
+                            <div style={{ fontSize: '0.74rem', color: '#78716c' }}>Type: {s.scan_type?.toUpperCase()} &bull; {s.timestamp}</div>
                           </div>
-                          <span style={{ padding: '0.2rem 0.6rem', borderRadius: '999px', background: 'rgba(52,211,153,0.15)', color: '#34d399', fontSize: '0.75rem', fontWeight: 800 }}>
+                          <span style={{ padding: '0.2rem 0.6rem', borderRadius: '999px', background: '#dcfce7', color: '#15803d', fontSize: '0.75rem', fontWeight: 800 }}>
                             {s.confidence}% Conf.
                           </span>
                         </div>
@@ -1474,22 +1470,22 @@ export default function AdminPortal({ user, setActiveTab }) {
 
                 {/* Vision Testing Suite */}
                 <div>
-                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#c084fc', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#7c3aed', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <Eye size={15} /> Vision Testing Suite ({auditModal.vision_tests.length})
                   </h4>
                   {auditModal.vision_tests.length === 0 ? (
-                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.8rem' }}>
+                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: '#fdf8f3', color: '#78716c', fontSize: '0.8rem' }}>
                       No vision tests recorded yet for this user.
                     </div>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                       {auditModal.vision_tests.map(t => (
-                        <div key={t.id} style={{ padding: '0.75rem 1rem', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                        <div key={t.id} style={{ padding: '0.75rem 1rem', borderRadius: '12px', background: '#fcfaf7', border: '1px solid #f0e2d2' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem' }}>
-                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#ffffff' }}>{t.test_title}</div>
-                            <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>{t.timestamp}</span>
+                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#1c1917' }}>{t.test_title}</div>
+                            <span style={{ fontSize: '0.72rem', color: '#78716c' }}>{t.timestamp}</span>
                           </div>
-                          <div style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>{t.summary_result}</div>
+                          <div style={{ fontSize: '0.78rem', color: '#57534e' }}>{t.summary_result}</div>
                         </div>
                       ))}
                     </div>

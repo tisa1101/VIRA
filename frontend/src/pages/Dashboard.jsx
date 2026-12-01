@@ -53,19 +53,19 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
         {/* Distant Mountain Peak */}
         <polygon
           points="0,480 320,160 480,260 600,90 740,240 980,120 1200,480"
-          fill="#0c233c"
-          opacity="0.6"
+          fill="#fcead7"
+          opacity="0.7"
         />
         {/* Midground Ridge */}
         <polygon
           points="0,480 180,290 380,340 600,190 820,310 1040,230 1200,480"
-          fill="#07192b"
+          fill="#f7d5b5"
           opacity="0.85"
         />
         {/* Foreground Ridge */}
         <polygon
           points="0,480 260,360 460,410 600,320 780,390 1000,330 1200,480"
-          fill="#090a0f"
+          fill="#f2bd8e"
         />
       </svg>
 
@@ -80,13 +80,13 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
             <path
               d="M 20 125 A 90 90 0 0 1 230 125"
               fill="none"
-              stroke="rgba(255, 255, 255, 0.12)"
+              stroke="rgba(233, 122, 38, 0.16)"
               strokeWidth="9"
               strokeLinecap="round"
             />
             {/* Milestone Tick Label (100) */}
-            <text x="234" y="129" fill="rgba(255,255,255,0.4)" fontSize="9" fontFamily="inherit">100</text>
-            <circle cx="230" cy="125" r="3.5" fill="rgba(255,255,255,0.6)" />
+            <text x="234" y="129" fill="rgba(120, 113, 108, 0.75)" fontSize="9" fontFamily="inherit">100</text>
+            <circle cx="230" cy="125" r="3.5" fill="rgba(233, 122, 38, 0.55)" />
 
             {/* Glowing Active Arc */}
             <path
@@ -102,7 +102,9 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
 
             <defs>
               <linearGradient id="alpineDawnGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="0%" stopColor="#f59e0b" />
+                <stop offset="55%" stopColor="#e97a26" />
+                <stop offset="100%" stopColor="#d95f18" />
                 <stop offset="55%" stopColor="#7dd3fc" />
                 <stop offset="85%" stopColor="#38bdf8" />
                 <stop offset="100%" stopColor="#f59e0b" />
@@ -114,7 +116,7 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
           <div className="oura-arc-center-content">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: 2 }}>
               <CrownIcon size={14} className="text-amber-400" />
-              <span className="oura-arc-sublabel" style={{ margin: 0, color: 'rgba(255,255,255,0.7)' }}>READINESS</span>
+              <span className="oura-arc-sublabel" style={{ margin: 0, color: '#a86534' }}>READINESS</span>
             </div>
             <div className="oura-arc-number" style={{ fontSize: '3.2rem', textShadow: '0 0 25px rgba(56, 189, 248, 0.3)' }}>
               {animatedScore}
@@ -128,7 +130,7 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
         </h1>
 
         <p style={{
-          color: 'rgba(255, 255, 255, 0.8)',
+          color: '#57534e',
           fontSize: '0.98rem',
           lineHeight: 1.55,
           maxWidth: 480,
@@ -144,8 +146,8 @@ function MountainDawnHero({ score = 88, setActiveTab, user }) {
             className="oura-btn"
             onClick={() => setActiveTab && setActiveTab('health-hub')}
             style={{
-              background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
-              color: '#0f172a', fontWeight: 800, boxShadow: '0 4px 20px rgba(56, 189, 248, 0.4)'
+              background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+              color: '#ffffff', fontWeight: 700, boxShadow: '0 8px 20px rgba(233, 122, 38, 0.28)'
             }}
           >
             🏥 Open Health Clinic Hub
@@ -185,7 +187,7 @@ function BentoVitalsMatrix({ setActiveTab }) {
       {/* ── Group 1: Readiness ── */}
       <div style={{ marginBottom: '1.75rem' }}>
         <h3 className="bento-section-header">
-          <Sparkles size={17} color="var(--oura-cyan)" /> Readiness
+          <Sparkles size={17} color="#e97a26" /> Readiness
         </h3>
 
         <div className="bento-grid-2x2">
@@ -200,7 +202,7 @@ function BentoVitalsMatrix({ setActiveTab }) {
             </div>
 
             <div style={{ margin: '1rem 0 0.5rem' }}>
-              <div style={{ fontSize: '0.85rem', color: 'var(--oura-cyan)', fontWeight: 600, marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '0.85rem', color: '#e97a26', fontWeight: 600, marginBottom: '0.2rem' }}>
                 Optimal
               </div>
               <div className="bento-card-val" style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
@@ -239,7 +241,7 @@ function BentoVitalsMatrix({ setActiveTab }) {
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
-                <circle cx="100" cy="15" r="4" fill="var(--oura-cyan)" className="beacon-ring" />
+                <circle cx="100" cy="15" r="4" fill="#e97a26" className="beacon-ring" />
                 <defs>
                   <linearGradient id="crescentRadarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="transparent" />
@@ -307,12 +309,12 @@ function BentoVitalsMatrix({ setActiveTab }) {
             <div className="alignment-track-wrap">
               <svg width="100%" height="32" viewBox="0 0 200 32" style={{ overflow: 'visible' }}>
                 {/* Upper curve */}
-                <path d="M 10 24 Q 100 8 190 24" fill="none" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="2" />
+                <path d="M 10 24 Q 100 8 190 24" fill="none" stroke="rgba(233, 122, 38, 0.22)" strokeWidth="2" />
                 {/* Lower glow curve */}
                 <path d="M 20 28 Q 100 12 180 28" fill="none" stroke="rgba(56, 189, 248, 0.3)" strokeWidth="2" />
                 {/* Alignment Indicator Bead */}
-                <circle cx="100" cy="16" r="4.5" fill="#ffffff" stroke="#090a0f" strokeWidth="1.5" />
-                <circle cx="112" cy="18" r="3.5" fill="var(--oura-cyan)" />
+                <circle cx="100" cy="16" r="4.5" fill="#1c1917" stroke="#ffffff" strokeWidth="1.5" />
+                <circle cx="112" cy="18" r="3.5" fill="#e97a26" />
               </svg>
             </div>
 
@@ -382,17 +384,17 @@ function GenerativeWaveformCard({ setActiveTab }) {
 
           {/* Floating Metric Marker Nodes */}
           <g transform="translate(140, 52)">
-            <circle cx="0" cy="0" r="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
+            <circle cx="0" cy="0" r="14" fill="rgba(233, 122, 38, 0.10)" stroke="rgba(233, 122, 38, 0.35)" />
             <text x="0" y="4" textAnchor="middle" fill="#fff" fontSize="11">💧</text>
           </g>
 
           <g transform="translate(320, 68)">
-            <circle cx="0" cy="0" r="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
+            <circle cx="0" cy="0" r="14" fill="rgba(233, 122, 38, 0.10)" stroke="rgba(233, 122, 38, 0.35)" />
             <text x="0" y="4" textAnchor="middle" fill="#fff" fontSize="11">🌙</text>
           </g>
 
           <g transform="translate(420, 92)">
-            <circle cx="0" cy="0" r="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
+            <circle cx="0" cy="0" r="14" fill="rgba(233, 122, 38, 0.10)" stroke="rgba(233, 122, 38, 0.35)" />
             <text x="0" y="4" textAnchor="middle" fill="#fff" fontSize="11">👁️</text>
           </g>
         </svg>
@@ -411,9 +413,9 @@ function GenerativeWaveformCard({ setActiveTab }) {
       <button
         className="oura-btn"
         style={{
-          background: 'rgba(255, 255, 255, 0.08)',
-          color: '#ffffff',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
+          background: '#fff3e8',
+          color: '#c25e14',
+          border: '1px solid #f7dec4',
           boxShadow: 'none',
           gap: '0.5rem'
         }}
@@ -423,7 +425,7 @@ function GenerativeWaveformCard({ setActiveTab }) {
           if (chatBtn) chatBtn.click()
         }}
       >
-        <Sparkles size={15} color="var(--oura-cyan)" /> Dive in with Clinical Advisor
+        <Sparkles size={15} color="#e97a26" /> Dive in with Clinical Advisor
       </button>
     </div>
   )
@@ -456,7 +458,7 @@ export default function Dashboard({ user, setActiveTab }) {
 
       {/* ── Guided Architecture Flow Banner (Matching Clinic Blueprint) ── */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)',
         border: '1px solid rgba(56, 189, 248, 0.25)',
         borderRadius: '18px',
         padding: '1.25rem 1.75rem',
@@ -498,18 +500,18 @@ export default function Dashboard({ user, setActiveTab }) {
         <button
           onClick={() => setActiveTab && setActiveTab('health-hub')}
           style={{
-            padding: '0.65rem 1.35rem',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
-            color: '#0f172a',
-            fontWeight: 800,
-            fontSize: '0.84rem',
+            padding: '0.68rem 1.45rem',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+            color: '#ffffff',
+            fontWeight: 700,
+            fontSize: '0.86rem',
             border: 'none',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             gap: '0.45rem',
-            boxShadow: '0 4px 16px rgba(56, 189, 248, 0.35)'
+            boxShadow: '0 8px 22px rgba(233, 122, 38, 0.28)'
           }}
         >
           <span>Launch Health Hub</span>
@@ -549,12 +551,12 @@ export default function Dashboard({ user, setActiveTab }) {
               ]).map((item, idx) => (
                 <div key={idx} style={{
                   padding: '0.85rem 1rem', borderRadius: '14px',
-                  background: 'var(--card-inner)', border: '1px solid rgba(255,255,255,0.05)',
+                  background: 'var(--card-inner)', border: '1px solid #f0e4d7',
                   display: 'flex', alignItems: 'center', gap: '0.75rem',
                 }}>
                   <span style={{ fontSize: '1.25rem' }}>{idx === 0 ? '🐟' : '🫐'}</span>
                   <div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#ffffff' }}>{item.food}</div>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1c1917' }}>{item.food}</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-2)' }}>{item.benefit}</div>
                   </div>
                 </div>

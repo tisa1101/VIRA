@@ -37,7 +37,7 @@ function renderFormattedText(text) {
   const cleaned = text.replace(/^###\s*/gm, '')
   return cleaned.split(/(\*\*.*?\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**')
-      ? <strong key={i} style={{ color: '#fff' }}>{part.slice(2, -2)}</strong>
+      ? <strong key={i} style={{ color: '#1c1917' }}>{part.slice(2, -2)}</strong>
       : part
   )
 }
@@ -205,18 +205,18 @@ function OralTypeModal({ isOpen, onClose, onSaveType, initialAnswers }) {
       <div
         className="modal-content animate-fade-in"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '580px', background: '#0b0e14', border: '1px solid rgba(56, 189, 248, 0.25)', padding: '1.75rem' }}
+        style={{ maxWidth: '580px', background: '#ffffff', border: '1px solid #f0e2d2', padding: '1.75rem', borderRadius: '24px' }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #f2e7dc', paddingBottom: '0.85rem' }}>
           <div>
-            <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--oura-cyan)', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#e97a26', fontWeight: 700 }}>
               PRE-SCAN CLINICAL TRIAGE
             </span>
-            <h2 style={{ fontSize: '1.3rem', color: '#fff', margin: '0.2rem 0 0', fontWeight: 600 }}>
+            <h2 style={{ fontSize: '1.3rem', color: '#1c1917', margin: '0.2rem 0 0', fontWeight: 700 }}>
               Know Your Oral &amp; Ocular Type
             </h2>
           </div>
-          <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }} aria-label="Close modal">
+          <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#78716c', cursor: 'pointer' }} aria-label="Close modal">
             <X size={20} />
           </button>
         </div>
@@ -230,10 +230,10 @@ function OralTypeModal({ isOpen, onClose, onSaveType, initialAnswers }) {
               style={{
                 flex: 1, height: '6px', borderRadius: '3px', cursor: 'pointer',
                 background: idx === activeStep
-                  ? 'var(--oura-cyan)'
+                  ? '#e97a26'
                   : answers[q.id] !== undefined
-                    ? '#34d399'
-                    : 'rgba(255, 255, 255, 0.12)',
+                    ? '#16a34a'
+                    : '#f2e7dc',
                 transition: 'all 0.25s ease'
               }}
             />
@@ -245,7 +245,7 @@ function OralTypeModal({ isOpen, onClose, onSaveType, initialAnswers }) {
           <div style={{ fontSize: '0.75rem', color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
             Question {activeStep + 1} of {ORAL_OCULAR_QUESTIONS.length}
           </div>
-          <h3 style={{ fontSize: '1.05rem', color: '#fff', marginBottom: '0.35rem', lineHeight: 1.4 }}>
+          <h3 style={{ fontSize: '1.05rem', color: '#1c1917', marginBottom: '0.35rem', lineHeight: 1.4 }}>
             {currentQ.question}
           </h3>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-2)', margin: 0 }}>
@@ -263,9 +263,9 @@ function OralTypeModal({ isOpen, onClose, onSaveType, initialAnswers }) {
                 onClick={() => handleSelect(opt.score)}
                 style={{
                   padding: '0.9rem 1.1rem', borderRadius: '12px', textAlign: 'left',
-                  background: isSelected ? 'rgba(56, 189, 248, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                  border: isSelected ? '1.5px solid var(--oura-cyan)' : '1px solid rgba(255, 255, 255, 0.08)',
-                  color: isSelected ? '#ffffff' : 'var(--text-1)',
+                  background: isSelected ? '#fff3e8' : '#fcfaf7',
+                  border: isSelected ? '1.5px solid #e97a26' : '1px solid #efe4d9',
+                  color: '#1c1917',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   transition: 'all 0.18s ease'
                 }}
@@ -292,7 +292,7 @@ function OralTypeModal({ isOpen, onClose, onSaveType, initialAnswers }) {
                 {computedArchetype.badge}
               </span>
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#fff', marginBottom: '0.25rem' }}>
+            <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#1c1917', marginBottom: '0.25rem' }}>
               {computedArchetype.type}
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-2)', lineHeight: 1.45 }}>
@@ -389,16 +389,16 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
   return (
     <div style={{
       padding: '1.5rem', borderRadius: '18px',
-      background: 'linear-gradient(145deg, rgba(18, 22, 34, 0.95), rgba(12, 14, 22, 0.98))',
-      border: '1px solid rgba(56, 189, 248, 0.25)',
+      background: 'linear-gradient(145deg, #ffffff 0%, #fffaf5 100%)',
+      border: '1px solid #f0e2d2',
       boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35)',
       display: 'flex', flexDirection: 'column', gap: '1.25rem'
     }}>
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Award size={18} color="var(--oura-cyan)" />
-          <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff' }}>
+          <Award size={18} color="#e97a26" />
+          <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#1c1917' }}>
             INSTANT COMPOSITE HEALTH SCORE
           </span>
         </div>
@@ -417,7 +417,7 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
           <svg width="116" height="116" style={{ transform: 'rotate(-90deg)' }}>
             <circle
               cx="58" cy="58" r={radius}
-              stroke="rgba(255, 255, 255, 0.08)"
+              stroke="#fae5d2"
               strokeWidth={strokeWidth}
               fill="transparent"
             />
@@ -433,7 +433,7 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
             />
           </svg>
           <div style={{ position: 'absolute', textAlign: 'center' }}>
-            <span style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+            <span style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1c1917', lineHeight: 1 }}>
               {rawScore}
             </span>
             <span style={{ fontSize: '0.72rem', color: 'var(--text-3)', display: 'block' }}>/100</span>
@@ -442,7 +442,7 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
 
         {/* Brief Narrative */}
         <div style={{ flex: 1, minWidth: '220px' }}>
-          <h4 style={{ margin: '0 0 0.35rem', fontSize: '1.05rem', color: '#fff', fontWeight: 600 }}>
+          <h4 style={{ margin: '0 0 0.35rem', fontSize: '1.05rem', color: '#1c1917', fontWeight: 700 }}>
             {statusText}
           </h4>
           <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-2)', lineHeight: 1.5 }}>
@@ -452,14 +452,14 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
       </div>
 
       {/* 5 Sub-Index Bars matching scanO care */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid #f2e7dc' }}>
         {subIndices.map(sub => (
-          <div key={sub.name} style={{ background: 'rgba(255,255,255,0.02)', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.04)' }}>
+          <div key={sub.name} style={{ background: '#fcfaf7', padding: '0.65rem 0.85rem', borderRadius: '12px', border: '1px solid #f0e4d7' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-              <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>{sub.name}</span>
+              <span style={{ fontSize: '0.72rem', color: '#78716c', fontWeight: 600 }}>{sub.name}</span>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: sub.color }}>{sub.value}%</span>
             </div>
-            <div style={{ height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.35rem' }}>
+            <div style={{ height: '4px', background: '#f2e7dc', borderRadius: '2px', overflow: 'hidden', marginBottom: '0.35rem' }}>
               <div style={{ height: '100%', width: `${sub.value}%`, background: sub.color, transition: 'width 0.8s ease' }} />
             </div>
             <span style={{ fontSize: '0.68rem', color: 'var(--text-3)' }}>{sub.status}</span>
@@ -470,18 +470,18 @@ function InstantCompositeScoreCard({ results, user, onBookConsultation, onOpenLe
       {/* 1-Tap Doctor Tele-Consultation CTA (scanO care pattern) */}
       <div style={{
         marginTop: '0.25rem', padding: '1rem', borderRadius: '14px',
-        background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(52, 211, 153, 0.08))',
-        border: '1px solid rgba(56, 189, 248, 0.3)',
+        background: 'linear-gradient(135deg, #fff6ec 0%, #fef3c7 100%)',
+        border: '1px solid #f7dec4',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.85rem'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(56, 189, 248, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Video size={20} color="var(--oura-cyan)" />
+          <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#ffedd5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Video size={20} color="#e97a26" />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <strong style={{ fontSize: '0.9rem', color: '#fff' }}>Consult with Licensed Specialist</strong>
-              <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', fontWeight: 700 }}>
+              <strong style={{ fontSize: '0.9rem', color: '#1c1917' }}>Consult with Licensed Specialist</strong>
+              <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', background: '#fef3c7', color: '#b45309', fontWeight: 700 }}>
                 200 coins · Instant Call
               </span>
             </div>
@@ -524,12 +524,12 @@ function GradCamHeatmapViewer({ imageSrc, condition, confidence }) {
   return (
     <div style={{
       marginTop: '1.25rem', padding: '1.25rem', borderRadius: '16px',
-      background: 'rgba(18, 20, 28, 0.88)', border: '1px solid rgba(255, 255, 255, 0.1)',
+      background: '#ffffff', border: '1px solid #f0e2d2',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Sparkles size={16} color="var(--oura-cyan)" />
-          <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff' }}>
+          <Sparkles size={16} color="#e97a26" />
+          <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#1c1917' }}>
             EXPLAINABLE AI: GRAD-CAM ATTENTION HEATMAP
           </span>
         </div>
@@ -602,10 +602,10 @@ function GradCamHeatmapViewer({ imageSrc, condition, confidence }) {
 
           <div style={{
             marginTop: '0.75rem', padding: '0.75rem', borderRadius: '10px',
-            background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: '#fdf8f3', border: '1px solid #f0e4d7',
             fontSize: '0.75rem', color: 'var(--text-2)', lineHeight: 1.5
           }}>
-            <strong style={{ color: '#fff' }}>Algorithmic Attribution: </strong>
+            <strong style={{ color: '#1c1917' }}>Algorithmic Attribution: </strong>
             Backpropagated gradients confirm neural weights localized on chromatic variance in the vascular/mucosal tissue boundary. Model decision is attributed to genuine pathology rather than background artifacts.
           </div>
         </div>
@@ -631,38 +631,38 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user, clinica
       <div
         className="modal-content animate-fade-in"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '640px', background: '#0d1017', border: '1px solid rgba(255,255,255,0.15)' }}
+        style={{ maxWidth: '640px', background: '#ffffff', border: '1px solid #f0e2d2', borderRadius: '24px' }}
       >
         {/* Certificate Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f2e7dc', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
           <div>
             <DrGlanceLogo size="sm" variant="horizontal" glow={false} />
-            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: '1.35rem', color: '#fff', fontWeight: 400, marginTop: '0.45rem' }}>
+            <h2 style={{ fontFamily: "var(--font-serif)", fontSize: '1.35rem', color: '#1c1917', fontWeight: 600, marginTop: '0.45rem' }}>
               Clinical Telemetry &amp; Anamnesis Audit Report
             </h2>
           </div>
-          <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }} aria-label="Close audit report">
+          <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: '#57534e', cursor: 'pointer' }} aria-label="Close audit report">
             <X size={20} />
           </button>
         </div>
 
         {/* Certificate Body */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.85rem' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', padding: '0.85rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', padding: '0.85rem', background: '#fdf8f3', border: '1px solid #f0e4d7', borderRadius: '12px' }}>
             <div>
               <span style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>PATIENT / MEMBER:</span>
-              <div style={{ fontWeight: 600, color: '#fff' }}>{user?.name || 'Verified Subject'}</div>
+              <div style={{ fontWeight: 600, color: '#1c1917' }}>{user?.name || 'Verified Subject'}</div>
             </div>
             <div>
               <span style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>TIMESTAMP (UTC):</span>
-              <div style={{ fontWeight: 600, color: '#fff' }}>{new Date().toISOString().replace('T', ' ').slice(0, 19)}</div>
+              <div style={{ fontWeight: 600, color: '#1c1917' }}>{new Date().toISOString().replace('T', ' ').slice(0, 19)}</div>
             </div>
           </div>
 
           {/* Clinical Pre-Screening Anamnesis Section */}
           {profile && (
-            <div style={{ border: '1px solid rgba(56, 189, 248, 0.25)', background: 'rgba(56, 189, 248, 0.04)', borderRadius: '12px', padding: '1rem' }}>
-              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--oura-cyan)', fontWeight: 700, marginBottom: '0.45rem' }}>
+            <div style={{ border: '1px solid #f7dec4', background: '#fff7ef', borderRadius: '12px', padding: '1rem' }}>
+              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#e97a26', fontWeight: 700, marginBottom: '0.45rem' }}>
                 EVIDENCE-BASED PRE-SCREENING ANAMNESIS
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', marginBottom: '0.5rem' }}>
@@ -681,17 +681,17 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user, clinica
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {answers?.lifestyle_smoking && (
-                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1' }}>
+                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: '#fff3e8', color: '#44403c' }}>
                     Smoking: {answers.lifestyle_smoking}
                   </span>
                 )}
                 {answers?.lifestyle_screen_time && (
-                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1' }}>
+                  <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: '#fff3e8', color: '#44403c' }}>
                     Screen: {answers.lifestyle_screen_time}
                   </span>
                 )}
                 {profile.keyFlags?.map((flag, idx) => (
-                  <span key={idx} style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5' }}>
+                  <span key={idx} style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '4px', background: '#fee2e2', color: '#b91c1c' }}>
                     {flag}
                   </span>
                 ))}
@@ -700,20 +700,20 @@ function ClinicalReportModal({ isOpen, onClose, results, imageSrc, user, clinica
           )}
 
           {/* Diagnostic Findings */}
-          <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
-            <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--oura-cyan)', fontWeight: 700, marginBottom: '0.5rem' }}>
+          <div style={{ border: '1px solid #f0e4d7', borderRadius: '12px', padding: '1rem', background: '#fcfaf7' }}>
+            <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#e97a26', fontWeight: 700, marginBottom: '0.5rem' }}>
               DIAGNOSTIC INFERENCE ATTRIBUTION
             </div>
             {results?.eye && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
                 <span>Ocular Assessment:</span>
-                <strong style={{ color: '#fff' }}>{results.eye.condition} ({results.eye.confidence}% confidence)</strong>
+                <strong style={{ color: '#1c1917' }}>{results.eye.condition} ({results.eye.confidence}% confidence)</strong>
               </div>
             )}
             {results?.mouth && (
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Oral Cavity Assessment:</span>
-                <strong style={{ color: '#fff' }}>{results.mouth.condition} ({results.mouth.confidence}% confidence)</strong>
+                <strong style={{ color: '#1c1917' }}>{results.mouth.condition} ({results.mouth.confidence}% confidence)</strong>
               </div>
             )}
           </div>
@@ -753,7 +753,7 @@ function ScanTypeButton({ active, onClick, icon: Icon, label, description }) {
         flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
         gap: '0.5rem', padding: '1rem', borderRadius: '16px', cursor: 'pointer',
         border: `1.5px solid ${active ? 'var(--oura-cyan)' : 'var(--border)'}`,
-        background: active ? 'rgba(56, 189, 248, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+        background: active ? '#fff3e8' : '#fcfaf7',
         color: active ? '#ffffff' : 'var(--text-2)',
         transition: 'all 0.2s ease', textAlign: 'center',
       }}
@@ -818,7 +818,7 @@ function UploadZone({ onFile, onWebcam, fileError, hasAssessment, onRequireAsses
         )}
 
         <Upload size={38} color={hasAssessment ? "var(--oura-cyan)" : "#94a3b8"} style={{ marginBottom: '0.85rem', opacity: 0.85 }} />
-        <h3 style={{ marginBottom: '0.25rem', fontSize: '1.05rem', color: '#fff', fontWeight: 600 }}>
+        <h3 style={{ marginBottom: '0.25rem', fontSize: '1.05rem', color: '#1c1917', fontWeight: 700 }}>
           {hasAssessment ? 'Upload clinical scan' : 'Complete Pre-Screening to Unlock'}
         </h3>
         <p style={{ color: 'var(--text-2)', fontSize: '0.82rem', marginBottom: '1rem' }}>
@@ -898,13 +898,13 @@ function ResultCard({ title, result, icon: Icon }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           {Icon && <Icon size={16} color={borderColor} />}
-          <strong style={{ fontSize: '0.92rem', color: '#fff' }}>{title}</strong>
+          <strong style={{ fontSize: '0.92rem', color: '#1c1917' }}>{title}</strong>
         </div>
         <span className={`oura-capsule-badge ${borderColor.includes('coral') ? 'coral' : 'sage'}`}>
           {result.confidence}% model confidence
         </span>
       </div>
-      <p style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.5rem', color: '#ffffff' }}>
+      <p style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.5rem', color: '#1c1917' }}>
         {result.condition}
       </p>
       {result.alerts?.length > 0 && (
@@ -1336,21 +1336,21 @@ export default function Diagnostics({ user, setActiveTab }) {
         overflow: 'hidden', pointerEvents: 'none', zIndex: 0, opacity: 0.38
       }}>
         <svg viewBox="0 0 1200 380" width="100%" height="100%" preserveAspectRatio="none">
-          {/* Night Sky Stars */}
-          <circle cx="100" cy="45" r="1.5" fill="#ffffff" opacity="0.8" />
-          <circle cx="280" cy="70" r="1.2" fill="#ffffff" opacity="0.6" />
-          <circle cx="480" cy="35" r="2" fill="#ffffff" opacity="0.9" />
-          <circle cx="720" cy="80" r="1.5" fill="#ffffff" opacity="0.75" />
-          <circle cx="940" cy="50" r="1.8" fill="#ffffff" opacity="0.85" />
-          <circle cx="1110" cy="95" r="1.2" fill="#ffffff" opacity="0.5" />
-          {/* Distant Mountain Peak */}
-          <polygon points="0,380 260,160 420,240 560,95 720,220 940,110 1100,210 1200,160 1200,380" fill="#0d2142" />
-          {/* Mountain Snow Caps */}
-          <polygon points="560,95 510,140 610,140" fill="#ffffff" opacity="0.9" />
-          <polygon points="940,110 885,155 990,155" fill="#ffffff" opacity="0.9" />
-          <polygon points="260,160 215,200 300,200" fill="#ffffff" opacity="0.8" />
-          {/* Midground Ridge */}
-          <polygon points="0,380 180,260 380,290 580,210 800,270 1020,230 1200,280 1200,380" fill="#07142b" />
+          {/* Warm Sunlit Motes */}
+          <circle cx="100" cy="45" r="2" fill="#e97a26" opacity="0.28" />
+          <circle cx="280" cy="70" r="1.5" fill="#f59e0b" opacity="0.24" />
+          <circle cx="480" cy="35" r="2.2" fill="#e97a26" opacity="0.28" />
+          <circle cx="720" cy="80" r="1.5" fill="#f59e0b" opacity="0.24" />
+          <circle cx="940" cy="50" r="2" fill="#e97a26" opacity="0.25" />
+          <circle cx="1110" cy="95" r="1.5" fill="#f59e0b" opacity="0.2" />
+          {/* Distant Sunlit Peak */}
+          <polygon points="0,380 260,160 420,240 560,95 720,220 940,110 1100,210 1200,160 1200,380" fill="#fcead7" />
+          {/* Golden Ridge Highlights */}
+          <polygon points="560,95 510,140 610,140" fill="#fff7ed" opacity="0.85" />
+          <polygon points="940,110 885,155 990,155" fill="#fff7ed" opacity="0.85" />
+          <polygon points="260,160 215,200 300,200" fill="#fff7ed" opacity="0.75" />
+          {/* Midground Peach Ridge */}
+          <polygon points="0,380 180,260 380,290 580,210 800,270 1020,230 1200,280 1200,380" fill="#f6d5b3" />
         </svg>
       </div>
 
@@ -1383,27 +1383,27 @@ export default function Diagnostics({ user, setActiveTab }) {
                     padding: '0.5rem 1.15rem',
                     borderRadius: '999px',
                     background: isActive
-                      ? 'linear-gradient(135deg, #0284c7, #38bdf8)'
+                      ? 'linear-gradient(135deg, #f28a35, #e97a26)'
                       : isCompleted
-                        ? 'rgba(56, 189, 248, 0.15)'
-                        : 'rgba(255, 255, 255, 0.05)',
+                        ? '#ffedd5'
+                        : '#ffffff',
                     border: isActive
-                      ? '1px solid #38bdf8'
+                      ? '1px solid #e97a26'
                       : isCompleted
-                        ? '1px solid rgba(56, 189, 248, 0.35)'
-                        : '1px solid rgba(255, 255, 255, 0.08)',
-                    color: isActive ? '#07132b' : isCompleted ? '#38bdf8' : '#94a3b8',
+                        ? '1px solid #f7dec4'
+                        : '1px solid #f0e4d7',
+                    color: isActive ? '#ffffff' : isCompleted ? '#e97a26' : '#78716c',
                     fontWeight: isActive ? 800 : 600,
                     fontSize: '0.82rem',
                     cursor: 'pointer',
-                    boxShadow: isActive ? '0 0 18px rgba(56, 189, 248, 0.4)' : 'none',
+                    boxShadow: isActive ? '0 8px 20px rgba(233, 122, 38, 0.28)' : 'none',
                     transition: 'all 0.2s ease',
                   }}
                 >
                   <span style={{
                     width: 20, height: 20, borderRadius: '50%',
-                    background: isActive ? '#07132b' : isCompleted ? '#38bdf8' : 'rgba(255, 255, 255, 0.1)',
-                    color: isActive ? '#38bdf8' : isCompleted ? '#07132b' : '#94a3b8',
+                    background: isActive ? 'rgba(255,255,255,0.22)' : isCompleted ? '#e97a26' : '#f2e7dc',
+                    color: isActive ? '#ffffff' : isCompleted ? '#ffffff' : '#78716c',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '0.72rem', fontWeight: 800
                   }}>
@@ -1414,7 +1414,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                 {idx < 3 && (
                   <div style={{
                     width: 28, height: 2,
-                    background: isCompleted ? '#38bdf8' : 'rgba(255, 255, 255, 0.12)',
+                    background: isCompleted ? '#e97a26' : '#f0e2d2',
                     borderRadius: 1
                   }} />
                 )}
@@ -1428,7 +1428,7 @@ export default function Diagnostics({ user, setActiveTab }) {
           <div className="animate-fade-in">
             {/* Header */}
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <h1 style={{ fontSize: '2.35rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.45rem', letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '2.35rem', fontWeight: 800, color: '#1c1917', marginBottom: '0.45rem', letterSpacing: '-0.02em' }}>
                 AI Diagnostic Scan
               </h1>
               <p style={{ color: '#94a3b8', fontSize: '0.98rem', maxWidth: '600px', margin: '0 auto' }}>
@@ -1451,29 +1451,29 @@ export default function Diagnostics({ user, setActiveTab }) {
                   padding: '2.25rem 2rem',
                   borderRadius: '24px',
                   background: scanType === 'eye_only'
-                    ? 'linear-gradient(145deg, rgba(14, 27, 54, 0.95), rgba(7, 19, 43, 0.98))'
-                    : 'linear-gradient(145deg, rgba(10, 19, 38, 0.7), rgba(7, 15, 30, 0.85))',
+                    ? 'linear-gradient(145deg, #ffffff 0%, #fff4e8 100%)'
+                    : 'linear-gradient(145deg, #ffffff 0%, #fdf8f3 100%)',
                   border: scanType === 'eye_only'
-                    ? '2px solid #38bdf8'
-                    : '1px solid rgba(255, 255, 255, 0.08)',
+                    ? '2px solid #e97a26'
+                    : '1px solid #f0e4d7',
                   boxShadow: scanType === 'eye_only'
-                    ? '0 12px 40px rgba(56, 189, 248, 0.25)'
-                    : '0 8px 24px rgba(0, 0, 0, 0.4)',
+                    ? '0 14px 36px rgba(233, 122, 38, 0.16)'
+                    : '0 8px 24px rgba(175, 115, 65, 0.06)',
                   cursor: 'pointer',
                   transition: 'all 0.25s ease',
                 }}
               >
                 <div style={{
                   width: 62, height: 62, borderRadius: '18px',
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                  background: '#e0f2fe',
+                  border: '1px solid #bae6fd',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: '1.5rem',
-                  color: '#38bdf8'
+                  color: '#0284c7'
                 }}>
                   <Eye size={32} />
                 </div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1c1917', marginBottom: '0.75rem' }}>
                   Eye Scan
                 </h3>
                 <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '2.25rem' }}>
@@ -1482,8 +1482,8 @@ export default function Diagnostics({ user, setActiveTab }) {
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <div style={{
                     width: 44, height: 44, borderRadius: '50%',
-                    background: scanType === 'eye_only' ? '#38bdf8' : 'rgba(255, 255, 255, 0.06)',
-                    color: scanType === 'eye_only' ? '#07132b' : '#94a3b8',
+                    background: scanType === 'eye_only' ? '#e97a26' : '#f5ede4',
+                    color: scanType === 'eye_only' ? '#ffffff' : '#78716c',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1.2rem', fontWeight: 800,
                     transition: 'all 0.2s ease',
@@ -1501,8 +1501,8 @@ export default function Diagnostics({ user, setActiveTab }) {
                   padding: '2.25rem 2rem',
                   borderRadius: '24px',
                   background: scanType === 'mouth_only'
-                    ? 'linear-gradient(145deg, rgba(14, 27, 54, 0.95), rgba(7, 19, 43, 0.98))'
-                    : 'linear-gradient(145deg, rgba(10, 19, 38, 0.7), rgba(7, 15, 30, 0.85))',
+                    ? 'linear-gradient(145deg, #ffffff 0%, #fff4e8 100%)'
+                    : 'linear-gradient(145deg, #ffffff 0%, #fdf8f3 100%)',
                   border: scanType === 'mouth_only'
                     ? '2px solid #34d399'
                     : '1px solid rgba(255, 255, 255, 0.08)',
@@ -1523,7 +1523,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                 }}>
                   <Smile size={32} />
                 </div>
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#f8fafc', marginBottom: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#1c1917', marginBottom: '0.75rem' }}>
                   Oral Scan
                 </h3>
                 <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '2.25rem' }}>
@@ -1533,7 +1533,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                   <div style={{
                     width: 44, height: 44, borderRadius: '50%',
                     background: scanType === 'mouth_only' ? '#34d399' : 'rgba(255, 255, 255, 0.06)',
-                    color: scanType === 'mouth_only' ? '#07132b' : '#94a3b8',
+                    color: scanType === 'mouth_only' ? '#ffffff' : '#78716c',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1.2rem', fontWeight: 800,
                     transition: 'all 0.2s ease',
@@ -1548,38 +1548,38 @@ export default function Diagnostics({ user, setActiveTab }) {
             <div style={{
               padding: '1.75rem 2rem',
               borderRadius: '20px',
-              background: 'rgba(15, 27, 51, 0.75)',
+              background: '#ffffff',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               marginBottom: '2.5rem'
             }}>
-              <h4 style={{ fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+              <h4 style={{ fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.08em', color: '#78716c', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
                 How It Works
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>1</span>
-                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Capture</strong>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#e97a26', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>1</span>
+                    <strong style={{ color: '#1c1917', fontSize: '0.95rem' }}>Capture</strong>
                   </div>
-                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ color: '#57534e', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
                     Take or upload a clear well-lit image of your eye or oral area.
                   </p>
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>2</span>
-                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Analyze</strong>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#e97a26', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>2</span>
+                    <strong style={{ color: '#1c1917', fontSize: '0.95rem' }}>Analyze</strong>
                   </div>
-                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ color: '#57534e', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
                     Advanced neural vision models evaluate clinical features in milliseconds.
                   </p>
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#38bdf8', color: '#07132b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>3</span>
-                    <strong style={{ color: '#f8fafc', fontSize: '0.95rem' }}>Get Result</strong>
+                    <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#e97a26', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800 }}>3</span>
+                    <strong style={{ color: '#1c1917', fontSize: '0.95rem' }}>Get Result</strong>
                   </div>
-                  <p style={{ color: '#94a3b8', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ color: '#57534e', fontSize: '0.84rem', margin: 0, lineHeight: 1.5 }}>
                     Receive immediate clinical guidance and differential risk classification.
                   </p>
                 </div>
@@ -1614,12 +1614,12 @@ export default function Diagnostics({ user, setActiveTab }) {
                   gap: '0.65rem',
                   padding: '0.85rem 1.9rem',
                   borderRadius: '999px',
-                  background: 'linear-gradient(135deg, #0284c7, #38bdf8)',
-                  color: '#07132b',
+                  background: 'linear-gradient(135deg, #f28a35, #e97a26)',
+                  color: '#ffffff',
                   fontSize: '0.95rem',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   border: 'none',
-                  boxShadow: '0 8px 24px rgba(56, 189, 248, 0.35)',
+                  boxShadow: '0 10px 24px rgba(233, 122, 38, 0.28)',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                 }}
@@ -1639,7 +1639,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                 <span className="oura-category-tag">
                   <Sparkles size={12} /> STEP 2 &bull; PREPARATION &amp; CLINICAL INTAKE
                 </span>
-                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                   Pre-Scan Preparation
                 </h2>
               </div>
@@ -1677,7 +1677,7 @@ export default function Diagnostics({ user, setActiveTab }) {
             {!hasRequiredAssessment ? (
               <div className="card" style={{
                 marginBottom: '1.5rem', padding: '1.5rem',
-                background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(239, 68, 68, 0.08))',
+                background: 'linear-gradient(135deg, #f0f9ff 0%, #fff1f2 100%)',
                 border: '1.5px solid rgba(239, 68, 68, 0.5)',
                 borderRadius: '20px',
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem',
@@ -1687,10 +1687,10 @@ export default function Diagnostics({ user, setActiveTab }) {
                     <Lock size={24} color="#f87171" />
                   </div>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#fff', fontWeight: 700 }}>
+                    <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#1c1917', fontWeight: 700 }}>
                       {scanType === 'mouth_only' ? 'Oral Pre-Screening Intake (8 Questions)' : 'Ocular Pre-Screening Intake (9 Questions)'}
                     </h3>
-                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#cbd5e1' }}>
+                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.84rem', color: '#57534e' }}>
                       Complete this rapid intake questionnaire to calibrate the AI differential baseline.
                     </p>
                   </div>
@@ -1710,7 +1710,7 @@ export default function Diagnostics({ user, setActiveTab }) {
             ) : (
               <div className="card" style={{
                 marginBottom: '1.5rem', padding: '1.25rem 1.5rem',
-                background: 'rgba(18, 22, 34, 0.92)',
+                background: '#f0fdf4',
                 border: '1.5px solid rgba(52, 211, 153, 0.4)',
                 borderLeft: '5px solid #34d399',
                 borderRadius: '16px',
@@ -1724,7 +1724,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                     <span style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#34d399' }}>
                       {activeAssessment.trackTitle?.toUpperCase() || 'CLINICAL INTAKE'} VERIFIED
                     </span>
-                    <div style={{ fontSize: '0.88rem', color: '#fff', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.88rem', color: '#1c1917', fontWeight: 700 }}>
                       Risk Tier: {activeAssessment.profile?.riskTier || 'Standard Baseline'} ({activeAssessment.profile?.score ?? 20}/100)
                     </div>
                   </div>
@@ -1744,9 +1744,9 @@ export default function Diagnostics({ user, setActiveTab }) {
                 className="oura-btn"
                 style={{
                   padding: '0.85rem 2rem', borderRadius: '999px',
-                  background: 'linear-gradient(135deg, #0284c7, #38bdf8)',
-                  color: '#07132b', fontWeight: 800, border: 'none',
-                  boxShadow: '0 8px 24px rgba(56, 189, 248, 0.35)', cursor: 'pointer'
+                  background: 'linear-gradient(135deg, #f28a35, #e97a26)',
+                  color: '#ffffff', fontWeight: 700, border: 'none',
+                  boxShadow: '0 10px 24px rgba(233, 122, 38, 0.28)', cursor: 'pointer'
                 }}
                 onClick={() => setCurrentStep(3)}
               >
@@ -1764,7 +1764,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                 <span className="oura-category-tag">
                   <Sparkles size={12} /> {currentStep === 3 ? 'STEP 3 • IMAGE TELEMETRY CAPTURE' : 'STEP 4 • CLINICAL AI REPORT'}
                 </span>
-                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                   {currentStep === 3 ? 'Target Telemetry Capture' : 'Diagnostic Audit & Results'}
                 </h2>
               </div>
@@ -1796,11 +1796,11 @@ export default function Diagnostics({ user, setActiveTab }) {
         <div className="card" style={{
           marginBottom: '1.25rem', padding: '1.4rem 1.6rem',
           background: scanType === 'mouth_only'
-            ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(239, 68, 68, 0.08))'
+            ? 'linear-gradient(135deg, #f0fdf4 0%, #fff1f2 100%)'
             : scanType === 'eye_only'
-              ? 'linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(239, 68, 68, 0.08))'
-              : 'linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(239, 68, 68, 0.08))',
-          border: '1.5px solid rgba(239, 68, 68, 0.5)',
+              ? 'linear-gradient(135deg, #f0f9ff 0%, #fff1f2 100%)'
+              : 'linear-gradient(135deg, #fff7ed 0%, #fff1f2 100%)',
+          border: '1.5px solid #fecaca',
           borderRadius: '16px',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem',
           boxShadow: '0 8px 32px rgba(239, 68, 68, 0.15)'
@@ -1818,7 +1818,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                 <span style={{ fontSize: '0.68rem', fontWeight: 800, padding: '0.15rem 0.6rem', borderRadius: '999px', background: '#ef4444', color: '#fff', letterSpacing: '0.08em' }}>
                   {scanType === 'mouth_only' ? 'ORAL INTAKE REQUIRED' : scanType === 'eye_only' ? 'OCULAR INTAKE REQUIRED' : 'MANDATORY INTAKE'}
                 </span>
-                <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#fff', fontWeight: 700 }}>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#1c1917', fontWeight: 700 }}>
                   {scanType === 'mouth_only'
                     ? 'Oral & Dental Pre-Screening Questionnaire (8 Questions)'
                     : scanType === 'eye_only'
@@ -1826,7 +1826,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                       : 'Clinical Pre-Screening Health Intake'}
                 </h3>
               </div>
-              <p style={{ margin: 0, fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.45, maxWidth: '640px' }}>
+              <p style={{ margin: 0, fontSize: '0.84rem', color: '#57534e', lineHeight: 1.45, maxWidth: '640px' }}>
                 {scanType === 'mouth_only'
                   ? 'Personalized for dental & oral monitoring: focuses on gingival bleeding, dentin sensitivity, brushing habits, smoking, sugars, and diabetes. No eye questions required.'
                   : scanType === 'eye_only'
@@ -1855,62 +1855,62 @@ export default function Diagnostics({ user, setActiveTab }) {
       ) : (
         <div className="card" style={{
           marginBottom: '1.25rem', padding: '1.2rem 1.5rem',
-          background: 'rgba(18, 22, 34, 0.92)',
-          border: '1.5px solid rgba(52, 211, 153, 0.4)',
-          borderLeft: '5px solid #34d399',
-          borderRadius: '16px',
+          background: '#f0fdf4',
+          border: '1.5px solid #bbf7d0',
+          borderLeft: '5px solid #16a34a',
+          borderRadius: '18px',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{
               width: 48, height: 48, borderRadius: '12px',
-              background: 'rgba(52, 211, 153, 0.15)', border: '1px solid rgba(52, 211, 153, 0.3)',
+              background: '#dcfce7', border: '1px solid #86efac',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
-              <CheckCircle2 size={26} color="#34d399" />
+              <CheckCircle2 size={26} color="#16a34a" />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.2rem' }}>
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#34d399' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#15803d' }}>
                   {activeAssessment.trackTitle?.toUpperCase() || 'CLINICAL INTAKE'} VERIFIED &amp; LINKED
                 </span>
-                <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: '#dcfce7', color: '#15803d', fontWeight: 700 }}>
                   Active Patient Record
                 </span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center', marginTop: '0.3rem' }}>
-                <span style={{ fontSize: '0.8rem', color: '#fff', fontWeight: 600 }}>
-                  Risk Profile: <span style={{ color: (activeAssessment.profile?.score || 0) > 50 ? '#f87171' : '#34d399' }}>
+                <span style={{ fontSize: '0.8rem', color: '#1c1917', fontWeight: 600 }}>
+                  Risk Profile: <span style={{ color: (activeAssessment.profile?.score || 0) > 50 ? '#dc2626' : '#15803d' }}>
                     {activeAssessment.profile?.riskTier || 'Standard Baseline'} ({activeAssessment.profile?.score ?? 20}/100)
                   </span>
                 </span>
-                <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+                <span style={{ color: '#cbd5e1' }}>•</span>
                 {activeAssessment.smoking && (
                   <>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      Smoking: <strong style={{ color: '#fff' }}>{activeAssessment.smoking}</strong>
+                    <span style={{ fontSize: '0.78rem', color: '#57534e' }}>
+                      Smoking: <strong style={{ color: '#1c1917' }}>{activeAssessment.smoking}</strong>
                     </span>
-                    <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+                    <span style={{ color: '#cbd5e1' }}>•</span>
                   </>
                 )}
                 {scanType === 'mouth_only' ? (
                   <>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      Bleeding: <strong style={{ color: '#fff' }}>{activeAssessment.bleeding_gums || 'None reported'}</strong>
+                    <span style={{ fontSize: '0.78rem', color: '#57534e' }}>
+                      Bleeding: <strong style={{ color: '#1c1917' }}>{activeAssessment.bleeding_gums || 'None reported'}</strong>
                     </span>
-                    <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      Sugars: <strong style={{ color: '#fff' }}>{activeAssessment.sugar_diet || 'Low'}</strong>
+                    <span style={{ color: '#cbd5e1' }}>•</span>
+                    <span style={{ fontSize: '0.78rem', color: '#57534e' }}>
+                      Sugars: <strong style={{ color: '#1c1917' }}>{activeAssessment.sugar_diet || 'Low'}</strong>
                     </span>
                   </>
                 ) : (
                   <>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      Screen: <strong style={{ color: '#fff' }}>{activeAssessment.screentime || 'Reported'}</strong>
+                    <span style={{ fontSize: '0.78rem', color: '#57534e' }}>
+                      Screen: <strong style={{ color: '#1c1917' }}>{activeAssessment.screentime || 'Reported'}</strong>
                     </span>
-                    <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
-                      Dry Eye: <strong style={{ color: '#fff' }}>{activeAssessment.eye_dryness || 'Normal'}</strong>
+                    <span style={{ color: '#cbd5e1' }}>•</span>
+                    <span style={{ fontSize: '0.78rem', color: '#57534e' }}>
+                      Dry Eye: <strong style={{ color: '#1c1917' }}>{activeAssessment.eye_dryness || 'Normal'}</strong>
                     </span>
                   </>
                 )}
@@ -2116,15 +2116,15 @@ export default function Diagnostics({ user, setActiveTab }) {
           {imageSrc && !loading && !results && !apiError && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '3.5rem 1rem', textAlign: 'center', color: 'var(--text-3)' }}>
               <Camera size={40} style={{ opacity: 0.35, marginBottom: '0.75rem' }} />
-              <p style={{ fontSize: '0.88rem' }}>Image ready. Click <strong style={{ color: '#fff' }}>Run Neural Inference</strong> to start.</p>
+              <p style={{ fontSize: '0.88rem' }}>Image ready. Click <strong style={{ color: '#1c1917' }}>Run Neural Inference</strong> to start.</p>
             </div>
           )}
 
           {loading && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '3.5rem', gap: '1rem' }}>
-              <Loader2 size={36} color="var(--oura-cyan)" className="animate-spin" />
+              <Loader2 size={36} color="#e97a26" className="animate-spin" />
               <div style={{ textAlign: 'center' }}>
-                <p style={{ fontWeight: 600, color: '#fff', marginBottom: '0.25rem' }}>Extracting convolutional feature activations…</p>
+                <p style={{ fontWeight: 600, color: '#1c1917', marginBottom: '0.25rem' }}>Extracting convolutional feature activations…</p>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>Applying MobileNetV2 / ResNet50 neural weights</p>
               </div>
             </div>
@@ -2153,13 +2153,13 @@ export default function Diagnostics({ user, setActiveTab }) {
               {combinedAssessment && (
                 <div style={{
                   padding: '1.15rem', borderRadius: '16px',
-                  background: 'rgba(56, 189, 248, 0.05)',
+                  background: '#fff7ef',
                   border: '1px solid rgba(56, 189, 248, 0.15)',
                 }}>
                   <p style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--oura-cyan)', marginBottom: '0.4rem', fontWeight: 700 }}>
                     CLINICAL SYNTHESIS
                   </p>
-                  <p style={{ fontSize: '0.86rem', lineHeight: 1.6, color: '#fcfcfd', whiteSpace: 'pre-line' }}>
+                  <p style={{ fontSize: '0.86rem', lineHeight: 1.6, color: '#44403c', whiteSpace: 'pre-line' }}>
                     {renderFormattedText(combinedAssessment)}
                   </p>
                 </div>
@@ -2169,20 +2169,20 @@ export default function Diagnostics({ user, setActiveTab }) {
               {activeAssessment?.profile && (
                 <div style={{
                   padding: '1.15rem', borderRadius: '16px',
-                  background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.07), rgba(15, 23, 42, 0.95))',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: '#fdf8f3',
+                  border: '1px solid #f0e2d2',
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem' }}>
-                    <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--oura-cyan)', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#e97a26', fontWeight: 700 }}>
                       PRE-SCREENING ANAMNESIS: {activeAssessment.trackTitle?.toUpperCase()}
                     </span>
-                    <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: 'rgba(52, 211, 153, 0.15)', color: '#34d399', fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.5rem', borderRadius: '999px', background: '#dcfce7', color: '#15803d', fontWeight: 600 }}>
                       Verified Intake
                     </span>
                   </div>
-                  <div style={{ padding: '0.75rem', borderRadius: '10px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)', marginBottom: '0.65rem' }}>
+                  <div style={{ padding: '0.75rem', borderRadius: '10px', background: '#ffffff', border: '1px solid #efe4d9', marginBottom: '0.65rem' }}>
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>Clinical Risk Stratification</span>
-                    <div style={{ fontSize: '0.96rem', fontWeight: 700, color: (activeAssessment.profile.score || 0) > 50 ? '#f87171' : '#34d399' }}>
+                    <div style={{ fontSize: '0.96rem', fontWeight: 700, color: (activeAssessment.profile.score || 0) > 50 ? '#dc2626' : '#15803d' }}>
                       {activeAssessment.profile.riskTier || 'Standard Baseline'} ({activeAssessment.profile.score ?? 20}/100)
                     </div>
                   </div>
@@ -2220,7 +2220,7 @@ export default function Diagnostics({ user, setActiveTab }) {
                     {symptomMatches.slice(0, 3).map(match => (
                       <div key={match.name}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '0.25rem' }}>
-                          <span style={{ color: '#fff' }}>{match.name}</span>
+                          <span style={{ color: '#1c1917', fontWeight: 600 }}>{match.name}</span>
                           <span style={{ color: 'var(--oura-cyan)', fontWeight: 600 }}>
                             {match.matchPercentage?.toFixed(0)}% match
                           </span>

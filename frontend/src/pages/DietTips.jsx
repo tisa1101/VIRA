@@ -571,8 +571,8 @@ export default function DietTips({ user }) {
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {diet?.eye?.map((item, i) => (
-                      <div key={i} style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                        <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: '0.25rem', color: '#fff' }}>{item.food}</div>
+                      <div key={i} style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '14px', border: '1px solid #f0e4d7' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.25rem', color: '#1c1917' }}>{item.food}</div>
                         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0 }}>{item.benefit}</p>
                       </div>
                     ))}
@@ -580,13 +580,13 @@ export default function DietTips({ user }) {
                 </div>
 
                 <div className="diet-section">
-                  <h4 style={{ marginBottom: '1rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
+                  <h4 style={{ marginBottom: '1rem', color: '#e97a26', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
                     <Zap size={16} /> For Enamel &amp; Gingival Sulcus
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {diet?.oral?.map((item, i) => (
-                      <div key={i} style={{ background: 'rgba(255,255,255,0.03)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                        <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: '0.25rem', color: '#fff' }}>{item.food}</div>
+                      <div key={i} style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '14px', border: '1px solid #f0e4d7' }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.25rem', color: '#1c1917' }}>{item.food}</div>
                         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0 }}>{item.benefit}</p>
                       </div>
                     ))}
@@ -652,29 +652,29 @@ export default function DietTips({ user }) {
           <div
             className="modal-content animate-fade-in"
             onClick={e => e.stopPropagation()}
-            style={{ maxWidth: '640px', background: '#0b0e14', border: '1px solid rgba(56, 189, 248, 0.25)', maxHeight: '85vh', overflowY: 'auto' }}
+            style={{ maxWidth: '640px', background: '#ffffff', border: '1px solid #f0e2d2', borderRadius: '24px', maxHeight: '85vh', overflowY: 'auto' }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.75rem' }}>
-              <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--oura-cyan)', fontWeight: 700 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #f2e7dc', paddingBottom: '0.75rem' }}>
+              <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#e97a26', fontWeight: 700 }}>
                 {selectedArticle.category} · {selectedArticle.readTime}
               </span>
-              <button onClick={() => setSelectedArticle(null)} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
+              <button onClick={() => setSelectedArticle(null)} style={{ background: 'transparent', border: 'none', color: '#78716c', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
 
-            <div style={{ borderRadius: '12px', overflow: 'hidden', maxHeight: '220px', marginBottom: '1.25rem' }}>
+            <div style={{ borderRadius: '14px', overflow: 'hidden', maxHeight: '220px', marginBottom: '1.25rem' }}>
               <img src={selectedArticle.image} alt={selectedArticle.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
 
-            <h2 style={{ fontSize: '1.4rem', color: '#fff', margin: '0 0 0.75rem', lineHeight: 1.3, fontWeight: 700 }}>
+            <h2 style={{ fontSize: '1.4rem', color: '#1c1917', margin: '0 0 0.75rem', lineHeight: 1.3, fontWeight: 800 }}>
               {selectedArticle.title}
             </h2>
 
             <div style={{
-              fontSize: '0.88rem', lineHeight: 1.7, color: 'var(--text-1)',
-              background: 'rgba(255,255,255,0.02)', padding: '1.25rem', borderRadius: '12px',
-              border: '1px solid rgba(255,255,255,0.05)', whiteSpace: 'pre-line'
+              fontSize: '0.88rem', lineHeight: 1.7, color: '#44403c',
+              background: '#fdf8f3', padding: '1.25rem', borderRadius: '14px',
+              border: '1px solid #f0e2d2', whiteSpace: 'pre-line'
             }}>
               {selectedArticle.content}
             </div>

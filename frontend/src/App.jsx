@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Activity, Camera, Home, MessageSquare, Apple, Bell, LogOut,
   MapPin, Stethoscope, Clock, Menu, X, Sparkles, Moon, Heart, Flame,
-  Sun, Plus, Zap, BookOpen, Globe, Eye, ShieldAlert, ChevronDown, HelpCircle
+  Sun, Plus, Zap, BookOpen, Globe, Eye, ShieldAlert, ChevronDown, HelpCircle, Settings
 } from 'lucide-react'
 import Dashboard from './pages/Dashboard'
 import Diagnostics from './pages/Diagnostics'
@@ -70,6 +70,7 @@ function App() {
   })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [telemetryOpen, setTelemetryOpen] = useState(false)
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false)
 
   // Keep active user session synced with backend registry (prevents loss on cloud restarts)
   useEffect(() => {
@@ -200,19 +201,19 @@ function App() {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.45rem 0.85rem',
-            borderRadius: '10px',
-            background: 'rgba(56, 189, 248, 0.08)',
-            border: '1px solid rgba(56, 189, 248, 0.22)',
-            color: '#38bdf8',
-            fontSize: '0.76rem',
+            borderRadius: '999px',
+            background: '#fff4eb',
+            border: '1px solid #fad7b8',
+            color: '#d26415',
+            fontSize: '0.75rem',
             fontWeight: 700,
             cursor: 'pointer',
-            margin: '0.4rem 0 0.85rem',
+            margin: '0 0 0.75rem',
             transition: 'all 0.15s ease',
           }}
           title="Return to the Corporate Platform Overview"
         >
-          <Globe size={13} color="#38bdf8" />
+          <Globe size={13} color="#e97a26" />
           <span>← Corporate Website</span>
         </div>
 
@@ -239,31 +240,38 @@ function App() {
           ))}
         </nav>
 
+        {/* Botanical Maple Leaf Illustration tucked into Sidebar */}
+        <div style={{ pointerEvents: 'none', opacity: 0.75, padding: '0.75rem 0 0.25rem', display: 'flex', justifyContent: 'flex-end' }}>
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+            <path d="M36 12 C32 22 24 24 14 22 C20 30 22 36 16 46 C26 42 32 44 40 52 C40 42 44 36 54 32 C44 28 40 22 36 12 Z" fill="#e97a26" fillOpacity="0.85" />
+            <path d="M36 22 L28 46" stroke="#c2410c" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </div>
+
         {/* Sidebar Footer */}
-        <div className="sidebar-footer" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-          {/* Architecture & Telemetry Trigger (For Trilogy Innovations Reviewers) */}
+        <div className="sidebar-footer" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
           {/* Engine Telemetry */}
           <div
             className="nav-item"
             onClick={() => setTelemetryOpen(true)}
             style={{
-              background: 'rgba(56, 189, 248, 0.08)',
-              borderColor: 'rgba(56, 189, 248, 0.28)',
-              color: 'var(--oura-cyan)',
+              background: '#fff7f0',
+              borderColor: '#f7d8bc',
+              color: '#c2410c',
               cursor: 'pointer',
             }}
           >
-            <Zap size={16} className="nav-icon" style={{ color: 'var(--oura-cyan)' }} />
+            <Zap size={16} className="nav-icon" style={{ color: '#e97a26' }} />
             <span className="nav-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Engine Telemetry</span>
           </div>
 
-          {/* Help & Support (Matching PDF) */}
+          {/* Help & Support */}
           <div
             className="nav-item"
             onClick={() => setActiveTab('symptom-checker')}
             style={{ cursor: 'pointer' }}
           >
-            <HelpCircle size={16} className="nav-icon" style={{ color: '#94a3b8' }} />
+            <HelpCircle size={16} className="nav-icon" />
             <span className="nav-label" style={{ fontSize: '0.82rem' }}>Help &amp; Support</span>
           </div>
 
@@ -273,13 +281,13 @@ function App() {
               className="nav-item"
               onClick={() => setActiveTab('admin-portal')}
               style={{
-                background: 'rgba(239, 68, 68, 0.12)',
-                borderColor: 'rgba(239, 68, 68, 0.35)',
-                color: '#f87171',
+                background: activeTab === 'admin-portal' ? '#fee2e2' : '#fff5f5',
+                borderColor: '#fecaca',
+                color: '#b91c1c',
                 cursor: 'pointer',
               }}
             >
-              <ShieldAlert size={16} className="nav-icon" style={{ color: '#ef4444' }} />
+              <ShieldAlert size={16} className="nav-icon" style={{ color: '#dc2626' }} />
               <span className="nav-label" style={{ fontWeight: 800, fontSize: '0.82rem' }}>Admin Registry</span>
             </div>
           )}
@@ -297,100 +305,165 @@ function App() {
           <div
             className="nav-item"
             onClick={handleLogout}
-            style={{ color: 'var(--oura-coral)', cursor: 'pointer' }}
+            style={{ color: '#c2410c', cursor: 'pointer' }}
           >
-            <LogOut size={16} className="nav-icon" style={{ color: 'var(--oura-coral)' }} />
+            <LogOut size={16} className="nav-icon" style={{ color: '#e05a47' }} />
             <span className="nav-label">Sign Out</span>
           </div>
 
-          <div className="sidebar-version">VIRA BIO-SYSTEM v3.2</div>
+          <div className="sidebar-version">DR.GLANCE &bull; v3.2</div>
         </div>
       </aside>
 
       {/* ─── Main Content ─── */}
-      <main className={`main-content page-theme-${activeTab}`} style={{ paddingBottom: '6rem' }}>
-        {/* Universal Top Header Bar matching PDF across all pages */}
+      <main className={`main-content page-theme-${activeTab}`} style={{ paddingBottom: '6.5rem' }}>
+        {/* Autumn Maple Sprig Top-Right Accent matching Reference UI */}
+        <div style={{
+          position: 'fixed', top: 0, right: 90, width: 220, height: 85,
+          pointerEvents: 'none', zIndex: 0, opacity: 0.72
+        }}>
+          <svg viewBox="0 0 220 85" width="100%" height="100%" fill="none">
+            <path d="M10 0 Q 90 42 200 18" stroke="#c2653b" strokeWidth="1.8" opacity="0.55" />
+            <ellipse cx="45" cy="22" rx="14" ry="7" transform="rotate(-18 45 22)" fill="#e97a26" fillOpacity="0.82" />
+            <ellipse cx="82" cy="14" rx="12" ry="6" transform="rotate(15 82 14)" fill="#f59e0b" fillOpacity="0.85" />
+            <ellipse cx="118" cy="36" rx="15" ry="7" transform="rotate(-24 118 36)" fill="#d97706" fillOpacity="0.8" />
+            <ellipse cx="155" cy="18" rx="11" ry="5" transform="rotate(20 155 18)" fill="#e97a26" fillOpacity="0.85" />
+            <ellipse cx="185" cy="28" rx="13" ry="6" transform="rotate(-15 185 28)" fill="#f59e0b" fillOpacity="0.78" />
+          </svg>
+        </div>
+
+        {/* Soft Warm Peach Organic Hills Along Bottom Edge matching Reference UI */}
+        <div style={{
+          position: 'fixed', bottom: 0, left: 0, right: 0, height: 150,
+          pointerEvents: 'none', zIndex: 0, opacity: 0.85
+        }}>
+          <svg viewBox="0 0 1440 150" width="100%" height="100%" preserveAspectRatio="none">
+            <path d="M0,95 C260,30 520,130 820,80 C1120,30 1280,95 1440,60 L1440,150 L0,150 Z" fill="#fae5d2" fillOpacity="0.65" />
+            <path d="M0,120 C360,60 720,145 1080,90 C1260,65 1380,105 1440,115 L1440,150 L0,150 Z" fill="#f7d6b9" fillOpacity="0.55" />
+          </svg>
+        </div>
+
+        {/* Minimal Floating Header Bar matching Reference Screenshot */}
         <header className="page-top-nav-bar" style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '0.75rem 1.25rem',
-          borderRadius: '16px',
-          background: 'rgba(15, 23, 42, 0.45)',
-          backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          marginBottom: '1.25rem',
+          padding: '0.25rem 0 0.85rem',
+          marginBottom: '0.75rem',
+          position: 'relative',
+          zIndex: 15,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <button
               className="mobile-menu-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              style={{ padding: '0.35rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.06)', border: 'none', color: '#fff' }}
             >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+              <span>Menu</span>
             </button>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, letterSpacing: '0.08em', color: '#94a3b8', textTransform: 'uppercase' }}>
-              VIRA &bull; Clinical AI Biometrics
-            </span>
           </div>
 
           {/* Right: Bell Icon + User Profile Dropdown Capsule */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', position: 'relative' }}>
             <div
+              onClick={() => setActiveTab('reminders')}
               style={{
                 position: 'relative',
                 cursor: 'pointer',
-                width: 32,
-                height: 32,
+                width: 38,
+                height: 38,
                 borderRadius: '50%',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid #f0e2d2',
+                boxShadow: '0 2px 10px rgba(175, 115, 65, 0.08)',
               }}
-              title="Notifications"
+              title="Care Reminders & Alerts"
             >
-              <Bell size={15} color="#cbd5e1" />
+              <Bell size={17} color="#57534e" />
               <span style={{
-                position: 'absolute', top: 6, right: 6, width: 6, height: 6,
-                borderRadius: '50%', background: '#38bdf8', boxShadow: '0 0 6px #38bdf8'
+                position: 'absolute', top: 8, right: 9, width: 7, height: 7,
+                borderRadius: '50%', background: '#e97a26', border: '1.5px solid #ffffff'
               }} />
             </div>
 
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.55rem',
-              cursor: 'pointer',
-              padding: '0.25rem 0.65rem 0.25rem 0.35rem',
-              borderRadius: '999px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-            }}>
+            <div
+              onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                cursor: 'pointer',
+                padding: '0.3rem 0.85rem 0.3rem 0.35rem',
+                borderRadius: '999px',
+                background: '#ffffff',
+                border: '1px solid #f0e2d2',
+                boxShadow: '0 2px 10px rgba(175, 115, 65, 0.08)',
+              }}
+            >
               <div style={{
-                width: 26,
-                height: 26,
+                width: 30,
+                height: 30,
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #38bdf8, #0284c7)',
+                background: 'linear-gradient(135deg, #fb923c, #e97a26)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 800,
-                fontSize: '0.74rem',
-                color: '#0f172a'
+                fontSize: '0.78rem',
+                color: '#ffffff'
               }}>
-                {user?.name ? user.name[0] : 'T'}
+                {user?.name ? user.name[0].toUpperCase() : 'T'}
               </div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#f8fafc' }}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#1c1917' }}>
                 {user?.name || 'Tisa Biswal'}
               </span>
-              <ChevronDown size={13} color="#94a3b8" />
+              <ChevronDown size={14} color="#78716c" />
             </div>
+
+            {profileMenuOpen && (
+              <div style={{
+                position: 'absolute', top: '48px', right: 0, width: 220,
+                background: '#ffffff', border: '1px solid #f0e2d2', borderRadius: '16px',
+                boxShadow: '0 14px 36px rgba(140, 85, 45, 0.16)', padding: '0.5rem', zIndex: 99
+              }}>
+                <div style={{ padding: '0.5rem 0.75rem', borderBottom: '1px solid #f5ece2', marginBottom: '0.35rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#1c1917' }}>{user?.name || 'Tisa Biswal'}</div>
+                  <div style={{ fontSize: '0.7rem', color: '#78716c', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.email}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setActiveTab('reminders'); setProfileMenuOpen(false); }}
+                  style={{ width: '100%', textAlign: 'left', padding: '0.5rem 0.75rem', borderRadius: '10px', background: 'transparent', border: 'none', color: '#44403c', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
+                >
+                  Care Reminders
+                </button>
+                {(user?.role === 'admin' && user?.email?.toLowerCase() === 'tisabiswal29@gmail.com') && (
+                  <button
+                    type="button"
+                    onClick={() => { setActiveTab('admin-portal'); setProfileMenuOpen(false); }}
+                    style={{ width: '100%', textAlign: 'left', padding: '0.5rem 0.75rem', borderRadius: '10px', background: '#fff5f5', border: 'none', color: '#dc2626', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                  >
+                    Admin Registry
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => { setProfileMenuOpen(false); handleLogout(); }}
+                  style={{ width: '100%', textAlign: 'left', padding: '0.5rem 0.75rem', borderRadius: '10px', background: 'transparent', border: 'none', color: '#c2410c', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', marginTop: '0.25rem' }}
+                >
+                  Sign Out
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
-        {renderContent()}
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          {renderContent()}
+        </div>
       </main>
 
       {/* ─── Floating Bottom Pill Dock (from ŌURA Screenshots) ─── */}

@@ -41,8 +41,8 @@ export function Spinner({ size = 32, label = 'Loading…' }) {
     }}>
       <div style={{
         width: size, height: size,
-        border: `3px solid rgba(99,102,241,0.15)`,
-        borderTopColor: 'var(--primary)',
+        border: `3px solid #fae5d2`,
+        borderTopColor: '#e97a26',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite'
       }} />
@@ -56,7 +56,7 @@ export function Skeleton({ height = '1rem', width = '100%', radius = '6px', styl
   return (
     <div style={{
       height, width, borderRadius: radius,
-      background: 'rgba(255,255,255,0.06)',
+      background: '#f5ece2',
       animation: 'shimmer 1.5s infinite',
       ...style
     }} />

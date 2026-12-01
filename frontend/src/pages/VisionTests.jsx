@@ -682,51 +682,51 @@ export default function VisionTests({ user, setActiveTab }) {
         gap: '1rem',
         marginBottom: '2rem',
         padding: '1.25rem 1.75rem',
-        borderRadius: '16px',
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.6) 100%)',
-        border: '1px solid rgba(56, 189, 248, 0.25)',
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+        borderRadius: '22px',
+        background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)',
+        border: '1px solid #f0e2d2',
+        boxShadow: '0 12px 32px rgba(175, 115, 65, 0.07)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <div style={{
             width: 42, height: 42, borderRadius: '12px',
-            background: 'rgba(56, 189, 248, 0.18)',
+            background: '#ffedd5',
             display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}>
-            <Eye size={24} color="#38bdf8" />
+            <Eye size={24} color="#e97a26" />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <h1 style={{ fontSize: '1.45rem', fontWeight: 800, margin: 0, color: '#f8fafc', letterSpacing: '-0.02em' }}>
+              <h1 style={{ fontSize: '1.45rem', fontWeight: 800, margin: 0, color: '#1c1917', letterSpacing: '-0.02em' }}>
                 Clinical Vision Testing Suite
               </h1>
               <span style={{
                 fontSize: '0.7rem', fontWeight: 800,
                 padding: '0.15rem 0.5rem', borderRadius: '6px',
-                background: 'rgba(52, 211, 153, 0.15)', color: '#34d399',
-                border: '1px solid rgba(52, 211, 153, 0.3)'
+                background: '#dcfce7', color: '#15803d',
+                border: '1px solid #bbf7d0'
               }}>
                 v2.0 High-Precision Chain
               </span>
             </div>
-            <p style={{ margin: '0.3rem 0 0', fontSize: '0.84rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0.3rem 0 0', fontSize: '0.84rem', color: '#78716c' }}>
               Full 9-Phase Sequential Exam with Authentic Vector &amp; Rabkin Plates from <strong>EyeHealthManager</strong>.
             </p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.65rem' }}>
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
           <button
             onClick={() => { setActiveTabMode('serial_exam'); setExamState('welcome') }}
             style={{
               padding: '0.6rem 1.25rem',
-              borderRadius: '10px',
-              background: activeTabMode === 'serial_exam' ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTabMode === 'serial_exam' ? '#0f172a' : '#cbd5e1',
-              fontWeight: 800, fontSize: '0.84rem',
-              border: 'none', cursor: 'pointer',
+              borderRadius: '999px',
+              background: activeTabMode === 'serial_exam' ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' : '#ffffff',
+              color: activeTabMode === 'serial_exam' ? '#ffffff' : '#57534e',
+              fontWeight: 700, fontSize: '0.84rem',
+              border: activeTabMode === 'serial_exam' ? 'none' : '1px solid #f0e2d2', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '0.45rem',
-              boxShadow: activeTabMode === 'serial_exam' ? '0 4px 16px rgba(56, 189, 248, 0.3)' : 'none'
+              boxShadow: activeTabMode === 'serial_exam' ? '0 8px 20px rgba(233, 122, 38, 0.25)' : 'none'
             }}
           >
             <Zap size={15} /> Serial Eye Exam
@@ -736,11 +736,11 @@ export default function VisionTests({ user, setActiveTab }) {
             onClick={() => { setActiveTabMode('journal'); loadJournal() }}
             style={{
               padding: '0.6rem 1.15rem',
-              borderRadius: '10px',
-              background: activeTabMode === 'journal' ? '#38bdf8' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTabMode === 'journal' ? '#0f172a' : '#cbd5e1',
+              borderRadius: '999px',
+              background: activeTabMode === 'journal' ? '#e97a26' : '#ffffff',
+              color: activeTabMode === 'journal' ? '#ffffff' : '#57534e',
               fontWeight: 700, fontSize: '0.84rem',
-              border: 'none', cursor: 'pointer',
+              border: activeTabMode === 'journal' ? 'none' : '1px solid #f0e2d2', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '0.45rem'
             }}
           >
@@ -751,11 +751,11 @@ export default function VisionTests({ user, setActiveTab }) {
             onClick={() => setActiveTabMode('clinic_charts')}
             style={{
               padding: '0.6rem 1.15rem',
-              borderRadius: '10px',
-              background: activeTabMode === 'clinic_charts' ? '#38bdf8' : 'rgba(255, 255, 255, 0.05)',
-              color: activeTabMode === 'clinic_charts' ? '#0f172a' : '#cbd5e1',
+              borderRadius: '999px',
+              background: activeTabMode === 'clinic_charts' ? '#e97a26' : '#ffffff',
+              color: activeTabMode === 'clinic_charts' ? '#ffffff' : '#57534e',
               fontWeight: 700, fontSize: '0.84rem',
-              border: 'none', cursor: 'pointer',
+              border: activeTabMode === 'clinic_charts' ? 'none' : '1px solid #f0e2d2', cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: '0.45rem'
             }}
           >
@@ -771,14 +771,13 @@ export default function VisionTests({ user, setActiveTab }) {
           {/* ─── A. WELCOME / CALIBRATION SCREEN ─── */}
           {examState === 'welcome' && (
             <div style={{
-              background: 'rgba(15, 23, 42, 0.75)',
+              background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
               border: '1px solid rgba(56, 189, 248, 0.25)',
               borderRadius: '20px',
               padding: '2.5rem',
               maxWidth: '860px',
               margin: '0 auto',
-              textAlign: 'center',
-              boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)'
+              textAlign: 'center'
             }}>
               <div style={{
                 width: 72, height: 72, borderRadius: '20px',
@@ -789,7 +788,7 @@ export default function VisionTests({ user, setActiveTab }) {
                 <Eye size={42} color="#38bdf8" />
               </div>
 
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '0 0 0.5rem', color: '#f8fafc' }}>
+              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '0 0 0.5rem', color: '#1c1917' }}>
                 Complete Sequential Vision Screening
               </h2>
               <p style={{ maxWidth: '640px', margin: '0 auto 2rem', color: '#94a3b8', fontSize: '0.94rem', lineHeight: 1.6 }}>
@@ -859,32 +858,32 @@ export default function VisionTests({ user, setActiveTab }) {
 
               {/* Protocol Roadmap Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', textAlign: 'left', marginBottom: '2.5rem' }}>
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#38bdf8', marginBottom: '0.25rem' }}>Phase 1 &amp; 2: Acuity (OS &amp; OD)</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Calibrated Landolt C rings measuring resolution down to 20/13.</div>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#34d399', marginBottom: '0.25rem' }}>Phase 3 &amp; 4: Astigmatism Dial</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Authentic Siemens Star analyzing radial meridian curvature.</div>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#fbbf24', marginBottom: '0.25rem' }}>Phase 5 &amp; 6: Duochrome Balance</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Bichrome Red/Green test for myopic vs hyperopic shifts.</div>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#ec4899', marginBottom: '0.25rem' }}>Phase 7: Rabkin Plates</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>All 27 authentic plates screening Protan / Deutan anomalies.</div>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#a855f7', marginBottom: '0.25rem' }}>Phase 8: Spectral Hue Scale</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>39-step chromatic gradient discrimination evaluation.</div>
                 </div>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#60a5fa', marginBottom: '0.25rem' }}>Phase 9: Contrast Threshold</div>
                   <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Pelli-Robson logarithmic degradation down to 1% contrast.</div>
                 </div>
@@ -913,8 +912,8 @@ export default function VisionTests({ user, setActiveTab }) {
                 style={{
                   padding: '0.9rem 2.8rem',
                   borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
-                  color: '#0f172a',
+                  background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+                  color: '#ffffff',
                   fontWeight: 800,
                   fontSize: '1.05rem',
                   border: 'none',
@@ -934,13 +933,12 @@ export default function VisionTests({ user, setActiveTab }) {
           {/* ─── B. ACTIVE SERIAL TEST STAGES ─── */}
           {examState === 'testing' && activeStep && (
             <div style={{
-              background: 'rgba(15, 23, 42, 0.8)',
+              background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
               border: '1px solid rgba(56, 189, 248, 0.25)',
               borderRadius: '20px',
               padding: '2rem',
               maxWidth: '860px',
-              margin: '0 auto',
-              boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)'
+              margin: '0 auto'
             }}>
 
               {/* Progress Breadcrumbs Bar */}
@@ -1085,9 +1083,9 @@ export default function VisionTests({ user, setActiveTab }) {
                         style={{
                           padding: '0.85rem',
                           borderRadius: '12px',
-                          background: 'rgba(30, 41, 59, 0.8)',
+                          background: '#fcfaf7',
                           border: '1px solid rgba(255, 255, 255, 0.12)',
-                          color: '#f8fafc',
+                          color: '#1c1917',
                           fontWeight: 800,
                           fontSize: '0.9rem',
                           textTransform: 'uppercase',
@@ -1383,9 +1381,9 @@ export default function VisionTests({ user, setActiveTab }) {
                         style={{
                           padding: '0.85rem',
                           borderRadius: '12px',
-                          background: 'rgba(30, 41, 59, 0.85)',
+                          background: '#fcfaf7',
                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                          color: '#f8fafc',
+                          color: '#1c1917',
                           fontWeight: 700,
                           fontSize: '0.94rem',
                           cursor: 'pointer',
@@ -1520,9 +1518,9 @@ export default function VisionTests({ user, setActiveTab }) {
                         style={{
                           padding: '0.85rem',
                           borderRadius: '12px',
-                          background: 'rgba(30, 41, 59, 0.85)',
+                          background: '#fcfaf7',
                           border: '1px solid rgba(255, 255, 255, 0.12)',
-                          color: '#f8fafc',
+                          color: '#1c1917',
                           fontWeight: 800,
                           fontSize: '0.9rem',
                           textTransform: 'uppercase',
@@ -1573,7 +1571,7 @@ export default function VisionTests({ user, setActiveTab }) {
                     style={{
                       padding: '0.5rem 1rem', borderRadius: '8px',
                       background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.12)',
-                      color: '#f8fafc', fontWeight: 700, fontSize: '0.82rem',
+                      color: '#1c1917', fontWeight: 700, fontSize: '0.82rem',
                       display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer'
                     }}
                   >
@@ -1589,12 +1587,12 @@ export default function VisionTests({ user, setActiveTab }) {
                     <div style={{ width: 34, height: 34, borderRadius: '8px', background: 'rgba(56, 189, 248, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Eye size={20} color="#38bdf8" />
                     </div>
-                    <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#f8fafc', margin: 0 }}>
+                    <h2 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#1c1917', margin: 0 }}>
                       Comprehensive Vision Diagnostic Report
                     </h2>
                   </div>
                   <div style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
-                    Patient: <strong style={{ color: '#f8fafc' }}>{finalReport.patientName}</strong> • {finalReport.patientEmail}
+                    Patient: <strong style={{ color: '#1c1917' }}>{finalReport.patientName}</strong> • {finalReport.patientEmail}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.2rem' }}>
                     Exam ID: <code>{finalReport.examId}</code> • Timestamp: {finalReport.examDate}
@@ -1624,15 +1622,15 @@ export default function VisionTests({ user, setActiveTab }) {
               {finalReport.prescription && (
                 <div style={{
                   background: finalReport.prescription.hasAnyPower
-                    ? 'linear-gradient(135deg, rgba(234, 88, 12, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)'
-                    : 'linear-gradient(135deg, rgba(52, 211, 153, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)',
+                    ? 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)'
+                    : 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
                   border: finalReport.prescription.hasAnyPower
-                    ? '2px solid rgba(249, 115, 22, 0.45)'
-                    : '2px solid rgba(52, 211, 153, 0.45)',
-                  borderRadius: '18px',
+                    ? '2px solid #fdba74'
+                    : '2px solid #86efac',
+                  borderRadius: '20px',
                   padding: '1.6rem',
                   marginBottom: '2rem',
-                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.4)'
+                  boxShadow: '0 10px 30px rgba(175, 115, 65, 0.08)'
                 }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -1645,7 +1643,7 @@ export default function VisionTests({ user, setActiveTab }) {
                       </div>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                          <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc', margin: 0 }}>
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#1c1917', margin: 0 }}>
                             Clinical Spectacle Prescription Estimate (Refractive Eye Power)
                           </h3>
                           <span style={{
@@ -1668,38 +1666,38 @@ export default function VisionTests({ user, setActiveTab }) {
                   <div style={{ overflowX: 'auto', marginBottom: '1.25rem' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
                       <thead>
-                        <tr style={{ background: 'rgba(255, 255, 255, 0.05)', borderBottom: '1px solid rgba(255, 255, 255, 0.12)' }}>
-                          <th style={{ padding: '0.75rem 1rem', color: '#94a3b8', fontWeight: 700 }}>Ocular Eye</th>
-                          <th style={{ padding: '0.75rem 1rem', color: '#38bdf8', fontWeight: 800 }}>Sphere (SPH)</th>
-                          <th style={{ padding: '0.75rem 1rem', color: '#34d399', fontWeight: 800 }}>Cylinder (CYL)</th>
-                          <th style={{ padding: '0.75rem 1rem', color: '#fbbf24', fontWeight: 800 }}>Axis</th>
-                          <th style={{ padding: '0.75rem 1rem', color: '#94a3b8', fontWeight: 700 }}>Acuity (VA)</th>
-                          <th style={{ padding: '0.75rem 1rem', color: '#f8fafc', fontWeight: 700 }}>Optical Classification</th>
+                        <tr style={{ background: '#fcfaf7', borderBottom: '1px solid #f0e2d2' }}>
+                          <th style={{ padding: '0.75rem 1rem', color: '#78716c', fontWeight: 700 }}>Ocular Eye</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#e97a26', fontWeight: 800 }}>Sphere (SPH)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#16a34a', fontWeight: 800 }}>Cylinder (CYL)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#d97706', fontWeight: 800 }}>Axis</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#78716c', fontWeight: 700 }}>Acuity (VA)</th>
+                          <th style={{ padding: '0.75rem 1rem', color: '#1c1917', fontWeight: 700 }}>Optical Classification</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)', background: 'rgba(30, 41, 59, 0.4)' }}>
-                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#f8fafc' }}>
+                        <tr style={{ borderBottom: '1px solid #f2e7dc', background: '#ffffff' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#1c1917' }}>
                             Right Eye (OD)
                           </td>
-                          <td style={{ padding: '0.85rem 1rem', fontWeight: 900, color: finalReport.prescription.od.sphericalD !== 0 ? '#38bdf8' : '#94a3b8', fontSize: '1rem' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 900, color: finalReport.prescription.od.sphericalD !== 0 ? '#e97a26' : '#78716c', fontSize: '1rem' }}>
                             {finalReport.prescription.od.sphStr}
                           </td>
-                          <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: finalReport.prescription.od.cylinderD !== 0 ? '#34d399' : '#94a3b8' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 800, color: finalReport.prescription.od.cylinderD !== 0 ? '#16a34a' : '#78716c' }}>
                             {finalReport.prescription.od.cylStr}
                           </td>
-                          <td style={{ padding: '0.85rem 1rem', color: '#cbd5e1' }}>
+                          <td style={{ padding: '0.85rem 1rem', color: '#57534e' }}>
                             {finalReport.prescription.od.axis}
                           </td>
-                          <td style={{ padding: '0.85rem 1rem', color: '#94a3b8' }}>
+                          <td style={{ padding: '0.85rem 1rem', color: '#78716c' }}>
                             {finalReport.prescription.od.snellen}
                           </td>
-                          <td style={{ padding: '0.85rem 1rem', color: finalReport.prescription.od.hasPower ? '#f8fafc' : '#34d399', fontWeight: 600 }}>
+                          <td style={{ padding: '0.85rem 1rem', color: finalReport.prescription.od.hasPower ? '#1c1917' : '#15803d', fontWeight: 600 }}>
                             {finalReport.prescription.od.diagnosis}
                           </td>
                         </tr>
-                        <tr style={{ background: 'rgba(30, 41, 59, 0.25)' }}>
-                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#f8fafc' }}>
+                        <tr style={{ background: '#fcfaf7' }}>
+                          <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#1c1917' }}>
                             Left Eye (OS)
                           </td>
                           <td style={{ padding: '0.85rem 1rem', fontWeight: 900, color: finalReport.prescription.os.sphericalD !== 0 ? '#38bdf8' : '#94a3b8', fontSize: '1rem' }}>
@@ -1745,22 +1743,22 @@ export default function VisionTests({ user, setActiveTab }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
 
                 {/* Acuity OD/OS */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#38bdf8', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     1. Decimal Visual Acuity
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.88rem' }}>
                     <span style={{ color: '#94a3b8' }}>Right Eye (OD):</span>
-                    <strong style={{ color: '#f8fafc' }}>{finalReport.data.acuityOD?.level.toFixed(1)} ({finalReport.data.acuityOD?.snellen})</strong>
+                    <strong style={{ color: '#1c1917' }}>{finalReport.data.acuityOD?.level.toFixed(1)} ({finalReport.data.acuityOD?.snellen})</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem' }}>
                     <span style={{ color: '#94a3b8' }}>Left Eye (OS):</span>
-                    <strong style={{ color: '#f8fafc' }}>{finalReport.data.acuityOS?.level.toFixed(1)} ({finalReport.data.acuityOS?.snellen})</strong>
+                    <strong style={{ color: '#1c1917' }}>{finalReport.data.acuityOS?.level.toFixed(1)} ({finalReport.data.acuityOS?.snellen})</strong>
                   </div>
                 </div>
 
                 {/* Astigmatism */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#34d399', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     2. Astigmatism Dial (Siemens)
                   </div>
@@ -1779,26 +1777,26 @@ export default function VisionTests({ user, setActiveTab }) {
                 </div>
 
                 {/* Duochrome Balance */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#fbbf24', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     3. Duochrome Refraction
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.88rem' }}>
                     <span style={{ color: '#94a3b8' }}>Right Eye (OD):</span>
-                    <strong style={{ color: '#f8fafc', textTransform: 'capitalize' }}>{finalReport.data.nearfarOD?.replace('_', ' ')}</strong>
+                    <strong style={{ color: '#1c1917', textTransform: 'capitalize' }}>{finalReport.data.nearfarOD?.replace('_', ' ')}</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem' }}>
                     <span style={{ color: '#94a3b8' }}>Left Eye (OS):</span>
-                    <strong style={{ color: '#f8fafc', textTransform: 'capitalize' }}>{finalReport.data.nearfarOS?.replace('_', ' ')}</strong>
+                    <strong style={{ color: '#1c1917', textTransform: 'capitalize' }}>{finalReport.data.nearfarOS?.replace('_', ' ')}</strong>
                   </div>
                 </div>
 
                 {/* Rabkin Daltonism */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#ec4899', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     4. Rabkin Color Blindness (27 Plates)
                   </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.25rem' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1c1917', marginBottom: '0.25rem' }}>
                     {finalReport.data.daltonism?.anomalyType}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
@@ -1807,11 +1805,11 @@ export default function VisionTests({ user, setActiveTab }) {
                 </div>
 
                 {/* Spectral Hue Perception */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#a855f7', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     5. Spectral Hue Scale (39 Hues)
                   </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.25rem' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1c1917', marginBottom: '0.25rem' }}>
                     {finalReport.data.spectral?.percentage}% Discriminated ({finalReport.data.spectral?.score}/{finalReport.data.spectral?.maxScore})
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
@@ -1820,11 +1818,11 @@ export default function VisionTests({ user, setActiveTab }) {
                 </div>
 
                 {/* Contrast Sensitivity */}
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.2rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#60a5fa', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     6. Contrast Sensitivity
                   </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.25rem' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1c1917', marginBottom: '0.25rem' }}>
                     Threshold Delta: {finalReport.data.contrast?.thresholdDelta}%
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
@@ -1836,7 +1834,7 @@ export default function VisionTests({ user, setActiveTab }) {
 
               {/* ── Ophthalmologist Clinical Impressions & Guidance ── */}
               <div style={{
-                background: 'rgba(30, 41, 59, 0.4)',
+                background: '#fdf8f3',
                 borderRadius: '16px',
                 border: '1px solid rgba(56, 189, 248, 0.2)',
                 padding: '1.5rem',
@@ -1844,7 +1842,7 @@ export default function VisionTests({ user, setActiveTab }) {
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.85rem' }}>
                   <Award size={18} color="#38bdf8" />
-                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Clinical Impressions &amp; Recommendations
                   </h3>
                 </div>
@@ -1870,8 +1868,8 @@ export default function VisionTests({ user, setActiveTab }) {
                   style={{
                     padding: '0.7rem 1.5rem',
                     borderRadius: '10px',
-                    background: '#38bdf8',
-                    color: '#0f172a',
+                    background: '#e97a26',
+                    color: '#ffffff',
                     fontWeight: 800, fontSize: '0.86rem',
                     border: 'none', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', gap: '0.45rem'
@@ -1890,14 +1888,14 @@ export default function VisionTests({ user, setActiveTab }) {
       {/* ─── TAB 2: CLINICAL JOURNAL & BACKUP ─── */}
       {activeTabMode === 'journal' && (
         <div style={{
-          background: 'rgba(15, 23, 42, 0.7)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           borderRadius: '20px',
           padding: '1.75rem'
         }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div>
-              <h2 style={{ margin: '0 0 0.25rem', fontSize: '1.3rem', fontWeight: 800, color: '#f8fafc' }}>
+              <h2 style={{ margin: '0 0 0.25rem', fontSize: '1.3rem', fontWeight: 800, color: '#1c1917' }}>
                 Visual Biometrics Exam Journal
               </h2>
               <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
@@ -1940,7 +1938,7 @@ export default function VisionTests({ user, setActiveTab }) {
                 <div
                   key={rec.id}
                   style={{
-                    background: 'rgba(30, 41, 59, 0.45)',
+                    background: '#fcfaf7',
                     border: '1px solid rgba(255, 255, 255, 0.06)',
                     borderRadius: '14px',
                     padding: '1.15rem 1.4rem',
@@ -1957,7 +1955,7 @@ export default function VisionTests({ user, setActiveTab }) {
                       <Eye size={22} color="#38bdf8" />
                     </div>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: '#f8fafc' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.96rem', color: '#1c1917' }}>
                         {rec.test_title}
                       </div>
                       <div style={{ fontSize: '0.84rem', color: '#38bdf8', marginTop: '0.15rem' }}>
@@ -1991,17 +1989,16 @@ export default function VisionTests({ user, setActiveTab }) {
       {/* ─── TAB 3: CLINIC EYE CHARTS & DEEP LEARNING REFERENCE ─── */}
       {activeTabMode === 'clinic_charts' && (
         <div style={{
-          background: 'rgba(15, 23, 42, 0.7)',
+          background: '#ffffff', boxShadow: '0 10px 30px rgba(175, 115, 65, 0.06)',
           border: '1px solid rgba(56, 189, 248, 0.25)',
           borderRadius: '20px',
-          padding: '2rem',
-          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.4)'
+          padding: '2rem'
         }}>
           {/* Header */}
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc' }}>
+                <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#1c1917' }}>
                   Clinical Eye Examination Charts &amp; Keras AI Models
                 </h2>
                 <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '0.15rem 0.5rem', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
@@ -2029,14 +2026,14 @@ export default function VisionTests({ user, setActiveTab }) {
                 onClick={() => setSelectedChart(tab.id)}
                 style={{
                   padding: '0.65rem 1.15rem',
-                  borderRadius: '10px',
-                  background: selectedChart === tab.id ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' : 'rgba(30, 41, 59, 0.6)',
-                  color: selectedChart === tab.id ? '#0f172a' : '#cbd5e1',
-                  border: selectedChart === tab.id ? 'none' : '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '999px',
+                  background: selectedChart === tab.id ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' : '#ffffff',
+                  color: selectedChart === tab.id ? '#ffffff' : '#57534e',
+                  border: selectedChart === tab.id ? 'none' : '1px solid #f0e2d2',
                   fontWeight: 700, fontSize: '0.82rem',
                   cursor: 'pointer',
                   display: 'flex', alignItems: 'center', gap: '0.45rem',
-                  boxShadow: selectedChart === tab.id ? '0 4px 16px rgba(56, 189, 248, 0.3)' : 'none'
+                  boxShadow: selectedChart === tab.id ? '0 6px 18px rgba(233, 122, 38, 0.28)' : 'none'
                 }}
               >
                 <tab.icon size={15} />
@@ -2097,7 +2094,7 @@ export default function VisionTests({ user, setActiveTab }) {
 
               {/* Instructions & Clinical Significance */}
               <div>
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.5rem' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.95rem', marginBottom: '0.65rem' }}>
                     <Info size={18} /> How Clinicians Use the Snellen Chart
                   </div>
@@ -2136,7 +2133,7 @@ export default function VisionTests({ user, setActiveTab }) {
           {selectedChart === 'sivtsev' && (
             <div style={{ textAlign: 'center' }}>
               <div style={{ maxWidth: '680px', margin: '0 auto 1.5rem' }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.5rem' }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.5rem' }}>
                   Authentic Sivtsev Eye Chart (5-Meter Standard)
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: '#94a3b8', lineHeight: 1.5 }}>
@@ -2192,14 +2189,14 @@ export default function VisionTests({ user, setActiveTab }) {
               </div>
 
               <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.75rem' }}>
                   Amsler Grid Clinical Macular Test
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   The Amsler Grid is the gold standard diagnostic tool for detecting <strong>Age-Related Macular Degeneration (AMD)</strong>, central serous chorioretinopathy, and diabetic macular edema.
                 </p>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1rem' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1rem' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#38bdf8', marginBottom: '0.5rem' }}>
                     How to perform the test:
                   </div>
@@ -2245,14 +2242,14 @@ export default function VisionTests({ user, setActiveTab }) {
               </div>
 
               <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.75rem' }}>
                   Astigmatism Meridian Evaluation
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   Astigmatism occurs when the cornea or crystalline lens has unequal curvatures across perpendicular optical meridians (similar to the back of a spoon rather than a sphere).
                 </p>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.25rem' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)', marginBottom: '1.25rem' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#34d399', marginBottom: '0.5rem' }}>
                     What to look for:
                   </div>
@@ -2298,14 +2295,14 @@ export default function VisionTests({ user, setActiveTab }) {
               </div>
 
               <div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1c1917', margin: '0 0 0.75rem' }}>
                   Bichromatic Duochrome Refraction Principle
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                   Due to longitudinal chromatic aberration in the human eye, shorter wavelengths (green light, 535 nm) refract more strongly and focus in front of longer wavelengths (red light, 620 nm).
                 </p>
 
-                <div style={{ background: 'rgba(30, 41, 59, 0.5)', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ background: '#fcfaf7', padding: '1.25rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fbbf24', marginBottom: '0.5rem' }}>
                     Refractive Interpretation:
                   </div>
@@ -2322,7 +2319,7 @@ export default function VisionTests({ user, setActiveTab }) {
           {/* CHART 6: KERAS DEEP LEARNING EYE MODEL CLASSIFIER */}
           {selectedChart === 'keras_model' && (
             <div style={{
-              background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%)',
+              background: 'linear-gradient(135deg, #ffffff 0%, #fff6ec 100%)',
               border: '1px solid rgba(56, 189, 248, 0.3)',
               borderRadius: '18px',
               padding: '2rem'
@@ -2332,7 +2329,7 @@ export default function VisionTests({ user, setActiveTab }) {
                   <Sparkles size={24} color="#38bdf8" />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1c1917', margin: 0 }}>
                     Keras Deep Learning Eye Disease Classifier
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>
@@ -2354,7 +2351,7 @@ export default function VisionTests({ user, setActiveTab }) {
                   { name: 'Uveitis', desc: 'Anterior chamber inflammatory redness' },
                   { name: 'Normal Health', desc: 'Clear corneal clarity & scleral vascular baseline' }
                 ].map(c => (
-                  <div key={c.name} style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <div key={c.name} style={{ background: '#fcfaf7', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                     <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#38bdf8', marginBottom: '0.25rem' }}>{c.name}</div>
                     <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>{c.desc}</div>
                   </div>
