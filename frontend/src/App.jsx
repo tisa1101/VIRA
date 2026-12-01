@@ -19,6 +19,7 @@ import HealthClinicHub from './pages/HealthClinicHub'
 import AdminPortal from './pages/AdminPortal'
 import TelemetryDrawer from './components/TelemetryDrawer'
 import DrGlanceLogo from './components/DrGlanceLogo'
+import DemoGuideModal from './components/DemoGuideModal'
 import { API_BASE, fetchWithRetry } from './config/api'
 
 const NAV_SECTIONS = [
@@ -50,15 +51,21 @@ const NAV_SECTIONS = [
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard')
+  const [initialAuthView, setInitialAuthView] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#demo') return 'demo'
+    if (typeof window !== 'undefined' && window.location.hash === '#register') return 'register'
+    return 'signin'
+  })
   const [viewMode, setViewMode] = useState(() => {
-    // If URL contains hash #login, #portal, or #scan
+    // If URL contains hash #login, #demo, #register, #portal, or #scan
     if (typeof window !== 'undefined') {
       const hash = window.location.hash
-      if (hash === '#login' || hash === '#signin') return 'login'
+      if (hash === '#login' || hash === '#signin' || hash === '#demo' || hash === '#register') return 'login'
       if (hash === '#portal' || hash === '#scan') return 'portal'
     }
     return 'landing'
   })
+  const [demoGuideOpen, setDemoGuideOpen] = useState(false)
 
   const [user, setUser] = useState(() => {
     try {
@@ -104,11 +111,18 @@ function App() {
       .catch(() => {})
   }, [user?.email])
 
-  // Listen to hash routes (#login, #portal, #landing)
+  // Listen to hash routes (#login, #demo, #portal, #landing)
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash
-      if (hash === '#login' || hash === '#signin') {
+      if (hash === '#demo') {
+        setInitialAuthView('demo')
+        setViewMode('login')
+      } else if (hash === '#register') {
+        setInitialAuthView('register')
+        setViewMode('login')
+      } else if (hash === '#login' || hash === '#signin') {
+        setInitialAuthView('signin')
         setViewMode('login')
       } else if (hash === '#portal' || hash === '#scan') {
         setViewMode('portal')
@@ -126,6 +140,21 @@ function App() {
     } catch (e) {}
     setUser(userData)
     setViewMode('portal')
+    if (userData?.is_demo) {
+      setDemoGuideOpen(true)
+    }
+  }
+
+  const handleOpenDemoClinic = () => {
+    if (user) {
+      setActiveTab('dashboard')
+      setViewMode('portal')
+      setDemoGuideOpen(true)
+      return
+    }
+    setInitialAuthView('demo')
+    setViewMode('login')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleLogout = () => {
@@ -151,7 +180,13 @@ function App() {
 
   // If user is accessing the Login page or has no active session
   if (viewMode === 'login' || (!user && viewMode === 'portal')) {
-    return <Login onLogin={handleLogin} onBackToLanding={() => setViewMode('landing')} />
+    return (
+      <Login
+        onLogin={handleLogin}
+        onBackToLanding={() => setViewMode('landing')}
+        initialView={initialAuthView}
+      />
+    )
   }
 
   // If user is viewing the Corporate Landing Page
@@ -159,7 +194,8 @@ function App() {
     return (
       <LandingPage
         onLaunchPortal={handleLaunchPortal}
-        onOpenLogin={() => setViewMode('login')}
+        onOpenLogin={() => { setInitialAuthView('signin'); setViewMode('login'); }}
+        onOpenDemoUser={handleOpenDemoClinic}
       />
     )
   }
@@ -363,8 +399,31 @@ function App() {
             </button>
           </div>
 
-          {/* Right: Bell Icon + User Profile Dropdown Capsule */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', position: 'relative' }}>
+          {/* Right: Demo Guide Pill + Bell Icon + User Profile Dropdown Capsule */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setDemoGuideOpen(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.45rem 0.95rem',
+                borderRadius: '999px',
+                background: '#fff3e8',
+                border: '1px solid #f7dec4',
+                color: '#c25e14',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 2px 10px rgba(233, 122, 38, 0.1)'
+              }}
+              title="Open interactive step-by-step Demo User Guide"
+            >
+              <BookOpen size={15} color="#e97a26" />
+              <span>Demo Guide</span>
+            </button>
+
             <div
               onClick={() => setActiveTab('reminders')}
               style={{
@@ -503,6 +562,14 @@ function App() {
       <TelemetryDrawer
         isOpen={telemetryOpen}
         onClose={() => setTelemetryOpen(false)}
+      />
+
+      <DemoGuideModal
+        isOpen={demoGuideOpen}
+        onClose={() => setDemoGuideOpen(false)}
+        theme="warm"
+        isAuthenticated={true}
+        onNavigateTab={(tab) => setActiveTab(tab)}
       />
 
       <Chatbot />

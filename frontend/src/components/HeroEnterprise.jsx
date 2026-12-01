@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Eye, Smile, Sparkles, ArrowRight, Shield, Zap, Activity, CheckCircle, Info, ChevronRight, Play } from 'lucide-react'
+import { Eye, Smile, Sparkles, ArrowRight, Shield, Zap, Activity, CheckCircle, Info, ChevronRight, Play, UserCheck, BookOpen } from 'lucide-react'
 
 // Curated high-fidelity dual-organ clinical cases for the live above-the-fold interactive sandbox
 const DEMO_CASES = [
@@ -69,7 +69,7 @@ const DEMO_CASES = [
   }
 ]
 
-export default function HeroEnterprise({ onLaunchPortal, onOpenDemoModal }) {
+export default function HeroEnterprise({ onLaunchPortal, onOpenDemoUser, onOpenDemoGuide, onOpenDemoModal }) {
   const [activeCaseId, setActiveCaseId] = useState(DEMO_CASES[0].id)
   const [viewMode, setViewMode] = useState('heatmap') // 'heatmap' | 'original' | 'bounding'
 
@@ -207,6 +207,55 @@ export default function HeroEnterprise({ onLaunchPortal, onOpenDemoModal }) {
               <Zap size={16} color="#38bdf8" />
               <span>Launch Clinical Portal</span>
             </button>
+
+            <a
+              href="#demo"
+              onClick={(e) => {
+                e.preventDefault()
+                if (onOpenDemoUser) onOpenDemoUser()
+                else if (onLaunchPortal) onLaunchPortal()
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.55rem',
+                padding: '0.85rem 1.55rem',
+                borderRadius: '9999px',
+                background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+                color: '#ffffff',
+                fontSize: '0.92rem',
+                fontWeight: 800,
+                textDecoration: 'none',
+                boxShadow: '0 8px 24px rgba(233, 122, 38, 0.35)',
+                cursor: 'pointer',
+              }}
+            >
+              <UserCheck size={16} />
+              <span>Demo Clinic User</span>
+            </a>
+
+            {onOpenDemoGuide && (
+              <button
+                type="button"
+                onClick={onOpenDemoGuide}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  padding: '0.7rem 1.15rem',
+                  borderRadius: '9999px',
+                  background: 'rgba(233, 122, 38, 0.12)',
+                  border: '1px solid rgba(251, 146, 60, 0.35)',
+                  color: '#fdba74',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <BookOpen size={15} />
+                <span>How to Use (Demo Guide)</span>
+              </button>
+            )}
           </div>
 
           {/* Quick Metrics Ticker */}

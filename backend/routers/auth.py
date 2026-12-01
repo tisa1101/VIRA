@@ -742,3 +742,46 @@ def sync_session(req: SessionSyncRequest, db: Session = Depends(get_db)):
         "phone": db_user.phone,
         "role": db_user.role,
     }
+
+
+class DemoLoginRequest(BaseModel):
+    name: str
+
+
+# ─── Demo Clinic User Login (Patient Name Only, Instant Sandbox Access) ───
+@router.post("/demo-login")
+def demo_login(req: DemoLoginRequest, db: Session = Depends(get_db)):
+    clean_name = " ".join((req.name or "").strip().split())
+    if len(clean_name) < 2:
+        raise HTTPException(status_code=400, detail="Please enter a patient name (at least 2 characters)")
+
+    slug = "".join(ch for ch in clean_name.lower() if ch.isalnum())[:16] or "patient"
+    suffix = random.randint(1000, 9999)
+    demo_email = f"demo.{slug}.{suffix}@demo.drglance.ai"
+    while db.query(User).filter(User.email == demo_email).first():
+        suffix = random.randint(1000, 9999)
+        demo_email = f"demo.{slug}.{suffix}@demo.drglance.ai"
+
+    now = datetime.datetime.utcnow()
+    db_user = User(
+        name=clean_name,
+        email=demo_email,
+        phone=None,
+        role="user",
+        created_at=now,
+        last_login=now,
+    )
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+
+    return {
+        "success": True,
+        "user_id": db_user.id,
+        "name": db_user.name,
+        "email": db_user.email,
+        "phone": db_user.phone,
+        "role": db_user.role,
+        "is_demo": True,
+        "message": f"Welcome to the Demo Clinic, {db_user.name}!"
+    }

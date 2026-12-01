@@ -4,13 +4,20 @@ import {
   Sparkles, Shield, ArrowRight, Eye, EyeOff, Smile, Activity, Check, Zap,
   Mail, KeyRound, RefreshCw, AlertCircle, CheckCircle2, User, UserPlus, Lock,
   ChevronRight, Laptop, ShieldCheck, Heart, LogIn, Smartphone, Phone,
-  Settings, ExternalLink, X
+  Settings, ExternalLink, X, BookOpen
 } from 'lucide-react'
 import DrGlanceLogo from '../components/DrGlanceLogo'
+import DemoGuideModal from '../components/DemoGuideModal'
 
-export default function Login({ onLogin, onBackToLanding }) {
-  // Primary View: 'signin' | 'register'
-  const [panelView, setPanelView] = useState('signin')
+export default function Login({ onLogin, onBackToLanding, initialView = 'signin' }) {
+  // Primary View: 'signin' | 'register' | 'demo'
+  const [panelView, setPanelView] = useState(initialView || 'signin')
+  const [showDemoGuide, setShowDemoGuide] = useState(false)
+  const [demoName, setDemoName] = useState('')
+
+  useEffect(() => {
+    if (initialView) setPanelView(initialView)
+  }, [initialView])
   // Sign-In Method: 'password' (Email/Phone + Password), 'otp' (Email OTP), 'phone' (Mobile SMS OTP), 'google' (Gmail 1-Click)
   const [authMode, setAuthMode] = useState('password')
   
@@ -481,6 +488,52 @@ export default function Login({ onLogin, onBackToLanding }) {
     }
   }
 
+  // Demo Clinic User Access (Patient Name Only)
+  const handleDemoSubmit = async (e, presetName = null) => {
+    if (e) e.preventDefault()
+    setError('')
+    setSuccessMsg('')
+
+    const cleanName = (presetName ?? demoName).trim()
+    if (cleanName.length < 2) {
+      setError('Please enter a patient name (at least 2 characters) to launch the Demo Clinic.')
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/demo-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: cleanName })
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data.detail || 'Could not start demo clinic session')
+      }
+      onLogin({
+        user_id: data.user_id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        role: 'user',
+        is_demo: true
+      })
+    } catch (_) {
+      const slug = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || 'patient'
+      onLogin({
+        user_id: null,
+        name: cleanName,
+        email: `demo.${slug}@demo.drglance.ai`,
+        phone: null,
+        role: 'user',
+        is_demo: true
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div style={{
       display: 'flex',
@@ -507,27 +560,48 @@ export default function Login({ onLogin, onBackToLanding }) {
         borderRight: '1px solid rgba(255, 255, 255, 0.08)',
       }}>
         {/* Brand Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
           <DrGlanceLogo size="lg" variant="horizontal" theme="dark" />
-          {onBackToLanding && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
             <button
               type="button"
-              onClick={onBackToLanding}
+              onClick={() => setShowDemoGuide(true)}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'rgba(233, 122, 38, 0.16)',
+                border: '1px solid rgba(251, 146, 60, 0.45)',
                 borderRadius: '9999px',
-                padding: '0.45rem 1rem',
-                color: '#38bdf8',
+                padding: '0.45rem 0.95rem',
+                color: '#fdba74',
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
               }}
             >
-              ← Corporate Website
+              <BookOpen size={14} /> Demo Guide
             </button>
-          )}
+            {onBackToLanding && (
+              <button
+                type="button"
+                onClick={onBackToLanding}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  borderRadius: '9999px',
+                  padding: '0.45rem 1rem',
+                  color: '#38bdf8',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                ← Corporate Website
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Hero Narrative */}
@@ -885,7 +959,7 @@ export default function Login({ onLogin, onBackToLanding }) {
             </div>
           )}
 
-          {/* Primary Segmented Switch: Sign In vs Register New User */}
+          {/* Primary Segmented Switch: Sign In vs Sign Up vs Demo User */}
           <div style={{
             display: 'flex',
             background: 'rgba(255, 255, 255, 0.04)',
@@ -900,22 +974,22 @@ export default function Login({ onLogin, onBackToLanding }) {
               onClick={() => { setPanelView('signin'); setError(''); setSuccessMsg(''); }}
               style={{
                 flex: 1,
-                padding: '0.65rem 0.75rem',
+                padding: '0.65rem 0.5rem',
                 borderRadius: '10px',
                 border: 'none',
                 background: panelView === 'signin' ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' : 'transparent',
                 color: panelView === 'signin' ? '#0f172a' : '#94a3b8',
                 fontWeight: 800,
-                fontSize: '0.84rem',
+                fontSize: '0.8rem',
                 cursor: 'pointer',
                 transition: 'all 0.18s ease',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.4rem',
+                gap: '0.35rem',
               }}
             >
-              <LogIn size={15} /> Sign In
+              <LogIn size={14} /> Sign In
             </button>
 
             <button
@@ -923,22 +997,45 @@ export default function Login({ onLogin, onBackToLanding }) {
               onClick={() => { setPanelView('register'); setError(''); setSuccessMsg(''); }}
               style={{
                 flex: 1,
-                padding: '0.65rem 0.75rem',
+                padding: '0.65rem 0.5rem',
                 borderRadius: '10px',
                 border: 'none',
                 background: panelView === 'register' ? 'linear-gradient(135deg, #34d399 0%, #059669 100%)' : 'transparent',
                 color: panelView === 'register' ? '#0f172a' : '#94a3b8',
                 fontWeight: 800,
-                fontSize: '0.84rem',
+                fontSize: '0.8rem',
                 cursor: 'pointer',
                 transition: 'all 0.18s ease',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.4rem',
+                gap: '0.35rem',
               }}
             >
-              <UserPlus size={15} /> Register New User
+              <UserPlus size={14} /> Sign Up
+            </button>
+
+            <button
+              type="button"
+              onClick={() => { setPanelView('demo'); setError(''); setSuccessMsg(''); }}
+              style={{
+                flex: 1,
+                padding: '0.65rem 0.5rem',
+                borderRadius: '10px',
+                border: 'none',
+                background: panelView === 'demo' ? 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)' : 'transparent',
+                color: panelView === 'demo' ? '#ffffff' : '#fdba74',
+                fontWeight: 800,
+                fontSize: '0.8rem',
+                cursor: 'pointer',
+                transition: 'all 0.18s ease',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.35rem',
+              }}
+            >
+              <Sparkles size={14} /> Demo User
             </button>
           </div>
 
@@ -1088,16 +1185,186 @@ export default function Login({ onLogin, onBackToLanding }) {
             </div>
           )}
 
+          {/* ═══════════════ DEMO CLINIC USER VIEW (PATIENT NAME ONLY) ═══════════════ */}
+          {panelView === 'demo' && (
+            <form onSubmit={(e) => handleDemoSubmit(e)}>
+              <div style={{ marginBottom: '1.25rem' }}>
+                <div style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  padding: '0.25rem 0.65rem',
+                  borderRadius: '999px',
+                  background: 'rgba(233, 122, 38, 0.16)',
+                  border: '1px solid rgba(251, 146, 60, 0.35)',
+                  color: '#fdba74',
+                  fontSize: '0.7rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  marginBottom: '0.6rem',
+                }}>
+                  <Sparkles size={12} /> Instant Demo Clinic Access
+                </div>
+                <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
+                  Enter as Demo Clinic User
+                </h2>
+                <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0, lineHeight: 1.5 }}>
+                  Just enter a <strong style={{ color: '#f8fafc' }}>Patient Name</strong> below to unlock AI Diagnostic Scans, 9-Phase Vision Tests, Care Reminders, and Clinics — no email or password needed.
+                </p>
+              </div>
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Patient Name <span style={{ color: '#f97316' }}>*</span>
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <User size={16} color="#94a3b8" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Maya Patel"
+                    value={demoName}
+                    onChange={(e) => setDemoName(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.82rem 1rem 0.82rem 2.6rem',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 23, 42, 0.8)',
+                      border: '1px solid rgba(251, 146, 60, 0.35)',
+                      color: '#ffffff',
+                      fontSize: '0.9rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* 1-Click Quick Demo Names */}
+              <div style={{ marginBottom: '1.35rem' }}>
+                <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginBottom: '0.45rem' }}>
+                  Or try a sample patient profile in one click:
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                  {['Maya Patel', 'Alex Rivera', 'Rohan Sen'].map(sample => (
+                    <button
+                      key={sample}
+                      type="button"
+                      onClick={() => {
+                        setDemoName(sample)
+                        handleDemoSubmit(null, sample)
+                      }}
+                      style={{
+                        padding: '0.35rem 0.75rem',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255, 255, 255, 0.14)',
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        color: '#e2e8f0',
+                        fontSize: '0.76rem',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      + {sample}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: '100%',
+                  padding: '0.88rem',
+                  borderRadius: '12px',
+                  background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+                  border: 'none',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '0.94rem',
+                  cursor: loading ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  boxShadow: '0 8px 22px rgba(233, 122, 38, 0.32)',
+                }}
+              >
+                {loading ? <RefreshCw size={16} className="animate-spin" /> : <>Enter Demo Clinic <ArrowRight size={16} /></>}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowDemoGuide(true)}
+                style={{
+                  width: '100%',
+                  marginTop: '0.75rem',
+                  padding: '0.68rem',
+                  borderRadius: '12px',
+                  background: 'rgba(255, 255, 255, 0.04)',
+                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  color: '#fdba74',
+                  fontWeight: 700,
+                  fontSize: '0.82rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.45rem',
+                }}
+              >
+                <BookOpen size={15} /> Read Step-by-Step Demo User Guide
+              </button>
+            </form>
+          )}
+
           {/* ═══════════════ REGISTER NEW USER VIEW (Name + Phone + Email + Password) ═══════════════ */}
           {panelView === 'register' && (
             <form onSubmit={handleRegisterSubmit}>
-              <div style={{ marginBottom: '1.35rem' }}>
+              <div style={{ marginBottom: '1.1rem' }}>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.3rem' }}>
                   Register New Account
                 </h2>
                 <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
                   Create your VIRA patient profile with your phone number, email ID, and password.
                 </p>
+              </div>
+
+              {/* Shortcut Banner inside Sign Up Screen for Demo User (Name Only) */}
+              <div style={{
+                marginBottom: '1.15rem',
+                padding: '0.75rem 0.95rem',
+                borderRadius: '12px',
+                background: 'rgba(233, 122, 38, 0.12)',
+                border: '1px solid rgba(251, 146, 60, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+              }}>
+                <div style={{ fontSize: '0.78rem', color: '#fed7aa' }}>
+                  <strong>Just exploring?</strong> Enter only a Patient Name as a Demo User.
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setPanelView('demo'); setError(''); }}
+                  style={{
+                    padding: '0.38rem 0.85rem',
+                    borderRadius: '999px',
+                    background: '#e97a26',
+                    border: 'none',
+                    color: '#ffffff',
+                    fontSize: '0.74rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Use Demo User →
+                </button>
               </div>
 
               {/* Full Name */}
@@ -2058,6 +2325,14 @@ export default function Login({ onLogin, onBackToLanding }) {
 
         </div>
       </div>
+
+      <DemoGuideModal
+        isOpen={showDemoGuide}
+        onClose={() => setShowDemoGuide(false)}
+        theme="dark"
+        isAuthenticated={false}
+        onStartDemoLogin={() => setPanelView('demo')}
+      />
     </div>
   )
 }

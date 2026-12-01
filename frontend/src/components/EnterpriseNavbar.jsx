@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { Eye, Smile, Sparkles, ChevronDown, Menu, X, ArrowRight, Shield, Zap, Stethoscope, Building2, Award } from 'lucide-react'
+import { Eye, Smile, Sparkles, ChevronDown, Menu, X, ArrowRight, Shield, Zap, Stethoscope, Building2, Award, BookOpen, UserCheck } from 'lucide-react'
 import DrGlanceLogo from './DrGlanceLogo'
 
-export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDemoModal, onNavigateSection }) {
+export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDemoUser, onOpenDemoGuide, onOpenDemoModal, onNavigateSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState(null)
 
@@ -217,10 +217,59 @@ export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDe
           >
             Specialists
           </button>
+
+          {onOpenDemoGuide && (
+            <button
+              type="button"
+              onClick={onOpenDemoGuide}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#fdba74',
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                padding: '0.4rem 0',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+              }}
+            >
+              <BookOpen size={14} /> Demo Guide
+            </button>
+          )}
         </nav>
 
         {/* Right Action Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+          {/* Direct Link to Demo Clinic User */}
+          <a
+            href="#demo"
+            onClick={(e) => {
+              e.preventDefault()
+              if (onOpenDemoUser) onOpenDemoUser()
+              else if (onOpenLogin) onOpenLogin()
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.42rem',
+              padding: '0.52rem 1.05rem',
+              borderRadius: '9999px',
+              background: 'rgba(233, 122, 38, 0.16)',
+              border: '1px solid rgba(251, 146, 60, 0.45)',
+              color: '#fdba74',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              textDecoration: 'none',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <UserCheck size={14} />
+            <span>Demo Clinic User</span>
+          </a>
+
           {/* Sign In / OTP Button */}
           <button
             type="button"
@@ -356,6 +405,44 @@ export default function EnterpriseNavbar({ onLaunchPortal, onOpenLogin, onOpenDe
             Verified Specialists
           </button>
           <div style={{ paddingTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <a
+              href="#demo"
+              onClick={(e) => {
+                e.preventDefault()
+                setMobileMenuOpen(false)
+                if (onOpenDemoUser) onOpenDemoUser()
+              }}
+              style={{
+                width: '100%',
+                padding: '0.75rem',
+                borderRadius: '12px',
+                background: 'linear-gradient(135deg, #f28a35 0%, #e97a26 100%)',
+                color: '#ffffff',
+                fontWeight: 800,
+                textAlign: 'center',
+                textDecoration: 'none',
+                boxSizing: 'border-box',
+              }}
+            >
+              Demo Clinic User (Name Only)
+            </a>
+            {onOpenDemoGuide && (
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); onOpenDemoGuide(); }}
+                style={{
+                  width: '100%',
+                  padding: '0.7rem',
+                  borderRadius: '12px',
+                  background: 'rgba(233, 122, 38, 0.16)',
+                  border: '1px solid rgba(251, 146, 60, 0.45)',
+                  color: '#fdba74',
+                  fontWeight: 700,
+                }}
+              >
+                📖 Open Demo User Guide
+              </button>
+            )}
             <button
               type="button"
               onClick={onLaunchPortal}

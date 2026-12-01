@@ -7,6 +7,7 @@ import ClinicRoiCalculator from '../components/ClinicRoiCalculator'
 import ClinicalValidationSection from '../components/ClinicalValidationSection'
 import EnterpriseFooter from '../components/EnterpriseFooter'
 import EnterpriseDemoModal from '../components/EnterpriseDemoModal'
+import DemoGuideModal from '../components/DemoGuideModal'
 
 const FAQ_ITEMS = [
   {
@@ -31,8 +32,9 @@ const FAQ_ITEMS = [
   }
 ]
 
-export default function LandingPage({ onLaunchPortal, onOpenLogin }) {
+export default function LandingPage({ onLaunchPortal, onOpenLogin, onOpenDemoUser }) {
   const [demoModalOpen, setDemoModalOpen] = useState(false)
+  const [demoGuideOpen, setDemoGuideOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
 
   const handleNavigateSection = (sectionId) => {
@@ -55,6 +57,8 @@ export default function LandingPage({ onLaunchPortal, onOpenLogin }) {
       <EnterpriseNavbar
         onLaunchPortal={onLaunchPortal}
         onOpenLogin={onOpenLogin}
+        onOpenDemoUser={onOpenDemoUser}
+        onOpenDemoGuide={() => setDemoGuideOpen(true)}
         onOpenDemoModal={() => setDemoModalOpen(true)}
         onNavigateSection={handleNavigateSection}
       />
@@ -62,6 +66,8 @@ export default function LandingPage({ onLaunchPortal, onOpenLogin }) {
       {/* ── 2. Hero Section with Above-the-Fold Interactive AI Demo Sandbox ── */}
       <HeroEnterprise
         onLaunchPortal={onLaunchPortal}
+        onOpenDemoUser={onOpenDemoUser}
+        onOpenDemoGuide={() => setDemoGuideOpen(true)}
         onOpenDemoModal={() => setDemoModalOpen(true)}
       />
 
@@ -456,11 +462,18 @@ export default function LandingPage({ onLaunchPortal, onOpenLogin }) {
         onNavigateSection={handleNavigateSection}
       />
 
-      {/* ── 11. Modal: Enterprise Demo Walkthrough ── */}
+      {/* ── 11. Modal: Enterprise Demo Walkthrough & User Guide ── */}
       <EnterpriseDemoModal
         isOpen={demoModalOpen}
         onClose={() => setDemoModalOpen(false)}
         onLaunchPortal={onLaunchPortal}
+      />
+      <DemoGuideModal
+        isOpen={demoGuideOpen}
+        onClose={() => setDemoGuideOpen(false)}
+        theme="dark"
+        isAuthenticated={false}
+        onStartDemoLogin={onOpenDemoUser}
       />
     </div>
   )
