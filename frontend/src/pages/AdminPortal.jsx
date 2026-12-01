@@ -4,7 +4,7 @@ import {
   ShieldAlert, Users, Star, MessageSquare, Download, RefreshCw,
   Search, Filter, CheckCircle2, AlertCircle, Clock, Eye, Sparkles,
   Smile, Activity, Calendar, Award, ChevronRight, UserCheck, Trash2,
-  FileText, ShieldCheck, ThumbsUp, Send, Layers, ArrowUpRight, Mail
+  FileText, ShieldCheck, ThumbsUp, Send, Layers, ArrowUpRight, Mail, Phone
 } from 'lucide-react'
 
 export default function AdminPortal({ user, setActiveTab }) {
@@ -287,18 +287,18 @@ export default function AdminPortal({ user, setActiveTab }) {
   // Export records to CSV
   const handleExportCSV = () => {
     let csvContent = "data:text/csv;charset=utf-8,"
-    csvContent += "Type,ID,Name,Email,Role/Feature,Rating,Comments/LastActive,Status/Scans,CreatedAt\n"
+    csvContent += "Type,ID,Name,Email,Phone,Role/Feature,Rating,Comments/LastActive,Status/Scans,CreatedAt\n"
 
     users.forEach(u => {
-      csvContent += `User,${u.id},"${u.name}","${u.email}",${u.role},N/A,"${u.last_login}",Scans:${u.total_scans},"${u.created_at}"\n`
+      csvContent += `User,${u.id},"${u.name}","${u.email}","${u.phone || 'N/A'}",${u.role},N/A,"${u.last_login}",Scans:${u.total_scans},"${u.created_at}"\n`
     })
 
     feedbacks.forEach(f => {
-      csvContent += `Feedback,${f.id},"${f.user_name}","${f.user_email}","${f.feature}",${f.rating},"${f.comments.replace(/"/g, '""')}","${f.status}","${f.created_at}"\n`
+      csvContent += `Feedback,${f.id},"${f.user_name}","${f.user_email}",N/A,"${f.feature}",${f.rating},"${f.comments.replace(/"/g, '""')}","${f.status}","${f.created_at}"\n`
     })
 
     emailLogs.forEach(l => {
-      csvContent += `Notification,${l.id},"${l.recipient_name}","${l.recipient_email}","${l.notification_type}",N/A,"${l.content_preview?.replace(/"/g, '""')}","${l.status}","${l.sent_at}"\n`
+      csvContent += `Notification,${l.id},"${l.recipient_name}","${l.recipient_email}",N/A,"${l.notification_type}",N/A,"${l.content_preview?.replace(/"/g, '""')}","${l.status}","${l.sent_at}"\n`
     })
 
     const encodedUri = encodeURI(csvContent)
@@ -371,6 +371,7 @@ export default function AdminPortal({ user, setActiveTab }) {
     return (
       u.name?.toLowerCase().includes(term) ||
       u.email?.toLowerCase().includes(term) ||
+      u.phone?.toLowerCase().includes(term) ||
       u.role?.toLowerCase().includes(term)
     )
   })
@@ -694,7 +695,7 @@ export default function AdminPortal({ user, setActiveTab }) {
             <Search size={16} color="#64748b" style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
-              placeholder={activeSubTab === 'users' ? 'Search user or email...' : 'Search feedback or feature...'}
+              placeholder={activeSubTab === 'users' ? 'Search name, email, or phone...' : 'Search feedback or feature...'}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               style={{
@@ -736,11 +737,11 @@ export default function AdminPortal({ user, setActiveTab }) {
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
               <thead>
                 <tr style={{ background: 'rgba(30, 41, 59, 0.6)', color: '#94a3b8', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <th style={{ padding: '0.85rem 1.25rem' }}>Patient / User</th>
+                  <th style={{ padding: '0.85rem 1.25rem' }}>Registered Name &amp; Email</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Phone Number</th>
                   <th style={{ padding: '0.85rem 1rem' }}>Role</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>Scans Completed</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>Vision Tests</th>
-                  <th style={{ padding: '0.85rem 1rem' }}>Last Active</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Scans &amp; Tests</th>
+                  <th style={{ padding: '0.85rem 1rem' }}>Registered / Last Active</th>
                   <th style={{ padding: '0.85rem 1.25rem', textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
@@ -777,6 +778,17 @@ export default function AdminPortal({ user, setActiveTab }) {
                       </div>
                     </td>
 
+                    <td style={{ padding: '1rem 1rem', color: '#e2e8f0', fontWeight: 600 }}>
+                      {u.phone ? (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                          <Phone size={13} color="#34d399" />
+                          <span>+91 {u.phone}</span>
+                        </div>
+                      ) : (
+                        <span style={{ color: '#64748b', fontSize: '0.78rem' }}>Not provided</span>
+                      )}
+                    </td>
+
                     <td style={{ padding: '1rem 1rem' }}>
                       <span style={{
                         padding: '0.2rem 0.6rem',
@@ -792,26 +804,28 @@ export default function AdminPortal({ user, setActiveTab }) {
                     </td>
 
                     <td style={{ padding: '1rem 1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#34d399', fontWeight: 700 }}>
-                        <Sparkles size={14} /> {u.total_scans || 0} scans
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', fontSize: '0.78rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#34d399', fontWeight: 700 }}>
+                          <Sparkles size={13} /> {u.total_scans || 0} scans
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#c084fc', fontWeight: 700 }}>
+                          <Eye size={13} /> {u.total_vision_tests || 0} tests
+                        </div>
                       </div>
                     </td>
 
-                    <td style={{ padding: '1rem 1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#c084fc', fontWeight: 700 }}>
-                        <Eye size={14} /> {u.total_vision_tests || 0} tests
+                    <td style={{ padding: '1rem 1rem', color: '#94a3b8', fontSize: '0.78rem' }}>
+                      <div style={{ color: '#cbd5e1', fontWeight: 600 }}>Reg: {u.created_at || 'Recently'}</div>
+                      <div style={{ marginTop: '0.15rem' }}>
+                        <Clock size={11} style={{ display: 'inline', marginRight: '4px' }} />
+                        Active: {u.last_login || 'Now'}
                       </div>
-                    </td>
-
-                    <td style={{ padding: '1rem 1rem', color: '#94a3b8', fontSize: '0.8rem' }}>
-                      <Clock size={12} style={{ display: 'inline', marginRight: '4px' }} />
-                      {u.last_login || 'Active now'}
                     </td>
 
                     <td style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>
                       <button
                         onClick={() => {
-                          setStatusMessage(`Audit record dispatched for ${u.name} (${u.email})`)
+                          setStatusMessage(`Audit record loaded for ${u.name} (${u.email}${u.phone ? ` / +91 ${u.phone}` : ''})`)
                           setTimeout(() => setStatusMessage(''), 3000)
                         }}
                         style={{

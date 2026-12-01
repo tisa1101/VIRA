@@ -16,13 +16,23 @@ router = APIRouter()
 def hash_password(password: str) -> str:
     return hashlib.sha256(password.encode('utf-8')).hexdigest()
 
+def normalize_phone(raw_phone: Optional[str]) -> Optional[str]:
+    if not raw_phone:
+        return None
+    digits = "".join(filter(str.isdigit, raw_phone))
+    if len(digits) < 10:
+        return None
+    return digits[-10:]
+
 class UserCreate(BaseModel):
     name: str
     email: str
     password: str
+    phone: Optional[str] = None
 
 class UserLogin(BaseModel):
-    email: str
+    identifier: Optional[str] = None
+    email: Optional[str] = None
     password: str
 
 class SendOTPRequest(BaseModel):
@@ -61,21 +71,45 @@ ADMIN_EMAILS = [
 def is_admin_email(email: str) -> bool:
     return email.strip().lower() == "tisabiswal29@gmail.com"
 
-# ─── Standard Password Signup ───
+# ─── Standard Password Signup (Name + Phone + Email + Password) ───
 @router.post("/signup")
 def create_user(user: UserCreate, db: Session = Depends(get_db)):
+    clean_name = user.name.strip()
+    if not clean_name:
+        raise HTTPException(status_code=400, detail="Full name is required")
+
     clean_email = user.email.strip().lower()
-    db_user = db.query(User).filter(User.email == clean_email).first()
-    if db_user:
-        raise HTTPException(status_code=400, detail="Email already registered")
-    
+    if not clean_email or "@" not in clean_email:
+        raise HTTPException(status_code=400, detail="Please enter a valid email address")
+
+    clean_phone = None
+    if user.phone is not None and user.phone.strip():
+        clean_phone = normalize_phone(user.phone)
+        if not clean_phone:
+            raise HTTPException(status_code=400, detail="Please enter a valid 10-digit mobile number")
+
+    if len(user.password or "") < 4:
+        raise HTTPException(status_code=400, detail="Password must be at least 4 characters long")
+
+    if is_admin_email(clean_email):
+        raise HTTPException(status_code=400, detail="This email is reserved for the platform administrator. Please sign in instead.")
+
+    existing_email = db.query(User).filter(User.email == clean_email).first()
+    if existing_email:
+        raise HTTPException(status_code=400, detail="Email ID is already registered")
+
+    if clean_phone:
+        existing_phone = db.query(User).filter(User.phone == clean_phone).first()
+        if existing_phone:
+            raise HTTPException(status_code=400, detail="Phone number is already registered")
+
     hashed_password = hash_password(user.password)
-    role = "admin" if is_admin_email(clean_email) else "user"
     new_user = User(
         email=clean_email,
-        name=user.name.strip(),
+        phone=clean_phone,
+        name=clean_name,
         hashed_password=hashed_password,
-        role=role,
+        role="user",
         created_at=datetime.datetime.utcnow(),
         last_login=datetime.datetime.utcnow()
     )
@@ -83,27 +117,44 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_user)
     return {
-        "message": "User created successfully",
+        "success": True,
+        "message": "Account registered successfully",
         "user_id": new_user.id,
         "name": new_user.name,
         "email": new_user.email,
+        "phone": new_user.phone,
         "role": new_user.role
     }
 
-# ─── Standard Password Login (Strict Admin: tisabiswal29@gmail.com / bububaby) ───
+# ─── Password Login via Email ID or Phone Number (Strict Admin: tisabiswal29@gmail.com / bububaby) ───
 @router.post("/login")
 def login(user: UserLogin, db: Session = Depends(get_db)):
-    clean_email = user.email.strip().lower()
-    db_user = db.query(User).filter(User.email == clean_email).first()
+    raw_identifier = (user.identifier or user.email or "").strip()
+    if not raw_identifier:
+        raise HTTPException(status_code=400, detail="Please enter your email ID or phone number")
+
+    clean_lower = raw_identifier.lower()
+    clean_phone = normalize_phone(raw_identifier) if "@" not in raw_identifier else None
+
+    db_user = None
+    if "@" in raw_identifier:
+        db_user = db.query(User).filter(User.email == clean_lower).first()
+    elif clean_phone:
+        db_user = db.query(User).filter(User.phone == clean_phone).first()
+        if not db_user:
+            db_user = db.query(User).filter(User.email == clean_lower).first()
+    else:
+        db_user = db.query(User).filter(User.email == clean_lower).first()
 
     # Sole Administrator access check
-    if clean_email == "tisabiswal29@gmail.com":
+    is_sole_admin = (clean_lower == "tisabiswal29@gmail.com") or (db_user and is_admin_email(db_user.email or ""))
+    if is_sole_admin:
         if user.password != "bububaby":
-            raise HTTPException(status_code=400, detail="Incorrect email or password")
+            raise HTTPException(status_code=400, detail="Incorrect email/phone or password")
         
         if not db_user:
             db_user = User(
-                email=clean_email,
+                email="tisabiswal29@gmail.com",
                 name="Tisa Biswal",
                 hashed_password=hash_password("bububaby"),
                 role="admin",
@@ -118,33 +169,41 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
         db.commit()
         db.refresh(db_user)
         return {
+            "success": True,
             "message": "Admin login successful",
             "user_id": db_user.id,
             "name": db_user.name,
             "email": db_user.email,
+            "phone": db_user.phone,
             "role": "admin"
         }
 
     # All other users / patients
-    if not db_user or db_user.hashed_password != hash_password(user.password):
-        raise HTTPException(status_code=400, detail="Incorrect email or password")
+    if not db_user:
+        raise HTTPException(status_code=400, detail="No registered account found with that email or phone number")
+    if not db_user.hashed_password:
+        raise HTTPException(status_code=400, detail="This account uses OTP login and has no password set. Sign in with Email or Mobile OTP.")
+    if db_user.hashed_password != hash_password(user.password):
+        raise HTTPException(status_code=400, detail="Incorrect email/phone or password")
     
     db_user.role = "user"
     db_user.last_login = datetime.datetime.utcnow()
     db.commit()
     return {
+        "success": True,
         "message": "Login successful",
         "user_id": db_user.id,
         "name": db_user.name,
         "email": db_user.email,
+        "phone": db_user.phone,
         "role": "user"
     }
 
 def dispatch_otp_email(recipient_email: str, otp_code: str) -> tuple[bool, str]:
     smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER") or "smtp.gmail.com"
     smtp_port = int(os.getenv("SMTP_PORT", 587))
-    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
-    smtp_password = os.getenv("SMTP_PASSWORD")
+    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME") or os.getenv("GMAIL_USER")
+    smtp_password = os.getenv("SMTP_PASSWORD") or os.getenv("GMAIL_APP_PASSWORD")
     sender_email = os.getenv("SMTP_FROM") or os.getenv("SENDER_EMAIL") or smtp_user or "no-reply@drglance.ai"
 
     subject = f"Your VIRA Verification Code is {otp_code}"
@@ -377,6 +436,7 @@ def verify_otp(req: VerifyOTPRequest, db: Session = Depends(get_db)):
         "user_id": db_user.id,
         "name": db_user.name,
         "email": db_user.email,
+        "phone": db_user.phone,
         "role": db_user.role or "user"
     }
 
@@ -544,8 +604,8 @@ def verify_phone_otp(req: VerifyPhoneOTPRequest, db: Session = Depends(get_db)):
 # ─── Live Delivery Gateway Status & Configuration ───
 @router.get("/gateway-status")
 def get_gateway_status():
-    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
-    smtp_password = os.getenv("SMTP_PASSWORD")
+    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME") or os.getenv("GMAIL_USER")
+    smtp_password = os.getenv("SMTP_PASSWORD") or os.getenv("GMAIL_APP_PASSWORD")
     fast2sms_key = os.getenv("FAST2SMS_API_KEY")
     twilio_sid = os.getenv("TWILIO_ACCOUNT_SID")
     

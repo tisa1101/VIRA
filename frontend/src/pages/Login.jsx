@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { API_BASE } from '../config/api'
 import {
-  Sparkles, Shield, ArrowRight, Eye, Smile, Activity, Check, Zap,
-  Mail, KeyRound, RefreshCw, AlertCircle, CheckCircle2, User, Lock,
+  Sparkles, Shield, ArrowRight, Eye, EyeOff, Smile, Activity, Check, Zap,
+  Mail, KeyRound, RefreshCw, AlertCircle, CheckCircle2, User, UserPlus, Lock,
   ChevronRight, Laptop, ShieldCheck, Heart, LogIn, Smartphone, Phone,
   Settings, ExternalLink, X
 } from 'lucide-react'
 import DrGlanceLogo from '../components/DrGlanceLogo'
 
 export default function Login({ onLogin, onBackToLanding }) {
-  // Mode: 'phone' (Flipkart/Amazon style Mobile SMS OTP), 'otp' (email OTP), 'google' (gmail 1-click), 'password' (classic)
-  const [authMode, setAuthMode] = useState('phone')
+  // Primary View: 'signin' | 'register'
+  const [panelView, setPanelView] = useState('signin')
+  // Sign-In Method: 'password' (Email/Phone + Password), 'otp' (Email OTP), 'phone' (Mobile SMS OTP), 'google' (Gmail 1-Click)
+  const [authMode, setAuthMode] = useState('password')
   
   // Real Delivery Gateway Configuration State
   const [showGatewayModal, setShowGatewayModal] = useState(false)
@@ -29,10 +31,12 @@ export default function Login({ onLogin, onBackToLanding }) {
   const [phoneOtpSent, setPhoneOtpSent] = useState(false)
   const [phoneResendTimer, setPhoneResendTimer] = useState(0)
 
-  // Email OTP State
+  // Email, Registration & Password State
   const [email, setEmail] = useState('')
+  const [identifier, setIdentifier] = useState('') // Email ID OR Phone Number for Password Login
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [otp, setOtp] = useState(['', '', '', '', '', ''])
   const [otpSent, setOtpSent] = useState(false)
   const [resendTimer, setResendTimer] = useState(0)
@@ -347,6 +351,7 @@ export default function Login({ onLogin, onBackToLanding }) {
         user_id: data.user_id,
         name: data.name,
         email: data.email,
+        phone: data.phone,
         role: data.role
       })
     } catch (err) {
@@ -407,21 +412,85 @@ export default function Login({ onLogin, onBackToLanding }) {
     setLoading(false)
   }
 
-  // Classic Password Login / Signup
+  // Dedicated Registration Submit (Full Name + Phone Number + Email ID + Password)
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    setSuccessMsg('')
+
+    const cleanName = name.trim()
+    const cleanPhone = phone.replace(/\D/g, '').slice(-10)
+    const cleanEmail = email.trim().toLowerCase()
+
+    if (!cleanName) {
+      setError('Please enter your full name')
+      return
+    }
+    if (cleanPhone.length !== 10) {
+      setError('Please enter a valid 10-digit phone number')
+      return
+    }
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      setError('Please enter a valid email address')
+      return
+    }
+    if (password.length < 4) {
+      setError('Password must be at least 4 characters')
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          phone: cleanPhone,
+          email: cleanEmail,
+          password
+        })
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data.detail || 'Registration failed')
+      }
+
+      onLogin({
+        user_id: data.user_id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        role: data.role || 'user'
+      })
+    } catch (err) {
+      setError(err.message || 'Unable to register account')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Password Sign In (supports Email ID OR Phone Number + Password)
   const handlePasswordSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    setSuccessMsg('')
+
+    const rawId = (identifier || email).trim()
+    if (!rawId) {
+      setError('Please enter your registered email ID or phone number')
+      return
+    }
+
     setLoading(true)
-
-    const cleanEmail = email.trim().toLowerCase()
-    const endpoint = isSignUp ? '/api/auth/signup' : '/api/auth/login'
-    const payload = isSignUp ? { name: name.trim() || 'Verified Member', email: cleanEmail, password } : { email: cleanEmail, password }
-
     try {
-      const res = await fetch(`${API_BASE}${endpoint}`, {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          identifier: rawId,
+          password
+        })
       })
       const data = await res.json()
       if (!res.ok) {
@@ -431,6 +500,7 @@ export default function Login({ onLogin, onBackToLanding }) {
         user_id: data.user_id,
         name: data.name,
         email: data.email,
+        phone: data.phone,
         role: data.role || 'user'
       })
     } catch (err) {
@@ -844,112 +914,171 @@ export default function Login({ onLogin, onBackToLanding }) {
             </div>
           )}
 
-          {/* Mode Switcher Pills */}
+          {/* Primary Segmented Switch: Sign In vs Register New User */}
           <div style={{
             display: 'flex',
-            background: 'rgba(0, 0, 0, 0.35)',
+            background: 'rgba(255, 255, 255, 0.04)',
             padding: '4px',
-            borderRadius: '12px',
-            marginBottom: '1.75rem',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            gap: '2px',
+            borderRadius: '14px',
+            marginBottom: '1rem',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            gap: '4px',
           }}>
             <button
               type="button"
-              onClick={() => { setAuthMode('phone'); setError(''); setSuccessMsg(''); }}
+              onClick={() => { setPanelView('signin'); setError(''); setSuccessMsg(''); }}
               style={{
                 flex: 1,
-                padding: '0.55rem 0.3rem',
-                borderRadius: '8px',
+                padding: '0.65rem 0.75rem',
+                borderRadius: '10px',
                 border: 'none',
-                background: authMode === 'phone' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
-                color: authMode === 'phone' ? '#38bdf8' : '#94a3b8',
-                fontWeight: authMode === 'phone' ? 700 : 500,
-                fontSize: '0.76rem',
+                background: panelView === 'signin' ? 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)' : 'transparent',
+                color: panelView === 'signin' ? '#0f172a' : '#94a3b8',
+                fontWeight: 800,
+                fontSize: '0.84rem',
                 cursor: 'pointer',
                 transition: 'all 0.18s ease',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.3rem',
-                whiteSpace: 'nowrap',
+                gap: '0.4rem',
               }}
             >
-              <Smartphone size={13} /> Mobile OTP
+              <LogIn size={15} /> Sign In
             </button>
 
             <button
               type="button"
-              onClick={() => { setAuthMode('otp'); setError(''); setSuccessMsg(''); }}
+              onClick={() => { setPanelView('register'); setError(''); setSuccessMsg(''); }}
               style={{
                 flex: 1,
-                padding: '0.55rem 0.3rem',
-                borderRadius: '8px',
+                padding: '0.65rem 0.75rem',
+                borderRadius: '10px',
                 border: 'none',
-                background: authMode === 'otp' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
-                color: authMode === 'otp' ? '#38bdf8' : '#94a3b8',
-                fontWeight: authMode === 'otp' ? 700 : 500,
-                fontSize: '0.76rem',
+                background: panelView === 'register' ? 'linear-gradient(135deg, #34d399 0%, #059669 100%)' : 'transparent',
+                color: panelView === 'register' ? '#0f172a' : '#94a3b8',
+                fontWeight: 800,
+                fontSize: '0.84rem',
                 cursor: 'pointer',
                 transition: 'all 0.18s ease',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.3rem',
-                whiteSpace: 'nowrap',
+                gap: '0.4rem',
               }}
             >
-              <Mail size={13} /> Email OTP
-            </button>
-
-            <button
-              type="button"
-              onClick={() => { setAuthMode('google'); setError(''); setSuccessMsg(''); }}
-              style={{
-                flex: 1,
-                padding: '0.55rem 0.3rem',
-                borderRadius: '8px',
-                border: 'none',
-                background: authMode === 'google' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
-                color: authMode === 'google' ? '#38bdf8' : '#94a3b8',
-                fontWeight: authMode === 'google' ? 700 : 500,
-                fontSize: '0.76rem',
-                cursor: 'pointer',
-                transition: 'all 0.18s ease',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.3rem',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <Zap size={13} /> 1-Click
-            </button>
-
-            <button
-              type="button"
-              onClick={() => { setAuthMode('password'); setError(''); setSuccessMsg(''); }}
-              style={{
-                flex: 1,
-                padding: '0.55rem 0.3rem',
-                borderRadius: '8px',
-                border: 'none',
-                background: authMode === 'password' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
-                color: authMode === 'password' ? '#38bdf8' : '#94a3b8',
-                fontWeight: authMode === 'password' ? 700 : 500,
-                fontSize: '0.76rem',
-                cursor: 'pointer',
-                transition: 'all 0.18s ease',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '0.3rem',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <Lock size={13} /> Password
+              <UserPlus size={15} /> Register New User
             </button>
           </div>
+
+          {/* Sign-In Mode Switcher Pills */}
+          {panelView === 'signin' && (
+            <div style={{
+              display: 'flex',
+              background: 'rgba(0, 0, 0, 0.35)',
+              padding: '4px',
+              borderRadius: '12px',
+              marginBottom: '1.75rem',
+              border: '1px solid rgba(255, 255, 255, 0.06)',
+              gap: '2px',
+            }}>
+              <button
+                type="button"
+                onClick={() => { setAuthMode('password'); setError(''); setSuccessMsg(''); }}
+                style={{
+                  flex: 1,
+                  padding: '0.55rem 0.3rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: authMode === 'password' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                  color: authMode === 'password' ? '#38bdf8' : '#94a3b8',
+                  fontWeight: authMode === 'password' ? 700 : 500,
+                  fontSize: '0.76rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.18s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Lock size={13} /> Password
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setAuthMode('otp'); setError(''); setSuccessMsg(''); }}
+                style={{
+                  flex: 1,
+                  padding: '0.55rem 0.3rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: authMode === 'otp' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                  color: authMode === 'otp' ? '#38bdf8' : '#94a3b8',
+                  fontWeight: authMode === 'otp' ? 700 : 500,
+                  fontSize: '0.76rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.18s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Mail size={13} /> Email OTP
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setAuthMode('phone'); setError(''); setSuccessMsg(''); }}
+                style={{
+                  flex: 1,
+                  padding: '0.55rem 0.3rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: authMode === 'phone' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                  color: authMode === 'phone' ? '#38bdf8' : '#94a3b8',
+                  fontWeight: authMode === 'phone' ? 700 : 500,
+                  fontSize: '0.76rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.18s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Smartphone size={13} /> Mobile OTP
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setAuthMode('google'); setError(''); setSuccessMsg(''); }}
+                style={{
+                  flex: 1,
+                  padding: '0.55rem 0.3rem',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: authMode === 'google' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
+                  color: authMode === 'google' ? '#38bdf8' : '#94a3b8',
+                  fontWeight: authMode === 'google' ? 700 : 500,
+                  fontSize: '0.76rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.18s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Zap size={13} /> 1-Click
+              </button>
+            </div>
+          )}
 
           {/* Error & Success Alerts */}
           {error && (
@@ -988,8 +1117,197 @@ export default function Login({ onLogin, onBackToLanding }) {
             </div>
           )}
 
+          {/* ═══════════════ REGISTER NEW USER VIEW (Name + Phone + Email + Password) ═══════════════ */}
+          {panelView === 'register' && (
+            <form onSubmit={handleRegisterSubmit}>
+              <div style={{ marginBottom: '1.35rem' }}>
+                <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.3rem' }}>
+                  Register New Account
+                </h2>
+                <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
+                  Create your VIRA patient profile with your phone number, email ID, and password.
+                </p>
+              </div>
+
+              {/* Full Name */}
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.35rem' }}>
+                  Full Name <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <User size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Rahul Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.75rem 1rem 0.75rem 2.6rem',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 23, 42, 0.8)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#ffffff',
+                      fontSize: '0.88rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Phone Number */}
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.35rem' }}>
+                  Phone Number <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.3rem',
+                    padding: '0.75rem 0.85rem',
+                    borderRadius: '12px',
+                    background: 'rgba(15, 23, 42, 0.9)',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    color: '#34d399',
+                    fontWeight: 700,
+                    fontSize: '0.85rem',
+                    flexShrink: 0,
+                  }}>
+                    <span>🇮🇳</span>
+                    <span>+91</span>
+                  </div>
+                  <div style={{ position: 'relative', flex: 1 }}>
+                    <Smartphone size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      placeholder="10-digit mobile number"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      style={{
+                        width: '100%',
+                        padding: '0.75rem 1rem 0.75rem 2.6rem',
+                        borderRadius: '12px',
+                        background: 'rgba(15, 23, 42, 0.8)',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        color: '#ffffff',
+                        fontSize: '0.88rem',
+                        letterSpacing: '0.04em',
+                        outline: 'none',
+                        boxSizing: 'border-box',
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Email ID */}
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.35rem' }}>
+                  Email ID <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <Mail size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@gmail.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.75rem 1rem 0.75rem 2.6rem',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 23, 42, 0.8)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#ffffff',
+                      fontSize: '0.88rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Password */}
+              <div style={{ marginBottom: '1.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.35rem' }}>
+                  Password <span style={{ color: '#ef4444' }}>*</span>
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <Lock size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    minLength={4}
+                    placeholder="Create password (min 4 chars)"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.75rem 2.6rem 0.75rem 2.6rem',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 23, 42, 0.8)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#ffffff',
+                      fontSize: '0.88rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{ position: 'absolute', right: '0.85rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                style={{
+                  width: '100%',
+                  padding: '0.85rem',
+                  borderRadius: '12px',
+                  background: 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
+                  border: 'none',
+                  color: '#0f172a',
+                  fontWeight: 800,
+                  fontSize: '0.92rem',
+                  cursor: loading ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  boxShadow: '0 4px 16px rgba(52, 211, 153, 0.3)',
+                }}
+              >
+                {loading ? <RefreshCw size={16} className="animate-spin" /> : <>Register &amp; Create Account <ArrowRight size={16} /></>}
+              </button>
+
+              <div style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.8rem', color: '#94a3b8' }}>
+                Already have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => { setPanelView('signin'); setError(''); }}
+                  style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline', padding: 0 }}
+                >
+                  Sign In
+                </button>
+              </div>
+            </form>
+          )}
+
           {/* ═══════════════ MODE 0: MOBILE PHONE SMS OTP (FLIPKART / AMAZON PATTERN) ═══════════════ */}
-          {authMode === 'phone' && (
+          {panelView === 'signin' && authMode === 'phone' && (
             <div>
               <div style={{ marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
@@ -1253,17 +1571,13 @@ export default function Login({ onLogin, onBackToLanding }) {
                     </button>
                   </div>
 
-                  {/* Local Testing Bypass Hint */}
-                  <div style={{ marginTop: '1rem', padding: '0.6rem 0.8rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.07)', fontSize: '0.72rem', color: '#94a3b8', textAlign: 'center' }}>
-                    💡 Instant Verification Code: Enter <strong style={{ color: '#38bdf8' }}>777888</strong> or check terminal console
-                  </div>
                 </form>
               )}
             </div>
           )}
 
           {/* ═══════════════ MODE 1: EMAIL / GMAIL OTP ═══════════════ */}
-          {authMode === 'otp' && (
+          {panelView === 'signin' && authMode === 'otp' && (
             <div>
               <div style={{ marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
@@ -1503,17 +1817,13 @@ export default function Login({ onLogin, onBackToLanding }) {
                     </button>
                   </div>
 
-                  {/* Local Testing Bypass Hint */}
-                  <div style={{ marginTop: '1rem', padding: '0.6rem 0.8rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.07)', fontSize: '0.72rem', color: '#94a3b8', textAlign: 'center' }}>
-                    💡 Don't see email? Use <strong style={{ color: '#38bdf8', cursor: 'pointer' }} onClick={() => { setAuthMode('phone'); setError(''); setSuccessMsg(''); }}>Mobile OTP</strong> above or enter bypass code <strong style={{ color: '#38bdf8' }}>777888</strong>
-                  </div>
                 </form>
               )}
             </div>
           )}
 
           {/* ═══════════════ MODE 2: 1-CLICK GMAIL / GOOGLE LOGIN ═══════════════ */}
-          {authMode === 'google' && (
+          {panelView === 'signin' && authMode === 'google' && (
             <div>
               <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
                 <div style={{
@@ -1667,32 +1977,33 @@ export default function Login({ onLogin, onBackToLanding }) {
             </div>
           )}
 
-          {/* ═══════════════ MODE 3: PASSWORD LOGIN ═══════════════ */}
-          {authMode === 'password' && (
+          {/* ═══════════════ MODE 3: PASSWORD LOGIN (EMAIL ID OR PHONE NUMBER) ═══════════════ */}
+          {panelView === 'signin' && authMode === 'password' && (
             <form onSubmit={handlePasswordSubmit}>
               <div style={{ marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 0.35rem' }}>
-                  {isSignUp ? 'Create Clinic Account' : 'Welcome Back'}
+                  Sign In with Password
                 </h2>
                 <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
-                  {isSignUp ? 'Register with password credentials' : 'Enter your registered email & password'}
+                  Enter your registered email ID or phone number and password
                 </p>
               </div>
 
-              {isSignUp && (
-                <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                    Full Name
-                  </label>
+              <div style={{ marginBottom: '1.25rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  Email ID or Phone Number
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <User size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Dr. Tisa"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    placeholder="you@gmail.com or 9876543210"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
                     style={{
                       width: '100%',
-                      padding: '0.8rem 1rem',
+                      padding: '0.8rem 1rem 0.8rem 2.6rem',
                       borderRadius: '12px',
                       background: 'rgba(15, 23, 42, 0.8)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -1703,54 +2014,40 @@ export default function Login({ onLogin, onBackToLanding }) {
                     }}
                   />
                 </div>
-              )}
-
-              <div style={{ marginBottom: '1.25rem' }}>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="admin@drglance.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.8rem 1rem',
-                    borderRadius: '12px',
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
-                    fontSize: '0.88rem',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
               </div>
 
               <div style={{ marginBottom: '1.5rem' }}>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
                   Password
                 </label>
-                <input
-                  type="password"
-                  required
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.8rem 1rem',
-                    borderRadius: '12px',
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    color: '#ffffff',
-                    fontSize: '0.88rem',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
+                <div style={{ position: 'relative' }}>
+                  <Lock size={16} color="#64748b" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{
+                      width: '100%',
+                      padding: '0.8rem 2.6rem 0.8rem 2.6rem',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 23, 42, 0.8)',
+                      border: '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#ffffff',
+                      fontSize: '0.88rem',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{ position: 'absolute', right: '0.85rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
               </div>
 
               <button
@@ -1772,16 +2069,17 @@ export default function Login({ onLogin, onBackToLanding }) {
                   gap: '0.5rem',
                 }}
               >
-                {loading ? <RefreshCw size={16} className="animate-spin" /> : (isSignUp ? 'Create Account' : 'Sign In')}
+                {loading ? <RefreshCw size={16} className="animate-spin" /> : <>Sign In <ArrowRight size={16} /></>}
               </button>
 
-              <div style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.8rem' }}>
+              <div style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.8rem', color: '#94a3b8' }}>
+                New user?{' '}
                 <button
                   type="button"
-                  onClick={() => setIsSignUp(!isSignUp)}
-                  style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', textDecoration: 'underline' }}
+                  onClick={() => { setPanelView('register'); setError(''); }}
+                  style={{ background: 'none', border: 'none', color: '#34d399', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline', padding: 0 }}
                 >
-                  {isSignUp ? 'Already have an account? Sign In' : 'Need an account? Register'}
+                  Register with Phone, Email &amp; Password
                 </button>
               </div>
             </form>

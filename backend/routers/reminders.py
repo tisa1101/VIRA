@@ -266,10 +266,10 @@ def build_notification_html(name: str, payload: Dict[str, Any]) -> str:
 
 # ─── Email Dispatch Function (SMTP + High-fidelity Simulation) ───
 def dispatch_email_notification(recipient_email: str, recipient_name: str, subject: str, html_content: str) -> Dict[str, Any]:
-    smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER")
+    smtp_host = os.getenv("SMTP_HOST") or os.getenv("SMTP_SERVER") or "smtp.gmail.com"
     smtp_port = int(os.getenv("SMTP_PORT", 587))
-    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME")
-    smtp_password = os.getenv("SMTP_PASSWORD")
+    smtp_user = os.getenv("SMTP_USER") or os.getenv("SMTP_USERNAME") or os.getenv("GMAIL_USER")
+    smtp_password = os.getenv("SMTP_PASSWORD") or os.getenv("GMAIL_APP_PASSWORD")
     sender_email = os.getenv("SMTP_FROM") or os.getenv("SENDER_EMAIL") or smtp_user or "notifications@drglance.ai"
 
     delivered_via_smtp = False

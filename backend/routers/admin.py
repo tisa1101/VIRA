@@ -52,7 +52,7 @@ def get_admin_overview(db: Session = Depends(get_db)):
 # ─── All Users Records ───
 @router.get("/users")
 def get_all_users(db: Session = Depends(get_db)):
-    users = db.query(User).order_by(User.last_login.desc()).all()
+    users = db.query(User).order_by(User.created_at.desc(), User.id.desc()).all()
     user_records = []
 
     for u in users:
@@ -64,7 +64,9 @@ def get_all_users(db: Session = Depends(get_db)):
             "id": u.id,
             "name": u.name or "Anonymous Patient",
             "email": u.email,
+            "phone": u.phone or None,
             "role": u.role or "user",
+            "auth_type": "Password & OTP" if u.hashed_password else "OTP / Social",
             "created_at": u.created_at.strftime("%Y-%m-%d %H:%M") if u.created_at else "Recently",
             "last_login": u.last_login.strftime("%Y-%m-%d %H:%M") if u.last_login else "Active now",
             "total_scans": scans_count,
@@ -194,12 +196,12 @@ def seed_demo_data(db: Session = Depends(get_db)):
         db.add_all(demo_feedbacks)
         db.commit()
 
-    # Ensure admin user exists
-    admin_user = db.query(User).filter(User.email == "admin@drglance.com").first()
+    # Ensure sole administrator user exists
+    admin_user = db.query(User).filter(User.email == "tisabiswal29@gmail.com").first()
     if not admin_user:
         admin_user = User(
-            email="admin@drglance.com",
-            name="Platform Administrator",
+            email="tisabiswal29@gmail.com",
+            name="Tisa Biswal",
             role="admin",
             created_at=datetime.datetime.utcnow() - datetime.timedelta(days=10),
             last_login=datetime.datetime.utcnow()
