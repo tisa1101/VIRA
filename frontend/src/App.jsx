@@ -19,6 +19,7 @@ import HealthClinicHub from './pages/HealthClinicHub'
 import AdminPortal from './pages/AdminPortal'
 import TelemetryDrawer from './components/TelemetryDrawer'
 import DrGlanceLogo from './components/DrGlanceLogo'
+import { API_BASE, fetchWithRetry } from './config/api'
 
 const NAV_SECTIONS = [
   {
@@ -69,6 +70,38 @@ function App() {
   })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [telemetryOpen, setTelemetryOpen] = useState(false)
+
+  // Keep active user session synced with backend registry (prevents loss on cloud restarts)
+  useEffect(() => {
+    if (!user?.email) return
+    fetchWithRetry(`${API_BASE}/api/auth/sync-session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: user.email,
+        name: user.name,
+        phone: user.phone
+      })
+    }, 1, 2000)
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data?.success && data.user_id) {
+          const synced = {
+            ...user,
+            user_id: data.user_id,
+            name: data.name || user.name,
+            email: data.email || user.email,
+            phone: data.phone || user.phone,
+            role: data.role || user.role
+          }
+          if (synced.user_id !== user.user_id || synced.role !== user.role) {
+            setUser(synced)
+            try { localStorage.setItem('drglance_user', JSON.stringify(synced)) } catch (e) {}
+          }
+        }
+      })
+      .catch(() => {})
+  }, [user?.email])
 
   // Listen to hash routes (#login, #portal, #landing)
   useEffect(() => {

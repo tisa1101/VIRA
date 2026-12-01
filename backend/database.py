@@ -2,9 +2,16 @@ from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import datetime
+import hashlib
+import os
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///./health_monitor.db"
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+_raw_db_url = os.getenv("DATABASE_URL", "").strip()
+if _raw_db_url.startswith("postgres://"):
+    _raw_db_url = _raw_db_url.replace("postgres://", "postgresql://", 1)
+
+SQLALCHEMY_DATABASE_URL = _raw_db_url or "sqlite:///./health_monitor.db"
+_connect_args = {"check_same_thread": False} if SQLALCHEMY_DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=_connect_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
@@ -116,6 +123,8 @@ Base.metadata.create_all(bind=engine)
 
 # Safe SQLite table migration helper
 def run_db_migrations():
+    if not SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
+        return
     import sqlite3
     try:
         con = sqlite3.connect("health_monitor.db")
@@ -135,6 +144,30 @@ def run_db_migrations():
         print("Database migration check:", e)
 
 run_db_migrations()
+
+def ensure_initial_admin():
+    db = SessionLocal()
+    try:
+        admin_email = "tisabiswal29@gmail.com"
+        admin_hash = hashlib.sha256("bububaby".encode("utf-8")).hexdigest()
+        existing = db.query(User).filter(User.email == admin_email).first()
+        if not existing:
+            now = datetime.datetime.utcnow()
+            db.add(User(
+                email=admin_email,
+                name="Tisa Biswal",
+                hashed_password=admin_hash,
+                role="admin",
+                created_at=now,
+                last_login=now,
+            ))
+            db.commit()
+    except Exception as e:
+        print("Admin init check:", e)
+    finally:
+        db.close()
+
+ensure_initial_admin()
 
 def get_db():
     db = SessionLocal()

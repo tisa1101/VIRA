@@ -479,6 +479,7 @@ def google_auth(req: GoogleAuthRequest, db: Session = Depends(get_db)):
         "user_id": db_user.id,
         "name": db_user.name,
         "email": db_user.email,
+        "phone": db_user.phone,
         "role": db_user.role or "user",
         "avatar": req.avatar
     }
@@ -688,4 +689,56 @@ def save_gateway_config(cfg: GatewayConfigRequest):
         "message": test_result,
         "email_configured": email_active,
         "sms_configured": bool(env_dict.get("FAST2SMS_API_KEY") or env_dict.get("TWILIO_ACCOUNT_SID"))
+    }
+
+
+class SessionSyncRequest(BaseModel):
+    email: str
+    name: Optional[str] = None
+    phone: Optional[str] = None
+
+
+# ─── Sync Active Frontend Session After Ephemeral Cloud Restart ───
+@router.post("/sync-session")
+def sync_session(req: SessionSyncRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "").strip().lower()
+    if not clean_email or "@" not in clean_email:
+        raise HTTPException(status_code=400, detail="Valid email required")
+
+    now = datetime.datetime.utcnow()
+    clean_phone = normalize_phone(req.phone)
+    role = "admin" if is_admin_email(clean_email) else "user"
+
+    db_user = db.query(User).filter(User.email == clean_email).first()
+    if not db_user and clean_phone:
+        db_user = db.query(User).filter(User.phone == clean_phone).first()
+
+    if not db_user:
+        display_name = (req.name or "").strip() or clean_email.split("@")[0].capitalize()
+        db_user = User(
+            email=clean_email,
+            phone=clean_phone,
+            name=display_name,
+            role=role,
+            created_at=now,
+            last_login=now,
+        )
+        db.add(db_user)
+    else:
+        db_user.role = role
+        if req.name and req.name.strip() and (not db_user.name or db_user.name == "Anonymous Patient"):
+            db_user.name = req.name.strip()
+        if clean_phone and not db_user.phone:
+            db_user.phone = clean_phone
+        db_user.last_login = now
+
+    db.commit()
+    db.refresh(db_user)
+    return {
+        "success": True,
+        "user_id": db_user.id,
+        "name": db_user.name,
+        "email": db_user.email,
+        "phone": db_user.phone,
+        "role": db_user.role,
     }

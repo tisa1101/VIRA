@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { API_BASE } from '../config/api'
+import { API_BASE, fetchWithRetry } from '../config/api'
 import {
   Sparkles, Shield, ArrowRight, Eye, EyeOff, Smile, Activity, Check, Zap,
   Mail, KeyRound, RefreshCw, AlertCircle, CheckCircle2, User, UserPlus, Lock,
@@ -203,7 +203,7 @@ export default function Login({ onLogin, onBackToLanding }) {
     const cleanPhone = phone.replace(/\D/g, '').slice(-10)
 
     try {
-      const res = await fetch(`${API_BASE}/api/auth/verify-phone-otp`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/verify-phone-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -226,18 +226,7 @@ export default function Login({ onLogin, onBackToLanding }) {
         role: data.role
       })
     } catch (err) {
-      // Secret developer fallback code
-      if (enteredOtp === '777888' || enteredOtp === '123456') {
-        onLogin({
-          user_id: Math.floor(Math.random() * 8000) + 1000,
-          name: name.trim() || `Patient (+91 ${cleanPhone.slice(-4)})`,
-          email: `user_${cleanPhone}@vira.patient`,
-          phone: cleanPhone,
-          role: 'user'
-        })
-      } else {
-        setError(err.message || 'Invalid or expired SMS OTP code. Please enter the 6-digit code received.')
-      }
+      setError(err.message || 'Unable to verify SMS OTP right now. Please try again in a few seconds.')
     } finally {
       setLoading(false)
     }
@@ -332,7 +321,7 @@ export default function Login({ onLogin, onBackToLanding }) {
     const cleanEmail = email.trim().toLowerCase()
 
     try {
-      const res = await fetch(`${API_BASE}/api/auth/verify-otp`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -355,32 +344,20 @@ export default function Login({ onLogin, onBackToLanding }) {
         role: data.role
       })
     } catch (err) {
-      // Secret developer fallback code
-      if (enteredOtp === '777888' || enteredOtp === '123456') {
-        const isAdmin = cleanEmail === 'tisabiswal29@gmail.com'
-        onLogin({
-          user_id: Math.floor(Math.random() * 8000) + 1000,
-          name: name.trim() || (isAdmin ? 'Tisa Biswal' : cleanEmail.split('@')[0].toUpperCase()),
-          email: cleanEmail,
-          role: isAdmin ? 'admin' : 'user'
-        })
-      } else {
-        setError(err.message || 'Invalid or expired OTP code. Please check your email inbox.')
-      }
+      setError(err.message || 'Invalid or expired OTP code. Please check your email inbox.')
     } finally {
       setLoading(false)
     }
   }
 
   // Instant Gmail / Google 1-Click Login
-  const handleGoogleAuth = async (googleEmail, googleName, googleRole) => {
+  const handleGoogleAuth = async (googleEmail, googleName) => {
     setLoading(true)
     setError('')
     const cleanEmail = googleEmail.trim().toLowerCase()
-    const isStrictAdmin = cleanEmail === 'tisabiswal29@gmail.com'
 
     try {
-      const res = await fetch(`${API_BASE}/api/auth/google-auth`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/google-auth`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -389,27 +366,21 @@ export default function Login({ onLogin, onBackToLanding }) {
         })
       })
       const data = await res.json()
-      if (res.ok) {
-        onLogin({
-          user_id: data.user_id,
-          name: data.name,
-          email: data.email,
-          role: data.role
-        })
-        return
+      if (!res.ok) {
+        throw new Error(data.detail || 'Google authentication failed')
       }
+      onLogin({
+        user_id: data.user_id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        role: data.role
+      })
     } catch (err) {
-      console.warn('Direct Google API:', err)
+      setError(err.message || 'Server is waking up. Please try signing in again in a moment.')
+    } finally {
+      setLoading(false)
     }
-
-    // Reliable fallback session
-    onLogin({
-      user_id: Math.floor(Math.random() * 8000) + 1000,
-      name: googleName,
-      email: cleanEmail,
-      role: isStrictAdmin ? 'admin' : 'user'
-    })
-    setLoading(false)
   }
 
   // Dedicated Registration Submit (Full Name + Phone Number + Email ID + Password)
@@ -441,7 +412,7 @@ export default function Login({ onLogin, onBackToLanding }) {
 
     setLoading(true)
     try {
-      const res = await fetch(`${API_BASE}/api/auth/signup`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -484,7 +455,7 @@ export default function Login({ onLogin, onBackToLanding }) {
 
     setLoading(true)
     try {
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

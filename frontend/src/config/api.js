@@ -3,9 +3,38 @@
 // In dev, Vite proxy handles /api/* → http://127.0.0.1:8000
 const isDev = import.meta.env.DEV
 
+function normalizeApiBase(url) {
+  if (!url) return ''
+  const trimmed = url.trim().replace(/\/+$/, '')
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
+  return `https://${trimmed}`
+}
+
 export const API_BASE = isDev
   ? '' // use Vite proxy in dev (avoids CORS)
-  : (import.meta.env.VITE_API_BASE_URL || 'https://dr-glance.onrender.com')
+  : normalizeApiBase(import.meta.env.VITE_API_BASE_URL || 'https://vira-backend-f3p8.onrender.com')
+
+// Retry transient 502/503/504/network failures (Render free-tier cold starts)
+export async function fetchWithRetry(url, options = {}, retries = 2, delayMs = 3000) {
+  let lastErr
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, options)
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < retries) {
+        await new Promise(r => setTimeout(r, delayMs))
+        continue
+      }
+      return res
+    } catch (err) {
+      lastErr = err
+      if (attempt < retries) {
+        await new Promise(r => setTimeout(r, delayMs))
+        continue
+      }
+    }
+  }
+  throw lastErr
+}
 
 export const api = {
   post: async (path, body, options = {}) => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { API_BASE } from '../config/api'
+import { API_BASE, fetchWithRetry } from '../config/api'
 import {
   ShieldAlert, Users, Star, MessageSquare, Download, RefreshCw,
   Search, Filter, CheckCircle2, AlertCircle, Clock, Eye, Sparkles,
@@ -84,6 +84,7 @@ export default function AdminPortal({ user, setActiveTab }) {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedStatus, setSelectedStatus] = useState('all')
   const [statusMessage, setStatusMessage] = useState('')
+  const [syncError, setSyncError] = useState('')
 
   // New Feedback submission state
   const [newFeedback, setNewFeedback] = useState({
@@ -99,123 +100,39 @@ export default function AdminPortal({ user, setActiveTab }) {
   // Fetch admin stats, users, feedbacks
   const fetchAdminData = async () => {
     setRefreshing(true)
+    setSyncError('')
     try {
-      // 1. Overview stats
-      const statsRes = await fetch(`${API_BASE}/api/admin/overview`)
+      const [statsRes, usersRes, fbRes, logsRes] = await Promise.all([
+        fetchWithRetry(`${API_BASE}/api/admin/overview`, { cache: 'no-store' }, 2, 2500),
+        fetchWithRetry(`${API_BASE}/api/admin/users`, { cache: 'no-store' }, 2, 2500),
+        fetchWithRetry(`${API_BASE}/api/admin/feedbacks`, { cache: 'no-store' }, 2, 2500),
+        fetchWithRetry(`${API_BASE}/api/reminders/logs`, { cache: 'no-store' }, 2, 2500)
+      ])
+
       if (statsRes.ok) {
         const statsData = await statsRes.json()
         setStats(statsData)
       }
 
-      // 2. Users list
-      const usersRes = await fetch(`${API_BASE}/api/admin/users`)
       if (usersRes.ok) {
         const usersData = await usersRes.json()
         setUsers(usersData.users || [])
+      } else {
+        throw new Error(`Registry API returned HTTP ${usersRes.status}`)
       }
 
-      // 3. Feedbacks list
-      const fbRes = await fetch(`${API_BASE}/api/admin/feedbacks`)
       if (fbRes.ok) {
         const fbData = await fbRes.json()
         setFeedbacks(fbData.feedbacks || [])
       }
 
-      // 4. Email notification logs
-      const logsRes = await fetch(`${API_BASE}/api/reminders/logs`)
       if (logsRes.ok) {
         const logsData = await logsRes.json()
         setEmailLogs(logsData.logs || [])
       }
     } catch (err) {
       console.warn('Admin API sync:', err)
-      // Fallback data if backend is offline
-      setUsers([
-        {
-          id: 1,
-          name: user?.name || 'Dr. Tisa (Administrator)',
-          email: user?.email || 'admin@drglance.com',
-          role: 'admin',
-          created_at: '2026-11-20 09:30',
-          last_login: 'Active now',
-          total_scans: 14,
-          total_vision_tests: 8,
-          total_appointments: 3
-        },
-        {
-          id: 2,
-          name: 'Pooja Mehra',
-          email: 'pooja.m@gmail.com',
-          role: 'user',
-          created_at: '2026-11-25 14:12',
-          last_login: '2 hours ago',
-          total_scans: 6,
-          total_vision_tests: 4,
-          total_appointments: 1
-        },
-        {
-          id: 3,
-          name: 'Rajesh Khanna',
-          email: 'rajesh.khanna@gmail.com',
-          role: 'user',
-          created_at: '2026-11-27 11:05',
-          last_login: 'Yesterday',
-          total_scans: 3,
-          total_vision_tests: 2,
-          total_appointments: 0
-        }
-      ])
-
-      setFeedbacks([
-        {
-          id: 101,
-          user_name: 'Dr. Alok Sharma',
-          user_email: 'alok.sharma@gmail.com',
-          rating: 5,
-          feature: 'Vision & Acuity Test',
-          category: 'Accuracy / Diagnostic',
-          sentiment: 'Positive',
-          comments: 'The Landolt C timed auto-blur is clinically brilliant! Prevents squinting and measures genuine refractive acuity accurately.',
-          status: 'Reviewed',
-          created_at: '2026-11-29 18:40'
-        },
-        {
-          id: 102,
-          user_name: 'Pooja Mehra',
-          user_email: 'pooja.m@gmail.com',
-          rating: 5,
-          feature: 'AI Eye Screening',
-          category: 'Experience',
-          sentiment: 'Positive',
-          comments: 'Detected my dry eye and fatigue instantly. The recommendation of preservative-free drops and 20-20-20 rule was very helpful.',
-          status: 'Resolved',
-          created_at: '2026-11-28 12:15'
-        },
-        {
-          id: 103,
-          user_name: 'Rajesh Khanna',
-          user_email: 'rajesh.khanna@gmail.com',
-          rating: 4,
-          feature: 'Tongue Pathology Check',
-          category: 'UI / Usability',
-          sentiment: 'Positive',
-          comments: 'Tongue test caught my mild white coating and suggested copper scraping and probiotic rinses. Very seamless flow.',
-          status: 'Reviewed',
-          created_at: '2026-11-27 15:30'
-        },
-        {
-          id: 104,
-          user_name: 'Aarav Verma',
-          user_email: 'aarav.v@gmail.com',
-          rating: 5,
-          feature: 'Overall Platform',
-          category: 'Experience',
-          sentiment: 'Positive',
-          comments: 'Login with Gmail OTP is so smooth! No password remembering hassle and instant access to all diagnostic modules.',
-          status: 'Reviewed',
-          created_at: '2026-11-30 10:20'
-        }
-      ])
+      setSyncError('Could not reach live backend database (cloud server may be waking up). Click Refresh Registry to retry.')
     } finally {
       setLoading(false)
       setRefreshing(false)
@@ -722,7 +639,7 @@ export default function AdminPortal({ user, setActiveTab }) {
           borderRadius: '18px',
           overflow: 'hidden',
         }}>
-          <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
                 Verified User &amp; Patient Registry
@@ -731,7 +648,35 @@ export default function AdminPortal({ user, setActiveTab }) {
                 Total {filteredUsers.length} records found across all authentication providers
               </p>
             </div>
+            <button
+              type="button"
+              onClick={fetchAdminData}
+              disabled={refreshing}
+              style={{
+                padding: '0.45rem 0.9rem',
+                borderRadius: '10px',
+                background: 'rgba(56, 189, 248, 0.12)',
+                border: '1px solid rgba(56, 189, 248, 0.3)',
+                color: '#38bdf8',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                cursor: refreshing ? 'not-allowed' : 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem'
+              }}
+            >
+              <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
+              {refreshing ? 'Syncing...' : 'Refresh Registry'}
+            </button>
           </div>
+
+          {syncError && (
+            <div style={{ padding: '0.85rem 1.5rem', background: 'rgba(245, 158, 11, 0.12)', borderBottom: '1px solid rgba(245, 158, 11, 0.25)', color: '#fcd34d', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <AlertCircle size={15} />
+              <span>{syncError}</span>
+            </div>
+          )}
 
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
@@ -844,6 +789,17 @@ export default function AdminPortal({ user, setActiveTab }) {
                     </td>
                   </tr>
                 ))}
+                {!loading && filteredUsers.length === 0 && (
+                  <tr>
+                    <td colSpan={6} style={{ padding: '2.5rem 1.5rem', textAlign: 'center', color: '#94a3b8', fontSize: '0.86rem' }}>
+                      {refreshing
+                        ? 'Syncing live registered users from database...'
+                        : searchTerm
+                          ? `No registered users match "${searchTerm}".`
+                          : 'No users registered yet in the active database. New users who register via Phone, Email ID, or Password will appear here automatically.'}
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
