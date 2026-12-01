@@ -33,8 +33,12 @@ def get_admin_overview(db: Session = Depends(get_db)):
     avg_rating = round(float(avg_rating_query), 2) if avg_rating_query else 4.85
 
     # Recent scans count
-    eye_scans = db.query(ScanHistory).filter(ScanHistory.scan_type == "eye").count()
-    oral_scans = db.query(ScanHistory).filter(ScanHistory.scan_type == "oral").count()
+    eye_scans = db.query(ScanHistory).filter(ScanHistory.scan_type.ilike("%eye%")).count()
+    oral_scans = db.query(ScanHistory).filter(
+        (ScanHistory.scan_type.ilike("%oral%")) |
+        (ScanHistory.scan_type.ilike("%mouth%")) |
+        (ScanHistory.scan_type.ilike("%tongue%"))
+    ).count()
 
     return {
         "total_users": max(total_users, 1),
@@ -75,6 +79,60 @@ def get_all_users(db: Session = Depends(get_db)):
         })
 
     return {"users": user_records, "count": len(user_records)}
+
+
+# ─── Individual User Clinical Audit Details (Scans + Vision Tests + Appointments) ───
+@router.get("/users/{user_id}/details")
+def get_user_audit_details(user_id: int, db: Session = Depends(get_db)):
+    u = db.query(User).filter(User.id == user_id).first()
+    if not u:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    scans = db.query(ScanHistory).filter(ScanHistory.user_id == u.id).order_by(ScanHistory.timestamp.desc()).all()
+    tests = db.query(VisionTestHistory).filter(VisionTestHistory.user_id == u.id).order_by(VisionTestHistory.timestamp.desc()).all()
+    appts = db.query(Appointment).filter(Appointment.user_email == u.email).order_by(Appointment.created_at.desc()).all()
+
+    return {
+        "user": {
+            "id": u.id,
+            "name": u.name,
+            "email": u.email,
+            "phone": u.phone,
+            "role": u.role,
+            "created_at": u.created_at.strftime("%Y-%m-%d %H:%M") if u.created_at else "Recently",
+            "last_login": u.last_login.strftime("%Y-%m-%d %H:%M") if u.last_login else "Now"
+        },
+        "scans": [
+            {
+                "id": s.id,
+                "scan_type": s.scan_type,
+                "detected_condition": s.detected_condition,
+                "confidence": round(float(s.confidence), 1) if s.confidence is not None else 0.0,
+                "timestamp": s.timestamp.strftime("%Y-%m-%d %H:%M") if s.timestamp else "Recently"
+            }
+            for s in scans
+        ],
+        "vision_tests": [
+            {
+                "id": t.id,
+                "test_type": t.test_type,
+                "test_title": t.test_title,
+                "summary_result": t.summary_result,
+                "timestamp": t.timestamp.strftime("%Y-%m-%d %H:%M") if t.timestamp else "Recently"
+            }
+            for t in tests
+        ],
+        "appointments": [
+            {
+                "id": a.id,
+                "doctor_name": a.doctor_name,
+                "date": a.date,
+                "time": a.time,
+                "status": a.status
+            }
+            for a in appts
+        ]
+    }
 
 # ─── Feedbacks & User Experience Log ───
 @router.get("/feedbacks")

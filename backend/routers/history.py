@@ -1,11 +1,54 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from database import get_db, ScanHistory
-from typing import List
+from pydantic import BaseModel
+from database import get_db, ScanHistory, User
+from typing import Optional
 from datetime import datetime, timedelta
 
 router = APIRouter()
+
+class ScanLogCreate(BaseModel):
+    user_id: Optional[int] = None
+    user_email: Optional[str] = None
+    scan_type: str
+    detected_condition: str
+    confidence: float = 90.0
+
+@router.post("/log")
+def log_scan_history(data: ScanLogCreate, db: Session = Depends(get_db)):
+    resolved_user_id = data.user_id
+    if data.user_email:
+        clean_email = data.user_email.strip().lower()
+        u = db.query(User).filter(User.email == clean_email).first()
+        if u:
+            resolved_user_id = u.id
+    elif resolved_user_id:
+        u = db.query(User).filter(User.id == resolved_user_id).first()
+        if not u:
+            resolved_user_id = None
+
+    if not resolved_user_id:
+        raise HTTPException(status_code=400, detail="Valid user_id or user_email required to log scan")
+
+    record = ScanHistory(
+        user_id=resolved_user_id,
+        scan_type=data.scan_type,
+        detected_condition=data.detected_condition,
+        confidence=data.confidence,
+        timestamp=datetime.utcnow()
+    )
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+    return {
+        "success": True,
+        "id": record.id,
+        "user_id": record.user_id,
+        "scan_type": record.scan_type,
+        "detected_condition": record.detected_condition,
+        "confidence": record.confidence
+    }
 
 @router.get("/{user_id}")
 def get_user_history(user_id: int, db: Session = Depends(get_db)):

@@ -5,7 +5,7 @@ import {
   ChevronRight, Award, HelpCircle, Activity, Sun, Moon, Printer,
   FileText, Check, AlertTriangle, Layers, Zap, Glasses, Info
 } from 'lucide-react'
-import { API_BASE } from '../config/api'
+import { API_BASE, fetchWithRetry } from '../config/api'
 import ClinicalAssessmentModal from '../components/ClinicalAssessmentModal'
 
 // ─── 1. Authentic 27-Plate Rabkin Test Battery (100% Calibrated with EyeHealthManager) ──
@@ -266,7 +266,9 @@ export default function VisionTests({ user, setActiveTab }) {
   const loadJournal = async () => {
     try {
       setLoadingJournal(true)
-      const res = await fetch(`${API_BASE}/api/vision-tests`)
+      const uid = user?.user_id || user?.id
+      const url = uid ? `${API_BASE}/api/vision-tests?user_id=${uid}` : `${API_BASE}/api/vision-tests`
+      const res = await fetchWithRetry(url, { cache: 'no-store' }, 1, 2000)
       if (res.ok) {
         const data = await res.json()
         setJournalRecords(data)
@@ -284,7 +286,7 @@ export default function VisionTests({ user, setActiveTab }) {
 
   useEffect(() => {
     loadJournal()
-  }, [])
+  }, [user?.user_id, user?.id])
 
   // Acuity Timed Presentation Window & Blur Effect (Authentic Clinical Tachistoscopic Exposure)
   useEffect(() => {
@@ -319,8 +321,10 @@ export default function VisionTests({ user, setActiveTab }) {
     const rxSummary = reportObj.prescription
       ? ` • Power: OD ${reportObj.prescription.od?.sphStr || 'Plano'} | OS ${reportObj.prescription.os?.sphStr || 'Plano'}`
       : ''
+    const uid = user?.user_id || user?.id || null
     const newEntry = {
-      user_id: user?.id || 1,
+      user_id: uid,
+      user_email: user?.email || null,
       test_type: 'serial_exam',
       test_title: 'Full Clinical Vision Examination',
       summary_result: `Vision Health Index: ${reportObj.overallScore}% (${reportObj.grade})${rxSummary}`,
@@ -328,11 +332,11 @@ export default function VisionTests({ user, setActiveTab }) {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/api/vision-tests`, {
+      const res = await fetchWithRetry(`${API_BASE}/api/vision-tests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newEntry)
-      })
+      }, 2, 2000)
       if (res.ok) {
         loadJournal()
         return
@@ -383,10 +387,45 @@ export default function VisionTests({ user, setActiveTab }) {
     }
   }
 
+  // Persist completed individual step result to backend immediately
+  const persistStepToBackend = async (completedStep, stepPayload) => {
+    const uid = user?.user_id || user?.id || null
+    const uEmail = user?.email || null
+    if (!uid && !uEmail) return
+
+    let summary = 'Completed'
+    if (stepPayload.acuityOS) summary = `OS Acuity: ${stepPayload.acuityOS.snellen} (Level ${stepPayload.acuityOS.level})`
+    else if (stepPayload.acuityOD) summary = `OD Acuity: ${stepPayload.acuityOD.snellen} (Level ${stepPayload.acuityOD.level})`
+    else if (stepPayload.astigOS) summary = `OS Astigmatism: ${stepPayload.astigOS === 'ok' ? 'Normal Symmetry' : 'Radial Variance'}`
+    else if (stepPayload.astigOD) summary = `OD Astigmatism: ${stepPayload.astigOD === 'ok' ? 'Normal Symmetry' : 'Radial Variance'}`
+    else if (stepPayload.nearfarOS) summary = `OS Duochrome: ${stepPayload.nearfarOS}`
+    else if (stepPayload.nearfarOD) summary = `OD Duochrome: ${stepPayload.nearfarOD}`
+    else if (stepPayload.daltonism) summary = `${stepPayload.daltonism.anomalyType} (${stepPayload.daltonism.errorsCount} errors)`
+    else if (stepPayload.spectral) summary = `Spectral Score: ${stepPayload.spectral.percentage}% (${stepPayload.spectral.category})`
+    else if (stepPayload.contrast) summary = `Contrast Threshold: ${stepPayload.contrast.thresholdDelta}% (${stepPayload.contrast.rating})`
+
+    fetchWithRetry(`${API_BASE}/api/vision-tests`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: uid,
+        user_email: uEmail,
+        test_type: completedStep?.id || 'vision_subtest',
+        test_title: completedStep?.title || 'Vision Test Phase',
+        summary_result: summary,
+        details_json: JSON.stringify(stepPayload)
+      })
+    }, 1, 2000)
+      .then(res => res.ok ? loadJournal() : null)
+      .catch(() => {})
+  }
+
   // ─── TRANSITION TO NEXT EXAM STEP ────────────────────────────────────────
   const advanceSerialStep = (stepPayload) => {
+    const completedStep = SERIAL_STEPS[serialStepIndex]
     const updated = { ...examResults, ...stepPayload }
     setExamResults(updated)
+    persistStepToBackend(completedStep, stepPayload)
 
     if (serialStepIndex + 1 < SERIAL_STEPS.length) {
       const nextStep = SERIAL_STEPS[serialStepIndex + 1]
@@ -910,16 +949,36 @@ export default function VisionTests({ user, setActiveTab }) {
                   <span style={{ fontSize: '0.84rem', color: '#94a3b8', fontWeight: 700 }}>
                     Phase {serialStepIndex + 1} of {SERIAL_STEPS.length}: <span style={{ color: activeStep.color }}>{activeStep.title}</span>
                   </span>
-                  <span style={{
-                    padding: '0.2rem 0.65rem',
-                    borderRadius: '6px',
-                    background: `${activeStep.color}20`,
-                    color: activeStep.color,
-                    fontWeight: 700,
-                    fontSize: '0.78rem'
-                  }}>
-                    {activeStep.eye}
-                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    {serialStepIndex >= 1 && (
+                      <button
+                        type="button"
+                        onClick={() => generateFinalComprehensiveReport(examResults)}
+                        style={{
+                          padding: '0.25rem 0.7rem',
+                          borderRadius: '6px',
+                          background: 'rgba(52, 211, 153, 0.16)',
+                          border: '1px solid rgba(52, 211, 153, 0.35)',
+                          color: '#34d399',
+                          fontWeight: 700,
+                          fontSize: '0.74rem',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Finish &amp; Generate Report
+                      </button>
+                    )}
+                    <span style={{
+                      padding: '0.2rem 0.65rem',
+                      borderRadius: '6px',
+                      background: `${activeStep.color}20`,
+                      color: activeStep.color,
+                      fontWeight: 700,
+                      fontSize: '0.78rem'
+                    }}>
+                      {activeStep.eye}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Chained Progress Line */}

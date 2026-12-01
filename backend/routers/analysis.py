@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends
 from sqlalchemy.orm import Session
-from database import get_db, ScanHistory
+from database import get_db, ScanHistory, User
 import base64
 from typing import Dict, Any, List, Optional
 import json
@@ -678,7 +678,8 @@ async def analyze_health(
     scan_type: str = Form(...),
     symptoms: Optional[str] = Form(None),
     assessment: Optional[str] = Form(None),
-    user_id: int = Form(None),
+    user_id: Optional[int] = Form(None),
+    user_email: Optional[str] = Form(None),
     db: Session = Depends(get_db)
 ):
     """
@@ -691,12 +692,19 @@ async def analyze_health(
     if image is None:
         raise HTTPException(status_code=400, detail="Invalid image")
 
+    # Resolve user_id accurately (prefer email lookup if id shifted across cloud restarts)
+    resolved_user_id = user_id
+    if user_email:
+        u = db.query(User).filter(User.email == user_email.strip().lower()).first()
+        if u:
+            resolved_user_id = u.id
+
     response_data = {"scan_type": scan_type, "results": {}}
     
     def save_history(s_type, res):
-        if user_id and "error" not in res:
+        if resolved_user_id and "error" not in res:
             record = ScanHistory(
-                user_id=user_id,
+                user_id=resolved_user_id,
                 scan_type=s_type,
                 detected_condition=res["condition"],
                 confidence=res["confidence"]

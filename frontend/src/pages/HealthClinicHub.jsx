@@ -6,6 +6,7 @@ import {
   UserCheck, ExternalLink, Glasses, Flame
 } from 'lucide-react'
 import BookingModal from '../components/BookingModal'
+import { API_BASE, fetchWithRetry } from '../config/api'
 
 export default function HealthClinicHub({ user, setActiveTab }) {
   // State for Flow Navigation
@@ -551,7 +552,23 @@ export default function HealthClinicHub({ user, setActiveTab }) {
                   {TONGUE_CONDITIONS.map(c => (
                     <div
                       key={c.id}
-                      onClick={() => setTongueFinding(c)}
+                      onClick={() => {
+                        setTongueFinding(c)
+                        const uid = user?.user_id || user?.id
+                        if (uid || user?.email) {
+                          fetchWithRetry(`${API_BASE}/api/history/log`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              user_id: uid || null,
+                              user_email: user?.email || null,
+                              scan_type: 'tongue_check',
+                              detected_condition: c.title,
+                              confidence: 95.0
+                            })
+                          }, 1, 2000).catch(() => {})
+                        }
+                      }}
                       style={{
                         padding: '0.55rem 0.75rem',
                         borderRadius: '8px',

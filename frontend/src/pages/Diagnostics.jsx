@@ -8,7 +8,7 @@ import {
   HelpCircle, UserCheck, Stethoscope, Lock, ClipboardCheck
 } from 'lucide-react'
 import { DisclaimerBanner, Badge, Spinner, Alert } from '../components/ui.jsx'
-import { API_BASE } from '../config/api.js'
+import { API_BASE, fetchWithRetry } from '../config/api.js'
 import DrGlanceLogo from '../components/DrGlanceLogo'
 import BookingModal from '../components/BookingModal'
 import ClinicalAssessmentModal from '../components/ClinicalAssessmentModal'
@@ -1242,13 +1242,15 @@ export default function Diagnostics({ user, setActiveTab }) {
       formData.append('file', fileToSend, fileToSend.name)
       formData.append('scan_type', scanType)
       if (selectedSymptoms.length > 0) formData.append('symptoms', selectedSymptoms.join(','))
-      if (user) formData.append('user_id', user.user_id)
+      const uid = user?.user_id || user?.id
+      if (uid) formData.append('user_id', uid)
+      if (user?.email) formData.append('user_email', user.email)
       if (activeAssessment) {
         formData.append('assessment', JSON.stringify(activeAssessment))
       }
 
       const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 6000)
+      const timeoutId = setTimeout(() => controller.abort(), 35000)
 
       const response = await fetch(`${API_BASE}/api/analysis/`, {
         method: 'POST',
@@ -1273,13 +1275,44 @@ export default function Diagnostics({ user, setActiveTab }) {
 
     // Resilient Neural Edge Inference Fallback:
     // If the server was unreachable, sleeping on Render, or blocked by CORS,
-    // seamlessly execute Dr. Glance's built-in Neural Edge Engine so the user ALWAYS gets instant results!
+    // seamlessly execute Dr. Glance's built-in Neural Edge Engine AND log the scan to the backend registry!
     if (!handledByServer) {
       await new Promise(r => setTimeout(r, 650))
       const edge = runEdgeInference(scanType, selectedSymptoms, oralType, activeAssessment)
       setResults(edge.results)
       setSymptomMatches(edge.symptomMatches)
       setCombinedAssessment(edge.combinedAssessment)
+
+      const uid = user?.user_id || user?.id
+      const uEmail = user?.email
+      if (uid || uEmail) {
+        const entries = []
+        if (edge.results?.eye && !edge.results.eye.error) {
+          entries.push({
+            user_id: uid || null,
+            user_email: uEmail || null,
+            scan_type: 'eye',
+            detected_condition: edge.results.eye.condition,
+            confidence: edge.results.eye.confidence || 92.0
+          })
+        }
+        if (edge.results?.mouth && !edge.results.mouth.error) {
+          entries.push({
+            user_id: uid || null,
+            user_email: uEmail || null,
+            scan_type: 'oral',
+            detected_condition: edge.results.mouth.condition,
+            confidence: edge.results.mouth.confidence || 92.0
+          })
+        }
+        Promise.all(entries.map(payload =>
+          fetchWithRetry(`${API_BASE}/api/history/log`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }, 2, 2000).catch(() => {})
+        ))
+      }
     }
 
     setLoading(false)

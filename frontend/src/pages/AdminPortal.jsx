@@ -85,6 +85,27 @@ export default function AdminPortal({ user, setActiveTab }) {
   const [selectedStatus, setSelectedStatus] = useState('all')
   const [statusMessage, setStatusMessage] = useState('')
   const [syncError, setSyncError] = useState('')
+  const [auditModal, setAuditModal] = useState({ open: false, loading: false, user: null, scans: [], vision_tests: [], appointments: [] })
+
+  const handleOpenUserAudit = async (u) => {
+    setAuditModal({ open: true, loading: true, user: u, scans: [], vision_tests: [], appointments: [] })
+    try {
+      const res = await fetchWithRetry(`${API_BASE}/api/admin/users/${u.id}/details`, { cache: 'no-store' }, 1, 2000)
+      if (res.ok) {
+        const data = await res.json()
+        setAuditModal({
+          open: true,
+          loading: false,
+          user: data.user || u,
+          scans: data.scans || [],
+          vision_tests: data.vision_tests || [],
+          appointments: data.appointments || []
+        })
+        return
+      }
+    } catch (e) {}
+    setAuditModal(prev => ({ ...prev, loading: false }))
+  }
 
   // New Feedback submission state
   const [newFeedback, setNewFeedback] = useState({
@@ -769,10 +790,7 @@ export default function AdminPortal({ user, setActiveTab }) {
 
                     <td style={{ padding: '1rem 1.25rem', textAlign: 'right' }}>
                       <button
-                        onClick={() => {
-                          setStatusMessage(`Audit record loaded for ${u.name} (${u.email}${u.phone ? ` / +91 ${u.phone}` : ''})`)
-                          setTimeout(() => setStatusMessage(''), 3000)
-                        }}
+                        onClick={() => handleOpenUserAudit(u)}
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
@@ -1364,6 +1382,122 @@ export default function AdminPortal({ user, setActiveTab }) {
               )}
             </button>
           </form>
+        </div>
+      )}
+
+      {/* ═══════════════ PATIENT AUDIT DETAILS MODAL ═══════════════ */}
+      {auditModal.open && (
+        <div
+          onClick={() => setAuditModal(prev => ({ ...prev, open: false }))}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: 'rgba(0, 0, 0, 0.8)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '720px',
+              maxHeight: '85vh',
+              overflowY: 'auto',
+              background: '#0f172a',
+              border: '1px solid rgba(56, 189, 248, 0.35)',
+              borderRadius: '20px',
+              padding: '1.75rem',
+              color: '#f8fafc',
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  Patient Clinical Audit Record
+                </div>
+                <h3 style={{ margin: '0.2rem 0 0', fontSize: '1.25rem', fontWeight: 800 }}>
+                  {auditModal.user?.name} ({auditModal.user?.email})
+                </h3>
+                {auditModal.user?.phone && (
+                  <div style={{ fontSize: '0.8rem', color: '#34d399', marginTop: '0.2rem' }}>
+                    Phone: +91 {auditModal.user.phone}
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setAuditModal(prev => ({ ...prev, open: false }))}
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px', color: '#cbd5e1', padding: '0.4rem 0.75rem', cursor: 'pointer', fontWeight: 700 }}
+              >
+                Close ✕
+              </button>
+            </div>
+
+            {auditModal.loading ? (
+              <div style={{ padding: '2.5rem', textAlign: 'center', color: '#94a3b8' }}>
+                <RefreshCw size={24} className="animate-spin" style={{ margin: '0 auto 0.75rem' }} />
+                <div>Loading clinical scans &amp; vision tests...</div>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                {/* AI Diagnostic Scans */}
+                <div>
+                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#34d399', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <Sparkles size={15} /> AI Diagnostic Scans ({auditModal.scans.length})
+                  </h4>
+                  {auditModal.scans.length === 0 ? (
+                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.8rem' }}>
+                      No AI scans recorded yet for this user.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      {auditModal.scans.map(s => (
+                        <div key={s.id} style={{ padding: '0.75rem 1rem', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                          <div>
+                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#ffffff' }}>{s.detected_condition}</div>
+                            <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Type: {s.scan_type?.toUpperCase()} &bull; {s.timestamp}</div>
+                          </div>
+                          <span style={{ padding: '0.2rem 0.6rem', borderRadius: '999px', background: 'rgba(52,211,153,0.15)', color: '#34d399', fontSize: '0.75rem', fontWeight: 800 }}>
+                            {s.confidence}% Conf.
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Vision Testing Suite */}
+                <div>
+                  <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#c084fc', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <Eye size={15} /> Vision Testing Suite ({auditModal.vision_tests.length})
+                  </h4>
+                  {auditModal.vision_tests.length === 0 ? (
+                    <div style={{ padding: '0.9rem', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', color: '#94a3b8', fontSize: '0.8rem' }}>
+                      No vision tests recorded yet for this user.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      {auditModal.vision_tests.map(t => (
+                        <div key={t.id} style={{ padding: '0.75rem 1rem', borderRadius: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem' }}>
+                            <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#ffffff' }}>{t.test_title}</div>
+                            <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>{t.timestamp}</span>
+                          </div>
+                          <div style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>{t.summary_result}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
